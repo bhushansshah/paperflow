@@ -1,0 +1,76 @@
+# PaperFlow
+
+An interactive tool that turns a research paper into a question-driven flow diagram
+the reader can inspect, expand and refine (human-in-the-loop).
+
+```
+frontend/  React + TypeScript + Vite + tldraw   (canvas, PDF viewer, refinement UI)
+backend/   Python 3.13 + FastAPI + SQLite       (PDF ingestion, LLM layer, graph builder)
+```
+
+## Setup
+
+```bash
+# Backend
+cd backend
+cp .env.example .env          # add the API keys you have
+uv sync
+uv run paperflow models       # shows which models are usable
+uv run uvicorn paperflow.api.app:app --reload   # http://127.0.0.1:8000/docs
+
+# Frontend (separate terminal)
+cd frontend
+npm install
+npm run dev                   # http://localhost:5173, proxies /api to the backend
+```
+
+## Backend CLI
+
+```bash
+uv run paperflow ingest paper.pdf
+uv run paperflow ask "What is this paper doing?" --pdf paper.pdf -m claude-sonnet -m gpt-sol -m gemini-flash
+uv run paperflow calls        # recent calls + per-model token/cost/latency totals
+uv run pytest
+```
+
+## Model access
+
+All model calls go through `LLMService` (`backend/src/paperflow/llm/service.py`), which:
+
+1. resolves an alias from `backend/models.yaml` to a provider + model id + pricing,
+2. dispatches to that provider's adapter (`llm/providers/`: OpenAI, OpenRouter, Anthropic, Gemini, and an offline `fake`),
+3. logs every request to the `llmcall` table: tokens (incl. cached / cache-write / reasoning), cost, latency, status, prompt name/version, paper/graph/node ids, and the request and response.
+
+To add a model, add an entry to `models.yaml`; no code changes are needed. Cost comes from
+OpenRouter's reported cost when available, otherwise from the pricing table. It is logged as
+null when the price is unknown.
+
+Structured output: `complete_structured(model, request, PydanticSchema)` embeds the JSON Schema
+in the prompt, validates the reply with Pydantic, and retries once, passing back the validation error.
+
+## Design decisions (agreed 2026-09-25)
+
+| | Decision |
+|---|---|
+| G1 | Questions: hybrid. Per-paper-type templates seed the first level; the LLM proposes deeper follow-ups |
+| G2 | Expansion: lazy. The root plus first levels are generated; clicking a node grows that branch by two levels |
+| G3 | Context: the full paper text in every call (prompt-cached). Retrieval over chunks is a later experiment |
+| G4 | Every answer carries verbatim quotes + page numbers, fuzzy-verified against the extracted text |
+| G5 | Max depth / branching limits; the user controls further growth |
+| G6 | Node operations: expand, ask a custom question, regenerate, shorten/expand, delete branch, manual edit |
+| M1 | Our own thin adapters per provider (no LiteLLM) |
+| M2 | JSON Schema in the prompt + Pydantic validation; fall back to native structured output per provider if needed |
+| M3 | Extract text with PyMuPDF (with page markers) rather than sending PDFs to the models |
+| M4 | Prices live in `models.yaml`; each logged call stores the price snapshot it used |
+
+## Roadmap
+
+- [x] Phase 1: project setup
+- [x] Phase 2: LLM layer, cost/usage logging, PDF ingestion, CLI
+- [ ] Phase 3: graph builder v1 (question tree), iterated from the CLI on real papers
+- [ ] Phase 4: graph API (`/graphs/generate`, `/nodes/{id}/expand`, …) with streaming
+- [ ] Phase 5: tldraw `PaperNode` shape, ELK auto-layout, PDF side panel
+- [ ] Phase 6: refinement operations + interaction logging for the user study
+
+Note: tldraw runs without a license key in development. Hosting it for a user study needs a
+(free) hobby license key; see https://tldraw.dev/pricing.

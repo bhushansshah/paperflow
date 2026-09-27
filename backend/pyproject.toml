@@ -1,0 +1,43 @@
+[project]
+name = "paperflow"
+version = "0.1.0"
+description = "PaperFlow backend: research paper -> interactive question-driven flow graph"
+authors = [
+    { name = "bhushansshah", email = "bhushan.shah05@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=1.8.0",
+    "fastapi>=0.141.1",
+    "google-genai>=2.25.0",
+    "openai>=3.19.2",
+    "pydantic-settings>=2.15.0",
+    "pymupdf>=1.28.2",
+    "python-multipart>=0.0.32",
+    "pyyaml>=6.0.3",
+    "rapidfuzz>=3.14.6",
+    "rich>=15.0.0",
+    "sqlmodel>=0.0.47",
+    "typer>=0.27.2",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+paperflow = "paperflow.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+filterwarnings = ["ignore:builtin type .* has no __module__:DeprecationWarning"]
