@@ -1,0 +1,27 @@
+# First-level questions added under the root, per paper type (decision G1: hybrid).
+# The root call classifies the paper into one or more types; the union of their
+# questions (near-duplicates removed) becomes the root's children.
+# Edit freely — changes apply to newly built graphs.
+
+method:
+  - What problem does this paper address, and why does it matter?
+  - What is the core idea of the proposed approach?
+  - How does the approach work, step by step?
+  - How was the approach evaluated?
+  - What are the main results compared to baselines?
+  - What are the limitations?
+
+benchmark:
+  - What gap in existing evaluation does this benchmark address?
+  - How large is the benchmark?
+  - How was the benchmark created?
+  - What domains or tasks does the benchmark cover?
+  - How are models evaluated on the benchmark?
+  - How do existing models perform on it?
+
+survey:
+  - What area does this survey cover, and why is it needed?
+  - How does the survey organize the field?
+  - What are the main categories of approaches?
+  - How do the approaches compare?
+  - What open problems and future directions does it identify?

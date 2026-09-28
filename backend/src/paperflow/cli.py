@@ -4,6 +4,7 @@
     uv run paperflow ingest paper.pdf
     uv run paperflow ask "What is this paper doing?" --pdf paper.pdf -m claude-sonnet -m gpt-sol
     uv run paperflow calls
+    uv run paperflow graph --help
 """
 
 from __future__ import annotations
@@ -22,9 +23,11 @@ from paperflow.config import get_settings
 from paperflow.db import LLMCall, get_session, new_id
 from paperflow.ingest.pdf import paper_prompt_text
 from paperflow.ingest.store import ingest_pdf
+from paperflow.graph.cli import graph_app
 from paperflow.llm import CallContext, LLMRequest, LLMResponse, Message, get_llm_service
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
+app.add_typer(graph_app, name="graph")
 console = Console()
 
 
@@ -44,9 +47,12 @@ def models() -> None:
 
 
 @app.command()
-def ingest(pdf: Annotated[Path, typer.Argument(exists=True, dir_okay=False)]) -> None:
+def ingest(
+    pdf: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    force: bool = typer.Option(False, "--force", help="Re-extract even if already stored"),
+) -> None:
     """Extract a PDF and store it. Prints the paper id."""
-    paper = ingest_pdf(pdf.read_bytes(), pdf.name)
+    paper = ingest_pdf(pdf.read_bytes(), pdf.name, force=force)
     console.print(f"[bold]{paper.title or pdf.name}[/]")
     console.print(f"id: {paper.id}\npages: {paper.n_pages}\nchars: {paper.n_chars:,} (~{paper.n_chars // 4:,} tokens)")
 

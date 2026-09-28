@@ -62,17 +62,32 @@ def locate_quote(pages: list[dict], quote: str, threshold: float = 85.0) -> dict
 def _largest_text_on_first_page(doc: pymupdf.Document) -> str | None:
     if doc.page_count == 0:
         return None
-    spans = [
-        (span["size"], span["text"].strip())
-        for block in doc[0].get_text("dict")["blocks"]
-        for line in block.get("lines", [])
-        for span in line["spans"]
-        if span["text"].strip()
-    ]
-    if not spans:
+    # Work per line, not per span: small-caps titles mix font sizes within one line.
+    lines = []
+    for block in doc[0].get_text("dict")["blocks"]:
+        for line in block.get("lines", []):
+            spans = [s for s in line["spans"] if s["text"].strip()]
+            # Skip rotated text such as the arXiv identifier stamped in the margin.
+            if spans and tuple(round(v) for v in line["dir"]) == (1, 0):
+                lines.append((max(s["size"] for s in spans), _join_spans(spans)))
+    if not lines:
         return None
-    max_size = max(size for size, _ in spans)
-    return " ".join(text for size, text in spans if size >= max_size - 0.5)[:300]
+    max_size = max(size for size, _ in lines)
+    title = ""
+    for size, text in lines:
+        if size >= max_size - 0.5:
+            title = title[:-1] + text if title.endswith("-") else f"{title} {text}".strip()
+    return title[:300]
+
+
+def _join_spans(spans: list[dict]) -> str:
+    """Join spans on one line, restoring spaces that were only represented as gaps."""
+    text = spans[0]["text"]
+    for prev, cur in zip(spans, spans[1:]):
+        gap = cur["bbox"][0] - prev["bbox"][2]
+        needs_space = gap > 0.15 * cur["size"] and not text.endswith(" ") and not cur["text"].startswith(" ")
+        text += (" " if needs_space else "") + cur["text"]
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _clean(text: str) -> str:

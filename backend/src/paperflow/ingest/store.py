@@ -7,12 +7,19 @@ from paperflow.db import Paper, get_session
 from paperflow.ingest.pdf import extract_pdf
 
 
-def ingest_pdf(data: bytes, filename: str) -> Paper:
-    """Extract, store and return a paper. Re-ingesting the same file returns the existing row."""
+def ingest_pdf(data: bytes, filename: str, *, force: bool = False) -> Paper:
+    """Extract, store and return a paper.
+
+    Re-ingesting the same file returns the existing row, unless `force` re-extracts it
+    (e.g. after improving the extractor).
+    """
     extracted = extract_pdf(data)
     with get_session() as session:
         if existing := session.get(Paper, extracted.id):
-            return existing
+            if not force:
+                return existing
+            session.delete(existing)
+            session.flush()
         pdf_path(extracted.id).parent.mkdir(parents=True, exist_ok=True)
         pdf_path(extracted.id).write_bytes(data)
         paper = Paper(

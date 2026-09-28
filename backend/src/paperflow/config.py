@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{BACKEND_DIR / 'data' / 'paperflow.db'}"
     models_file: Path = BACKEND_DIR / "models.yaml"
     uploads_dir: Path = BACKEND_DIR / "data" / "papers"
+    prompts_dir: Path = BACKEND_DIR / "prompts"
     default_model: str = "gpt-5.4-mini"
 
     def api_key_for(self, provider: str) -> str | None:

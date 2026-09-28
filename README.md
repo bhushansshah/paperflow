@@ -31,6 +31,16 @@ uv run paperflow ingest paper.pdf
 uv run paperflow ask "What is this paper doing?" --pdf paper.pdf -m claude-sonnet -m gpt-sol -m gemini-flash
 uv run paperflow calls        # recent calls + per-model token/cost/latency totals
 uv run pytest
+
+# Graphs
+uv run paperflow graph build paper.pdf [--type benchmark] [-m model] [--brief]
+uv run paperflow graph start <graph-id> <type>      # pick the type if the paper had several
+uv run paperflow graph answer <node-id> [--force]   # [Answer] button
+uv run paperflow graph followups <node-id>          # [Suggest follow-ups] button
+uv run paperflow graph ask <node-id> "Your question?"
+uv run paperflow graph edit <node-id> "New question?"   # marks the answer outdated
+uv run paperflow graph show <graph-id> [--brief] [--json]
+uv run paperflow graph list
 ```
 
 ## Model access
@@ -62,12 +72,20 @@ in the prompt, validates the reply with Pydantic, and retries once, passing back
 | M2 | JSON Schema in the prompt + Pydantic validation; fall back to native structured output per provider if needed |
 | M3 | Extract text with PyMuPDF (with page markers) rather than sending PDFs to the models |
 | M4 | Prices live in `models.yaml`; each logged call stores the price snapshot it used |
+| D1 | Root node: one-sentence headline + summary (≤120 words) + paper types |
+| D2 | Paper types to start: method, benchmark, survey (seed questions in `backend/prompts/seed_questions.yaml`) |
+| D3 | Node = question + answer (≤120 words) + 0–2 verbatim quotes with page numbers (only when relevant) |
+| D4 | Build = root + the chosen type's seed questions, answered in parallel, then stop. The user grows the graph node by node |
+| D5 | Two node actions. **Answer** (unanswered node): paper + root→node path. **Suggest follow-ups** (answered node without children): paper + path with answers + all questions in other branches → 2–3 unanswered children. Follow-up calls run one at a time per graph |
+| D6 | Questions the paper does not answer are marked `not_in_paper`; no actions are offered on them |
+| D7 | A paper with several detected types: the user picks one before seed questions are added |
+| D8 | Editing an answered question marks the answer outdated; Answer re-answers it |
 
 ## Roadmap
 
 - [x] Phase 1: project setup
 - [x] Phase 2: LLM layer, cost/usage logging, PDF ingestion, CLI
-- [ ] Phase 3: graph builder v1 (question tree), iterated from the CLI on real papers
+- [~] Phase 3: graph builder v1 (question tree), iterated from the CLI on real papers
 - [ ] Phase 4: graph API (`/graphs/generate`, `/nodes/{id}/expand`, …) with streaming
 - [ ] Phase 5: tldraw `PaperNode` shape, ELK auto-layout, PDF side panel
 - [ ] Phase 6: refinement operations + interaction logging for the user study
