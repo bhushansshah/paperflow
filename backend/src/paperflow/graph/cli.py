@@ -78,7 +78,7 @@ def start(graph: str, paper_type: str) -> None:
 
 @graph_app.command()
 def answer(node: str, force: bool = typer.Option(False, "--force", help="Regenerate an existing answer")) -> None:
-    """[Answer] button: answer an unanswered node (or one whose question was edited)."""
+    """[Answer] button: answer an unanswered or edited node. A new answer replaces the node's subtree."""
     node_id = store.resolve_id(node, Node)
     graph_id = store.get_node(node_id).graph_id
     with console.status("Answering…"):
@@ -108,7 +108,8 @@ def ask(node: str, question: str) -> None:
 
 @graph_app.command()
 def edit(node: str, question: str) -> None:
-    """Change a node's question. An existing answer is marked outdated until answered again."""
+    """Change a node's question (root included). The answer is marked outdated; answering
+    again replaces everything below the node."""
     node_id = store.resolve_id(node, Node)
     graph_id = store.get_node(node_id).graph_id
     try:

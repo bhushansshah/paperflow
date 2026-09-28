@@ -43,6 +43,32 @@ uv run paperflow graph show <graph-id> [--brief] [--json]
 uv run paperflow graph list
 ```
 
+## HTTP API
+
+Interactive docs: http://127.0.0.1:8000/docs (while the backend runs).
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/models` | Registered models, key availability, default |
+| GET / POST | `/api/papers` | List papers / upload a PDF |
+| GET | `/api/papers/{id}`, `/api/papers/{id}/pdf` | Paper metadata / the PDF file |
+| POST | `/api/graphs` | Root call (~2–3 s). Seed questions come back **unanswered** |
+| POST | `/api/graphs/{id}/start` | Pick the paper type when several were detected |
+| GET / DELETE | `/api/graphs/{id}` | Full graph (nodes + cost/usage) / delete it |
+| GET | `/api/graphs?paper_id=` | List graphs |
+| POST | `/api/nodes/{id}/answer` | **Answer** button (`{"force": true}` regenerates) |
+| POST | `/api/nodes/{id}/followups` | **Suggest follow-ups** button |
+| POST | `/api/nodes/{id}/ask` | Add and answer the user's own question under a node |
+| PATCH | `/api/nodes/{id}` | Edit a question, root included (marks an existing answer outdated) |
+| DELETE | `/api/nodes/{id}` | Delete a node and its subtree |
+
+Every node carries `actions`: the buttons it currently allows (`answer`, `followups`, `ask`,
+`regenerate`, `edit`, `delete`). Node operations return the changed/new nodes (including the
+parent, whose actions may change) and updated usage totals. Refused actions return 409 with a reason.
+
+After `POST /api/graphs`, the frontend answers the seed questions with parallel
+`/answer` requests so each box fills in as soon as its answer arrives.
+
 ## Model access
 
 All model calls go through `LLMService` (`backend/src/paperflow/llm/service.py`), which:
@@ -79,14 +105,14 @@ in the prompt, validates the reply with Pydantic, and retries once, passing back
 | D5 | Two node actions. **Answer** (unanswered node): paper + root→node path. **Suggest follow-ups** (answered node without children): paper + path with answers + all questions in other branches → 2–3 unanswered children. Follow-up calls run one at a time per graph |
 | D6 | Questions the paper does not answer are marked `not_in_paper`; no actions are offered on them |
 | D7 | A paper with several detected types: the user picks one before seed questions are added |
-| D8 | Editing an answered question marks the answer outdated; Answer re-answers it |
+| D8 | Editing a question (root included) marks the answer outdated. A new answer — after an edit or a regenerate — deletes the node's subtree, since it was built on the old question/answer. A failed re-answer keeps everything |
 
 ## Roadmap
 
 - [x] Phase 1: project setup
 - [x] Phase 2: LLM layer, cost/usage logging, PDF ingestion, CLI
-- [~] Phase 3: graph builder v1 (question tree), iterated from the CLI on real papers
-- [ ] Phase 4: graph API (`/graphs/generate`, `/nodes/{id}/expand`, …) with streaming
+- [x] Phase 3: graph builder v1 (question tree), iterated from the CLI on real papers
+- [x] Phase 4: graph API
 - [ ] Phase 5: tldraw `PaperNode` shape, ELK auto-layout, PDF side panel
 - [ ] Phase 6: refinement operations + interaction logging for the user study
 

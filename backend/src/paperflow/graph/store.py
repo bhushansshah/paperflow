@@ -68,6 +68,36 @@ def ancestors(node: Node) -> list[Node]:
     return path[::-1]
 
 
+def descendant_ids(node_id: str) -> list[str]:
+    ids: list[str] = []
+    frontier = [node_id]
+    with get_session() as session:
+        while frontier:
+            kids = list(session.exec(select(Node.id).where(Node.parent_id.in_(frontier))).all())
+            ids.extend(kids)
+            frontier = kids
+    return ids
+
+
+def delete_subtree(node_id: str) -> list[str]:
+    ids = [node_id, *descendant_ids(node_id)]
+    with get_session() as session:
+        for row in session.exec(select(Node).where(Node.id.in_(ids))).all():
+            session.delete(row)
+        session.commit()
+    return ids
+
+
+def delete_graph(graph_id: str) -> None:
+    """Delete a graph and its nodes. Logged LLM calls are kept for cost analysis."""
+    with get_session() as session:
+        for row in session.exec(select(Node).where(Node.graph_id == graph_id)).all():
+            session.delete(row)
+        if graph := session.get(Graph, graph_id):
+            session.delete(graph)
+        session.commit()
+
+
 def resolve_id(prefix: str, kind: type[Graph] | type[Node]) -> str:
     """Accept a unique id prefix (handy in the CLI) and return the full id."""
     with get_session() as session:

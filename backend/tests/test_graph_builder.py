@@ -22,6 +22,15 @@ def make_paper() -> str:
     return ingest_pdf(data, "camel.pdf").id
 
 
+# Distinct wording so the near-duplicate filter keeps them all.
+FOLLOW_UP_POOL = [
+    "Which dataset did the evaluation examine?", "How were the baselines tuned?",
+    "What threat model is assumed?", "Why was the interpreter designed this way?",
+    "Which policies are enforced at runtime?", "How expensive is the approach in tokens?",
+    "What happens when a tool call is denied?", "Who wrote the capability rules?",
+]
+
+
 class FakeModel:
     """Scripted model; records every task prompt it receives."""
 
@@ -41,9 +50,7 @@ class FakeModel:
             })
         if "go deeper" in task:
             n = sum("go deeper" in t for t in self.tasks)
-            return json.dumps({"questions": self.follow_ups or [
-                f"Which dataset did call {n} examine?", f"How were baselines tuned in round {n}?",
-            ]})
+            return json.dumps({"questions": self.follow_ups or FOLLOW_UP_POOL[2 * (n - 1): 2 * n]})
         question = re.search(r'Question to answer now:\n"(.*)"', task).group(1)
         if self.fail_on and self.fail_on in question:
             return "not json"
@@ -168,7 +175,7 @@ async def test_concurrent_followup_calls_run_one_at_a_time():
     await asyncio.gather(*(b.suggest_followups(s.id) for s in seeds))
     first, second = [t for t in model.tasks if "go deeper" in t]
     # The second call saw the questions added by the first.
-    assert "Which dataset did call 1 examine?" in second
+    assert "Which dataset did the evaluation examine?" in second
 
 
 async def test_duplicate_followups_are_dropped():
@@ -198,6 +205,57 @@ async def test_edit_marks_answer_outdated_until_reanswered():
         await b.suggest_followups(seed.id)
     reanswered = await b.answer(seed.id)
     assert not reanswered.answer_outdated and reanswered.answer == "Answer to: What exactly is novel?"
+
+
+async def test_reanswering_edited_node_replaces_its_subtree():
+    b, _ = builder()
+    graph = await b.build(make_paper())
+    seed = answered_seed(graph.id)
+    child = (await b.suggest_followups(seed.id))[0]
+    await b.answer(child.id)
+    await b.suggest_followups(child.id)  # grandchildren
+    assert len(store.descendant_ids(seed.id)) == 4
+
+    b.edit_question(seed.id, "What exactly is novel?")
+    assert len(store.descendant_ids(seed.id)) == 4  # editing alone deletes nothing
+    await b.answer(seed.id)
+    assert store.descendant_ids(seed.id) == []
+    assert (await b.suggest_followups(seed.id))  # fresh follow-ups for the new question
+
+
+async def test_failed_reanswer_keeps_subtree():
+    model = FakeModel()
+    b, _ = builder(model)
+    graph = await b.build(make_paper())
+    seed = answered_seed(graph.id)
+    await b.suggest_followups(seed.id)
+    b.edit_question(seed.id, "What is the core idea, restated?")
+    model.fail_on = "restated"
+    node = await b.answer(seed.id)
+    assert node.status == "error" and len(store.descendant_ids(seed.id)) == 2
+
+
+async def test_regenerate_replaces_subtree():
+    b, _ = builder()
+    graph = await b.build(make_paper())
+    seed = answered_seed(graph.id)
+    await b.suggest_followups(seed.id)
+    await b.answer(seed.id, force=True)
+    assert store.descendant_ids(seed.id) == []
+
+
+async def test_editing_root_restarts_graph_from_new_question():
+    b, model = builder()
+    graph = await b.build(make_paper())
+    root = store.root(graph.id)
+    b.edit_question(root.id, "How does CaMeL separate control and data flow?")
+    root = await b.answer(root.id)
+
+    assert root.answer == "Answer to: How does CaMeL separate control and data flow?"
+    assert "(none: this is the root question)" in model.tasks[-1]
+    assert [n.id for n in store.graph_nodes(graph.id)] == [root.id]  # everything below is gone
+    assert store.get_graph(graph.id).headline.startswith("CaMeL")  # paper-level info kept
+    assert len(await b.suggest_followups(root.id)) == 2
 
 
 async def test_ask_adds_answered_user_question():

@@ -3,11 +3,14 @@
 - build():             root call ("What is this paper doing?") -> headline, summary, paper types.
                        With one type, continues with start(); with several, the user picks one.
 - start():             adds the chosen type's seed questions under the root and answers them in parallel.
-- answer():            answers an unanswered node (or one whose question was edited).
+- answer():            answers an unanswered node (or one whose question was edited). A new
+                       answer replaces everything below the node, since those follow-ups were
+                       built on the old question/answer.
 - suggest_followups(): adds 2-3 unanswered follow-up questions under an answered node that has none.
                        Runs one at a time per graph, so each call sees every question already present.
 - ask():               adds a user-written question under a node and answers it.
-- edit_question():     changes a question; an existing answer is marked outdated.
+- edit_question():     changes a question (the root's too); an existing answer is marked outdated.
+- delete_branch():     removes a node and everything under it.
 
 Actions that do not apply to a node (e.g. anything on a `not_in_paper` node) raise
 ActionNotAllowed; the UI hides those buttons.
@@ -61,15 +64,23 @@ class GraphBuilder:
 
     # --- operations ------------------------------------------------------------
 
-    async def build(self, paper_id: str, paper_type: str | None = None) -> Graph:
-        """Create the root. Also starts the graph if the type is known (given, or only one detected)."""
+    async def build(self, paper_id: str, paper_type: str | None = None, *, answer_seeds: bool = True) -> Graph:
+        """Create the root. Also starts the graph if the type is known (given, or only one detected).
+
+        With answer_seeds=False the seed questions are added unanswered, so a client can
+        answer them in parallel requests and show each answer as it arrives.
+        """
         paper = _require_paper(paper_id)
         graph = Graph(paper_id=paper.id, model_alias=self.model, max_depth=self.max_depth,
                       prompt_version=self.prompt_version)
         store.save(graph)
 
         task = prompts.render("root", self.prompt_version, max_words=self.max_words)
-        out, call_id = await self._call(graph, paper, "root", task, RootOutput, operation="build_root")
+        try:
+            out, call_id = await self._call(graph, paper, "root", task, RootOutput, operation="build_root")
+        except Exception:
+            store.delete_graph(graph.id)  # don't leave a graph without a root behind
+            raise
 
         root = Node(
             graph_id=graph.id, depth=0, question=ROOT_QUESTION, status="answered", origin="root",
@@ -80,11 +91,11 @@ class GraphBuilder:
         store.save(graph, root)
 
         if paper_type or len(graph.paper_types) == 1:
-            await self.start(graph.id, paper_type or graph.paper_types[0])
+            await self.start(graph.id, paper_type or graph.paper_types[0], answer=answer_seeds)
         return store.get_graph(graph.id)
 
-    async def start(self, graph_id: str, paper_type: str) -> list[Node]:
-        """Add the seed questions for `paper_type` under the root and answer them in parallel."""
+    async def start(self, graph_id: str, paper_type: str, *, answer: bool = True) -> list[Node]:
+        """Add the seed questions for `paper_type` under the root and (by default) answer them in parallel."""
         graph = store.get_graph(graph_id)
         if graph.selected_type:
             raise ActionNotAllowed(f"Graph already started with type '{graph.selected_type}'")
@@ -95,10 +106,16 @@ class GraphBuilder:
 
         root = store.root(graph_id)
         seeds = self._add_children(graph, root, prompts.seed_questions([paper_type]), origin="template")
+        if not answer:
+            return seeds
         return list(await asyncio.gather(*(self.answer(n.id) for n in seeds)))
 
     async def answer(self, node_id: str, *, force: bool = False) -> Node:
-        """Answer a node that has no answer yet (or an outdated one). `force` regenerates any answer."""
+        """Answer a node that has no answer yet (or an outdated one). `force` regenerates any answer.
+
+        On success the node's subtree is deleted. If the model call fails, the old
+        answer and subtree are kept and the node is marked "error" (retry with answer()).
+        """
         node = store.get_node(node_id)
         if not force:
             if node.status == "not_in_paper":
@@ -129,6 +146,8 @@ class GraphBuilder:
         node.error = None
         node.llm_call_id = call_id
         store.save(node)
+        for child in store.children(node.id):
+            store.delete_subtree(child.id)
         return node
 
     async def suggest_followups(self, node_id: str) -> list[Node]:
@@ -178,8 +197,6 @@ class GraphBuilder:
 
     def edit_question(self, node_id: str, question: str) -> Node:
         node = store.get_node(node_id)
-        if node.origin == "root":
-            raise ActionNotAllowed("The root question cannot be edited")
         node.question = question.strip()
         if node.answer is not None:
             node.answer_outdated = True
@@ -187,6 +204,13 @@ class GraphBuilder:
                 node.status = "answered"  # the new question may be answerable; re-answer decides
         store.save(node)
         return node
+
+    def delete_branch(self, node_id: str) -> list[str]:
+        """Delete a node and its whole subtree. Returns the deleted node ids."""
+        node = store.get_node(node_id)
+        if node.origin == "root":
+            raise ActionNotAllowed("The root cannot be deleted; delete the graph instead")
+        return store.delete_subtree(node.id)
 
     # --- helpers ---------------------------------------------------------------
 
@@ -225,6 +249,25 @@ class GraphBuilder:
         return result.data, result.response.call_id
 
 
+def available_actions(node: Node, graph: Graph, has_children: bool) -> list[str]:
+    """Which buttons a node offers. Mirrors the checks in GraphBuilder, so the UI never
+    shows an action the backend would refuse."""
+    actions: list[str] = []
+    answered = node.status == "answered" and not node.answer_outdated
+    if node.status in ("suggested", "error") or node.answer_outdated:
+        actions.append("answer")
+    if answered and not has_children and node.depth < graph.max_depth:
+        actions.append("followups")
+    if answered:
+        actions.append("ask")
+        if node.origin != "root":
+            actions.append("regenerate")
+    actions.append("edit")
+    if node.origin != "root":
+        actions.append("delete")
+    return actions
+
+
 _followup_locks: dict[str, tuple[asyncio.AbstractEventLoop, asyncio.Lock]] = {}
 
 
@@ -246,6 +289,8 @@ def _require_paper(paper_id: str) -> Paper:
 
 
 def _format_path(path: list[Node]) -> str:
+    if not path:
+        return "(none: this is the root question)"
     return "\n".join(
         f"{i}. Q: {n.question}\n   A: {n.answer or '(not answered)'}" for i, n in enumerate(path, 1)
     )
