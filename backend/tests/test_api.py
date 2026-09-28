@@ -97,6 +97,9 @@ def test_multiple_types_require_start(client, paper_id, model):
     model.types = ["benchmark", "method"]
     graph = client.post("/api/graphs", json={"paper_id": paper_id}).json()
     assert graph["selected_type"] is None and len(graph["nodes"]) == 1
+    root = graph["nodes"][0]
+    assert "followups" not in root["actions"]  # seeds come first
+    assert client.post(f"/api/nodes/{root['id']}/followups").status_code == 409
 
     graph = client.post(f"/api/graphs/{graph['id']}/start", json={"paper_type": "benchmark"}).json()
     assert graph["selected_type"] == "benchmark"

@@ -24,6 +24,21 @@ npm install
 npm run dev                   # http://localhost:5173, proxies /api to the backend
 ```
 
+## Using the app
+
+1. **New graph from PDF** uploads the paper. PaperFlow asks "What is this paper doing?" (the root box shows a
+   one-sentence headline and the answer). If the paper fits several types, you pick one; its starting
+   questions are then answered in parallel and appear as they arrive.
+2. Every box shows its question, answer, verbatim quotes (click **p. N** to open that page in the side
+   panel; ⚠ marks a quote that couldn't be found in the paper) and the buttons it currently allows:
+   **Answer**, **Suggest follow-ups**, **Ask…**, **Regenerate**, **Edit**, **Delete**.
+3. Re-answering a node that has children (after **Edit**, or **Regenerate**) asks for confirmation, since
+   the branch below is replaced. For the root this restarts the graph.
+4. The canvas is a full tldraw whiteboard: draw, add shapes and notes around the graph. Question boxes
+   can only be removed with their **Delete** button. Drawings are saved in the browser per graph.
+5. **Auto-layout** keeps the tree tidy on every change; switch it off to arrange boxes yourself
+   (**Tidy up** re-arranges once).
+
 ## Backend CLI
 
 ```bash
@@ -113,7 +128,7 @@ in the prompt, validates the reply with Pydantic, and retries once, passing back
 - [x] Phase 2: LLM layer, cost/usage logging, PDF ingestion, CLI
 - [x] Phase 3: graph builder v1 (question tree), iterated from the CLI on real papers
 - [x] Phase 4: graph API
-- [ ] Phase 5: tldraw `PaperNode` shape, ELK auto-layout, PDF side panel
+- [x] Phase 5: tldraw node boxes, tree auto-layout, PDF side panel, confirmations
 - [ ] Phase 6: refinement operations + interaction logging for the user study
 
 Note: tldraw runs without a license key in development. Hosting it for a user study needs a

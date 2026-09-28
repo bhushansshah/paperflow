@@ -161,6 +161,8 @@ class GraphBuilder:
         if node.answer_outdated:
             raise ActionNotAllowed("The question was edited; answer it again first")
         graph = store.get_graph(node.graph_id)
+        if node.origin == "root" and not graph.selected_type:
+            raise ActionNotAllowed("Choose the paper type first")
         if node.depth >= graph.max_depth:
             raise ActionNotAllowed(f"Maximum depth ({graph.max_depth}) reached")
 
@@ -256,7 +258,9 @@ def available_actions(node: Node, graph: Graph, has_children: bool) -> list[str]
     answered = node.status == "answered" and not node.answer_outdated
     if node.status in ("suggested", "error") or node.answer_outdated:
         actions.append("answer")
-    if answered and not has_children and node.depth < graph.max_depth:
+    # Before the paper type is chosen, the root's children are reserved for the seed questions.
+    type_pending = node.origin == "root" and not graph.selected_type
+    if answered and not has_children and node.depth < graph.max_depth and not type_pending:
         actions.append("followups")
     if answered:
         actions.append("ask")
