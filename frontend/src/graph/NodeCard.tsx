@@ -121,6 +121,7 @@ export function NodeCard({ nodeId }: { nodeId: string }) {
                     role="tab"
                     aria-selected={d.id === current?.id}
                     className={`followup-dot dot-${busy ? 'pending' : d.status} ${d.id === current?.id ? 'dot-selected' : ''}`}
+                    data-action={`dot${i}`}
                     style={{ pointerEvents: 'all' }}
                     onPointerDown={stopEventPropagation}
                     onClick={() => {
@@ -161,9 +162,10 @@ export function NodeCard({ nodeId }: { nodeId: string }) {
                 {ui.pending.has(current.id) ? (
                   <span className="followup-busy">Answering…</span>
                 ) : current.answer !== null ? (
-                  <IconButton icon="goto" label="Show the card with this answer" onClick={() => ui.focusNode(current.id)} />
+                  <IconButton icon="goto" label="Show the card with this answer" action="box-main"
+                    onClick={() => ui.focusNode(current.id)} />
                 ) : (
-                  <IconButton icon="answer" label="Answer this follow-up (adds a card)" tone="primary" action="answer"
+                  <IconButton icon="answer" label="Answer this follow-up (adds a card)" tone="primary" action="box-main"
                     onClick={() => ui.runAction(current, 'answer')} />
                 )}
                 {node.actions.includes('ask') && (

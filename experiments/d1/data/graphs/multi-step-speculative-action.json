@@ -29,41 +29,54 @@
     }
    ],
    "states": {
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
       "edit"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "edit"
+     ],
+     "dots": [
+      {
+       "id": "f874750c67f247e5b81ac6b28a0828d1",
+       "question": "What problem does this paper address, and why does it matter?",
+       "status": "answered"
+      },
+      {
+       "id": "7d28331c6fc34e3e9b9a822976aca7be",
+       "question": "What is the core idea of the proposed approach?",
+       "status": "answered"
+      },
+      {
+       "id": "eb9324db543e460fa6976a330993d5d3",
+       "question": "How does the approach work, step by step?",
+       "status": "answered"
+      },
+      {
+       "id": "9cb5105fdedd4f23b59889d425be6daa",
+       "question": "How was the approach evaluated?",
+       "status": "answered"
+      },
+      {
+       "id": "0221221ca8bb4694a1fcedfbdd5f141f",
+       "question": "What are the main results compared to baselines?",
+       "status": "answered"
+      },
+      {
+       "id": "9e232d9f0403448092f5ff3d9ba0f8e6",
+       "question": "What are the limitations?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -89,18 +102,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -108,39 +112,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A1": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -166,18 +137,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -186,38 +148,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "b4d137d8ea6f447c8372f17860c25f0f",
+       "question": "What happens when an Actor call resolves at a non-root node?",
+       "status": "answered"
+      },
+      {
+       "id": "9c8a2d4ffc0a423d9c5402d471894276",
+       "question": "Why does raising breadth under a fixed budget shorten cascade chains?",
+       "status": "suggested"
+      },
+      {
+       "id": "a494e0e87d5044bd9e85dc01979cbca7",
+       "question": "Which conditions produce the longest cascades in MSSA?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -243,18 +199,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -263,38 +210,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "b10261a724714fb5ba100a055242bf04",
+       "question": "How does MSSA guarantee the committed trajectory matches a sequential agent's?",
+       "status": "answered"
+      },
+      {
+       "id": "b6992ab3483a4898a019a011e5d5fec9",
+       "question": "What equivalence predicate decides whether a speculative action matches ground truth?",
+       "status": "answered"
+      },
+      {
+       "id": "1b243ab72c044f5f9a52367fb2d14d09",
+       "question": "What happens to Actor calls deferred when the in-flight budget is full?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -320,18 +261,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -340,38 +272,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "4a30562a5817431796b0706a550a263d",
+       "question": "Why is the Actor pinned to a higher-latency provider than the Speculator?",
+       "status": "answered"
+      },
+      {
+       "id": "c242e4773a11476797583813a04d23ac",
+       "question": "How is API cost per episode computed from token usage?",
+       "status": "suggested"
+      },
+      {
+       "id": "8901164e268348e59dbecdd3f6510d68",
+       "question": "How are regular and cascaded hits distinguished in the hit-rate metrics?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -397,18 +323,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -417,38 +334,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "57d61824b3b340fd978db5554381e6b5",
+       "question": "Why does the GPT-120B/GPT-120B pair show the smallest time-saving gain?",
+       "status": "answered"
+      },
+      {
+       "id": "5c80086f0e5344f4abaa5a9b1687d4e9",
+       "question": "Why is MSSA's cost overhead only about 2x for the Qwen3 pair?",
+       "status": "suggested"
+      },
+      {
+       "id": "c6aec7df3bbd46f1b4ec0b5292961ddc",
+       "question": "What happens to time saving beyond an in-flight Actor cap of 20?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -474,18 +385,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -493,18 +395,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -530,18 +420,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -549,18 +430,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -574,17 +443,7 @@
    "question": "Why is MSSA's cost overhead only about 2x for the Qwen3 pair?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "c6aec7df3bbd46f1b4ec0b5292961ddc",
@@ -603,18 +462,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -623,38 +473,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "b1436f0866d5486c8d02cd07b27ff4a3",
+       "question": "What time-saving values occur at caps 5, 10, and 15?",
+       "status": "suggested"
+      },
+      {
+       "id": "7aa327d53435470196aa094201233075",
+       "question": "What does the budget curve imply about practical max_inflight_actor settings?",
+       "status": "answered"
+      },
+      {
+       "id": "a34eed738a14491e997f275ad0fc5be5",
+       "question": "Why do larger caps increase run-to-run noise?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -680,31 +524,13 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "N": {
+    "C": {
      "status": "not_in_paper",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "edit",
       "delete"
      ]
-    },
-    "Nq": {
-     "status": "not_in_paper",
-     "has_children": false,
-     "actions": [
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -730,18 +556,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -749,18 +566,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -774,17 +579,7 @@
    "question": "Why does raising breadth under a fixed budget shorten cascade chains?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "a494e0e87d5044bd9e85dc01979cbca7",
@@ -797,18 +592,9 @@
    "answer": "Two conditions. (1) A large Actor\u2013Speculator latency gap plus accurate Speculator predictions: then the tree resolves several levels deep while the root Actor is still in flight, producing long cascades. (2) Sufficiently large breadth b: the cascade-length distribution shifts rightward and its tail thickens as b grows, with mean cascade length rising from 1.6 at b=2 to a peak of 3.9 at b=10, and non-trivial mass at lengths 8\u201314 once b\u226510. Beyond b\u224810 the effect saturates\u2014extra breadth just consumes the fixed Actor budget at shallower depth, shortening cascades.",
    "quotes": [],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -817,14 +603,31 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "5a57e481bffa4a1c8fabf4b6e6d0e260",
+       "question": "How is a cascade's length defined and counted in the paper?",
+       "status": "answered"
+      },
+      {
+       "id": "bc09fbaf78c34fe0beef1ed796a7d19d",
+       "question": "Why does widening breadth stop improving the per-step hit probability?",
+       "status": "suggested"
+      },
+      {
+       "id": "47457f7e051a4415856c8932f4663b05",
+       "question": "How many steps per episode were used for the cascade-length analysis?",
+       "status": "suggested"
+      }
      ]
     }
    }
@@ -851,18 +654,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -871,38 +665,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "930996939d604765a1605068d6e81c54",
+       "question": "What max_tokens limits apply to the Actor and the Speculator?",
+       "status": "suggested"
+      },
+      {
+       "id": "2469c32268064db0880054c4f9dbefd2",
+       "question": "How must the Speculator format and order its b candidate moves?",
+       "status": "answered"
+      },
+      {
+       "id": "4c1735c50f074816825bd4cdc7f3c7bc",
+       "question": "What temperature and top_p settings are used for sampling?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -928,18 +716,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -948,38 +727,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "9e0b0617b41443519179c1c4ac244b81",
+       "question": "Which provider field is pinned in each request?",
+       "status": "answered"
+      },
+      {
+       "id": "1fddf8623385414fb293856005843d2f",
+       "question": "What happens if the Actor and Speculator are not pinned?",
+       "status": "answered"
+      },
+      {
+       "id": "b3b9cc1d3067494fb17f26184bb72ebf",
+       "question": "Why does OpenRouter provider variance matter for MSSA's speedups?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -993,17 +766,7 @@
    "question": "How is API cost per episode computed from token usage?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "8901164e268348e59dbecdd3f6510d68",
@@ -1027,18 +790,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1047,38 +801,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "b4810f43e1ba44d4ba624d37dfb5d3ea",
+       "question": "What is the first-hit rate in the step-0 opening move?",
+       "status": "suggested"
+      },
+      {
+       "id": "c1a84310ff1c4e8e9dd7743940d203e0",
+       "question": "At which breadth do cascaded hits overtake regular hits?",
+       "status": "answered"
+      },
+      {
+       "id": "35b0fc37ffa64f1e9df8d2c7d0865b3d",
+       "question": "How does cascade length change from b=2 to b=10?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1104,18 +852,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1124,38 +863,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "96066a81e38f402b90481581fbb327c3",
+       "question": "What turns each guessed action into a child node?",
+       "status": "suggested"
+      },
+      {
+       "id": "bac741333a6f46dead2fbe7513254562",
+       "question": "How many candidate actions does the Speculator return per node?",
+       "status": "suggested"
+      },
+      {
+       "id": "1853587bde584306aad9ff8abd1297f2",
+       "question": "What is the root node initialized from?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1181,18 +914,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1201,38 +925,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "991067fbd0f9486eb95084fbecf2dd1a",
+       "question": "What triggers a cascade to stop?",
+       "status": "suggested"
+      },
+      {
+       "id": "714656d9d47d44e48d48b974ffc32b7d",
+       "question": "What happens when the matching child's Actor is still pending?",
+       "status": "suggested"
+      },
+      {
+       "id": "c99ac1b08be742cf9997aaccfbbec30c",
+       "question": "What is tallied for each cascaded step?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1258,18 +976,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1277,18 +986,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1302,17 +999,7 @@
    "question": "What happens to Actor calls deferred when the in-flight budget is full?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "9cdd7270de944acd8a2ae422e87017ed",
@@ -1336,18 +1023,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1355,18 +1033,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1392,18 +1058,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1411,18 +1068,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1448,18 +1093,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1467,18 +1103,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1504,18 +1128,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1523,18 +1138,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1548,17 +1151,7 @@
    "question": "What turns each guessed action into a child node?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "bac741333a6f46dead2fbe7513254562",
@@ -1570,17 +1163,7 @@
    "question": "How many candidate actions does the Speculator return per node?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "1853587bde584306aad9ff8abd1297f2",
@@ -1592,17 +1175,7 @@
    "question": "What is the root node initialized from?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "b4810f43e1ba44d4ba624d37dfb5d3ea",
@@ -1614,17 +1187,7 @@
    "question": "What is the first-hit rate in the step-0 opening move?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "c1a84310ff1c4e8e9dd7743940d203e0",
@@ -1648,18 +1211,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1667,18 +1221,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1704,18 +1246,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1723,18 +1256,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1760,18 +1281,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1779,18 +1291,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1804,17 +1304,7 @@
    "question": "Why does widening breadth stop improving the per-step hit probability?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "47457f7e051a4415856c8932f4663b05",
@@ -1826,17 +1316,7 @@
    "question": "How many steps per episode were used for the cascade-length analysis?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "991067fbd0f9486eb95084fbecf2dd1a",
@@ -1848,17 +1328,7 @@
    "question": "What triggers a cascade to stop?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "714656d9d47d44e48d48b974ffc32b7d",
@@ -1870,17 +1340,7 @@
    "question": "What happens when the matching child's Actor is still pending?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "c99ac1b08be742cf9997aaccfbbec30c",
@@ -1892,17 +1352,7 @@
    "question": "What is tallied for each cascaded step?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "b1436f0866d5486c8d02cd07b27ff4a3",
@@ -1914,17 +1364,7 @@
    "question": "What time-saving values occur at caps 5, 10, and 15?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "7aa327d53435470196aa094201233075",
@@ -1948,18 +1388,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1967,18 +1398,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1992,17 +1411,7 @@
    "question": "Why do larger caps increase run-to-run noise?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "930996939d604765a1605068d6e81c54",
@@ -2014,17 +1423,7 @@
    "question": "What max_tokens limits apply to the Actor and the Speculator?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "2469c32268064db0880054c4f9dbefd2",
@@ -2048,18 +1447,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -2068,38 +1458,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "c0a297a20bdf461c99b0d81a5a5ebb5d",
+       "question": "What happens when a model returns a malformed or illegal move?",
+       "status": "answered"
+      },
+      {
+       "id": "86ac7458e63644edb28ce469bb1464c6",
+       "question": "Which observation fields does the chess environment supply at each step?",
+       "status": "suggested"
+      },
+      {
+       "id": "1c143a15397247e9a69122ebee604f90",
+       "question": "What does the shared system prompt require the Actor to return?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -2113,17 +1497,7 @@
    "question": "What temperature and top_p settings are used for sampling?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "c0a297a20bdf461c99b0d81a5a5ebb5d",
@@ -2147,18 +1521,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -2167,38 +1532,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "ea2bab4eaba842489f407db7e6b070ec",
+       "question": "What does the retry prompt remind the model about its role?",
+       "status": "answered"
+      },
+      {
+       "id": "99136f9c3856423b8c28c634eb05e2f8",
+       "question": "Where is the retry mechanism described in the paper?",
+       "status": "suggested"
+      },
+      {
+       "id": "eca573c14c87449e9002da3a843a6180",
+       "question": "What fixed budget limits move-retry attempts?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -2212,17 +1571,7 @@
    "question": "Which observation fields does the chess environment supply at each step?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "1c143a15397247e9a69122ebee604f90",
@@ -2234,17 +1583,7 @@
    "question": "What does the shared system prompt require the Actor to return?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "ea2bab4eaba842489f407db7e6b070ec",
@@ -2268,18 +1607,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -2287,18 +1617,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -2312,17 +1630,7 @@
    "question": "Where is the retry mechanism described in the paper?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "eca573c14c87449e9002da3a843a6180",
@@ -2334,17 +1642,7 @@
    "question": "What fixed budget limits move-retry attempts?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   }
  ]
 }

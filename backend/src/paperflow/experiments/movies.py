@@ -59,7 +59,10 @@ def graph_record(graph_id: str) -> dict:
     graph = store.get_graph(graph_id)
     paper = get_paper(graph.paper_id)
     nodes = sorted(store.graph_nodes(graph_id), key=lambda n: (n.depth, n.parent_id or "", n.position))
-    parents = {n.parent_id for n in nodes}
+    kids: dict[str, list[Node]] = {}
+    for n in nodes:
+        if n.parent_id:
+            kids.setdefault(n.parent_id, []).append(n)
     return {
         "graph_id": graph.id,
         "slug": slug(paper.filename if paper else graph.id),
@@ -73,44 +76,38 @@ def graph_record(graph_id: str) -> dict:
                 "id": n.id, "parent_id": n.parent_id, "depth": n.depth, "position": n.position,
                 "origin": n.origin, "status": n.status, "question": n.question, "answer": n.answer,
                 "quotes": [{k: q[k] for k in ("text", "page", "verified")} for q in n.quotes],
-                "states": box_states(n, graph, has_children=n.id in parents),
+                "states": box_states(n, graph, children=kids.get(n.id, [])),
             }
             for n in nodes
         ],
     }
 
 
-def box_states(node: Node, graph: Graph, *, has_children: bool) -> dict[str, dict]:
-    """The looks a box passes through while its graph grows, with the buttons each one shows.
+def box_states(node: Node, graph: Graph, *, children: list[Node]) -> dict[str, dict]:
+    """The looks a card takes while its graph grows (new card design), with what each shows.
 
-    S   unanswered (question only)
-    A0  answered, no children yet (offers "Suggest follow-ups")
-    A1  answered, with children
-    N   not in paper
-    A0q / A1q / Nq   the same with the quotes opened
-
+    Only answered questions are cards (answered or not in paper; the root from the start).
+    C   the card without a follow-up section
+    CF  the card with its follow-up section: one dot per suggested follow-up (seed questions
+        under the root, LLM follow-ups elsewhere) and the box showing one of them
     Buttons come from the backend's own `available_actions`, so they match the app exactly.
+    Unanswered questions get no looks: they are dots inside their parent's card.
     """
-    def look(status: str, children: bool) -> dict:
-        n = node.model_copy(update={
-            "status": status, "answer_outdated": False,
-            "answer": None if status == "suggested" else node.answer,
-        })
-        return {"status": status, "has_children": children,
-                "actions": available_actions(n, graph, children)}
+    if node.origin != "root" and node.status not in ("answered", "not_in_paper"):
+        return {}
+    dots = sorted((c for c in children if c.origin in ("template", "llm")), key=lambda c: c.position)
 
-    states: dict[str, dict] = {}
-    if node.origin != "root":
-        states["S"] = look("suggested", False)
-    if node.status == "answered":
-        states["A0"] = look("answered", False)
-        if has_children:
-            states["A1"] = look("answered", True)
-    elif node.status == "not_in_paper":
-        states["N"] = look("not_in_paper", False)
-    if node.quotes:
-        for key in [k for k in states if k != "S"]:
-            states[key + "q"] = {**states[key], "quotes_open": True}
+    def look(with_dots: bool) -> dict:
+        n = node.model_copy(update={"answer_outdated": False})
+        out = {"status": node.status, "has_followups": with_dots,
+               "actions": available_actions(n, graph, with_dots)}
+        if with_dots:
+            out["dots"] = [{"id": d.id, "question": d.question, "status": d.status} for d in dots]
+        return out
+
+    states = {"C": look(False)}
+    if dots:
+        states["CF"] = look(True)
     return states
 
 
@@ -291,7 +288,7 @@ def validate(graph: dict, events: list[Event]) -> None:
 # --- export ------------------------------------------------------------------------------------
 
 
-def export(out: Path, random_seeds: int = 1) -> list[dict]:
+def export(out: Path, random_seeds: int = 1, skip: tuple[str, ...] = ()) -> list[dict]:
     """Write graphs/<slug>.json and movies/<slug>__<policy>.json; return a summary row per movie."""
     (out / "graphs").mkdir(parents=True, exist_ok=True)
     (out / "movies").mkdir(parents=True, exist_ok=True)
@@ -301,6 +298,8 @@ def export(out: Path, random_seeds: int = 1) -> list[dict]:
     summary = []
     for gid in graph_ids:
         graph = graph_record(gid)
+        if graph["slug"] in skip:
+            continue
         (out / "graphs" / f"{graph['slug']}.json").write_text(json.dumps(graph, indent=1))
         movies = [("real", 0, real_movie(gid))]
         movies += [(p, 0, scripted_movie(graph, p)) for p in ("dfs", "bfs")]
@@ -322,8 +321,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--random-seeds", type=int, default=1, help="random-reader movies per graph")
+    parser.add_argument("--skip", action="append", default=[], help="graph slug to leave out (repeatable)")
     args = parser.parse_args()
-    rows = export(args.out, args.random_seeds)
+    rows = export(args.out, args.random_seeds, tuple(args.skip))
     print(f"{'graph':42} {'movie':8} {'boxes':>5} {'events':>6} {'appear':>6} {'answer':>6}")
     for r in rows:
         print(f"{r['graph']:42} {r['policy']:8} {r['boxes']:5} {r['events']:6} {r['appear']:6} {r['answer']:6}")

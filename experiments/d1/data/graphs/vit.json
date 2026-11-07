@@ -29,41 +29,54 @@
     }
    ],
    "states": {
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
       "edit"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "edit"
+     ],
+     "dots": [
+      {
+       "id": "9695120469504266b2a7f5a758fcda80",
+       "question": "What problem does this paper address, and why does it matter?",
+       "status": "answered"
+      },
+      {
+       "id": "3397f0e594bd43e9bd3ebe94ba09300e",
+       "question": "What is the core idea of the proposed approach?",
+       "status": "answered"
+      },
+      {
+       "id": "38be1579542e4c89937821c03896ade5",
+       "question": "How does the approach work, step by step?",
+       "status": "answered"
+      },
+      {
+       "id": "83aad20399cd45fbb5a6c62e54ccfba1",
+       "question": "How was the approach evaluated?",
+       "status": "answered"
+      },
+      {
+       "id": "99a9d3f896714581a6cdf2a36f32d0cd",
+       "question": "What are the main results compared to baselines?",
+       "status": "answered"
+      },
+      {
+       "id": "458aee28cb274b6d958e3d6b414aa842",
+       "question": "What are the limitations?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -89,18 +102,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -108,18 +112,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -145,18 +137,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -165,38 +148,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "2a3c43141cc14f568ccf745c12e4205a",
+       "question": "What are the layer counts, hidden sizes, heads, and parameters of the three ViT sizes?",
+       "status": "answered"
+      },
+      {
+       "id": "bc37e5ab59ee4d588484ee4236076a31",
+       "question": "What does the MLP block inside each Transformer encoder layer contain?",
+       "status": "suggested"
+      },
+      {
+       "id": "f186ca3961f64ec09ff47f7d20159326",
+       "question": "How does the hybrid architecture form its input sequence from a CNN?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -222,18 +199,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -241,18 +209,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -278,18 +234,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -298,38 +245,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "5eec80bead884a4587d9000cf109452c",
+       "question": "What ImageNet accuracy did self-supervised ViT-B/16 reach, and how far behind supervised pre-training?",
+       "status": "suggested"
+      },
+      {
+       "id": "50932677b9364a0b89aed21203eb8b71",
+       "question": "On 9M versus 90M JFT subsets, how did ViT and ResNet few-shot accuracy compare?",
+       "status": "answered"
+      },
+      {
+       "id": "1e6df2274ce64e6a812e8ea4ea3cf621",
+       "question": "Which positional embedding scheme scored highest in the ViT-B/16 ImageNet 5-shot ablation?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -355,18 +296,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -375,38 +307,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "bd0fbc399ca54fb0bfe3f026db0e9056",
+       "question": "What ObjectNet top-1 accuracy did ViT-H/14 achieve?",
+       "status": "suggested"
+      },
+      {
+       "id": "48c53d7edb5048dc8b69d1ad01173c9d",
+       "question": "At what resolutions were ViT-L/16 and ViT-H/14 fine-tuned on ImageNet?",
+       "status": "suggested"
+      },
+      {
+       "id": "65870d89aec54e0f9cb11d04ace184b2",
+       "question": "Were reported benchmark accuracies averaged over multiple fine-tuning runs?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -432,18 +358,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -451,39 +368,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A1": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -509,18 +393,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -529,38 +404,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "2fe4d1ee026f4a8189fbe97d09b25bdf",
+       "question": "What hidden size and MLP size does ViT-Base use?",
+       "status": "suggested"
+      },
+      {
+       "id": "09849a18048f48fc952f54ffcf2af35c",
+       "question": "How many heads does ViT-Huge use?",
+       "status": "answered"
+      },
+      {
+       "id": "78df8882d91e44f0859e7d6ebfdd36b4",
+       "question": "Which patch size makes ViT-Large computationally cheaper?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -574,17 +443,7 @@
    "question": "What does the MLP block inside each Transformer encoder layer contain?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "f186ca3961f64ec09ff47f7d20159326",
@@ -608,18 +467,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -627,18 +477,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -664,18 +502,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -684,38 +513,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "a384e88d76d848d2b968119051f8ea1c",
+       "question": "Which three regularization parameters were optimized to boost performance on smaller pre-training datasets?",
+       "status": "answered"
+      },
+      {
+       "id": "14f55eb31531487fb1e59948dda8b330",
+       "question": "On which pre-training dataset do ViT-Large and ViT-Base perform similarly?",
+       "status": "suggested"
+      },
+      {
+       "id": "4a83957da1154191879f6b49fc28b3f2",
+       "question": "What ImageNet top-1 did ViT-L/16 reach when pre-trained only on ImageNet?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -741,18 +564,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -760,18 +574,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -785,17 +587,7 @@
    "question": "What ImageNet accuracy did self-supervised ViT-B/16 reach, and how far behind supervised pre-training?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "50932677b9364a0b89aed21203eb8b71",
@@ -819,18 +611,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -838,18 +621,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -875,18 +646,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -895,38 +657,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "8c2c270776f9416aad7a30b65a6804d9",
+       "question": "What setting for positional embeddings was the default in other experiments?",
+       "status": "suggested"
+      },
+      {
+       "id": "cf209a0109b8415a9d2c3970113163f4",
+       "question": "What did the paper conclude about 1-D versus 2-D positional encodings?",
+       "status": "answered"
+      },
+      {
+       "id": "36980817c962471d9b75348564ed0d9e",
+       "question": "Why might positional encoding choices matter less for patch-level inputs?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -952,18 +708,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -971,18 +718,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -996,17 +731,7 @@
    "question": "What ObjectNet top-1 accuracy did ViT-H/14 achieve?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "48c53d7edb5048dc8b69d1ad01173c9d",
@@ -1018,17 +743,7 @@
    "question": "At what resolutions were ViT-L/16 and ViT-H/14 fine-tuned on ImageNet?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "65870d89aec54e0f9cb11d04ace184b2",
@@ -1040,17 +755,7 @@
    "question": "Were reported benchmark accuracies averaged over multiple fine-tuning runs?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "7d7382b2c6cc47e79336a05fe6ea892e",
@@ -1074,18 +779,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1093,18 +789,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1130,18 +814,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1149,18 +824,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1174,17 +837,7 @@
    "question": "On which pre-training dataset do ViT-Large and ViT-Base perform similarly?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "4a83957da1154191879f6b49fc28b3f2",
@@ -1208,18 +861,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1228,38 +872,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "7bec305ca35540f3886c6dc9f386e708",
+       "question": "How much better was ViT-L/16 with JFT pre-training than ImageNet pre-training?",
+       "status": "answered"
+      },
+      {
+       "id": "36f79913470a4c2cbb3ba4300dd656e8",
+       "question": "What accuracy did ViT-L/16 reach on ImageNet-ReaL after ImageNet-only pre-training?",
+       "status": "answered"
+      },
+      {
+       "id": "9d0120426f6f4205b93339bdb511683f",
+       "question": "Which dataset size first let ViT-L/16 surpass its ImageNet-only performance?",
+       "status": "not_in_paper"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1273,17 +911,7 @@
    "question": "What setting for positional embeddings was the default in other experiments?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "cf209a0109b8415a9d2c3970113163f4",
@@ -1307,18 +935,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1327,38 +946,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "840416f7352943049bb8fd7df7a31776",
+       "question": "Which training hyperparameters affected learned position-embedding similarity patterns?",
+       "status": "suggested"
+      },
+      {
+       "id": "b4b89f690f2447cea7cdde5707712495",
+       "question": "What size is each of the 2-D positional embedding's X and Y components?",
+       "status": "not_in_paper"
+      },
+      {
+       "id": "fe9f91258408416f835e33efc37ed7a3",
+       "question": "How were relative positional embeddings incorporated into attention?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1384,18 +997,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1403,18 +1007,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1428,17 +1020,7 @@
    "question": "What hidden size and MLP size does ViT-Base use?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "09849a18048f48fc952f54ffcf2af35c",
@@ -1462,18 +1044,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1481,18 +1054,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1506,17 +1067,7 @@
    "question": "Which patch size makes ViT-Large computationally cheaper?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "7bec305ca35540f3886c6dc9f386e708",
@@ -1540,18 +1091,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1559,18 +1101,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1596,18 +1126,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1615,18 +1136,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1652,31 +1161,13 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "N": {
+    "C": {
      "status": "not_in_paper",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "edit",
       "delete"
      ]
-    },
-    "Nq": {
-     "status": "not_in_paper",
-     "has_children": false,
-     "actions": [
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1690,17 +1181,7 @@
    "question": "Which training hyperparameters affected learned position-embedding similarity patterns?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "b4b89f690f2447cea7cdde5707712495",
@@ -1724,31 +1205,13 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "N": {
+    "C": {
      "status": "not_in_paper",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "edit",
       "delete"
      ]
-    },
-    "Nq": {
-     "status": "not_in_paper",
-     "has_children": false,
-     "actions": [
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1762,17 +1225,7 @@
    "question": "How were relative positional embeddings incorporated into attention?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   }
  ]
 }

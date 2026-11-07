@@ -47,7 +47,7 @@ try {
     meta: {
       measured_at: new Date().toISOString(), browser: `chromium ${browser.version()}`,
       viewport: VIEWPORT, device_scale_factor: DEVICE_SCALE, card_width: 340,
-      states: 'S unanswered | A0 answered, no children | A1 answered, with children | N not in paper | *q quotes open',
+      states: 'C card without follow-up section | CF card with its follow-up dots and box (new card design)',
       buttons: 'per look, each action button\'s rectangle relative to the card\'s top-left corner',
     },
     heights,
@@ -66,16 +66,16 @@ async function validateAgainstApp(page, heights) {
   let checked = 0
   const mismatches = []
   for (const g of graphs) {
-    const hasKids = new Set(g.nodes.map((n) => n.parent_id))
+    const cards = g.nodes.filter((n) => Object.keys(n.states).length)
     await page.goto(`${base}?graph=${g.graph_id}`)
-    await page.waitForFunction((n) => document.querySelectorAll('[data-node-id]').length === n, g.nodes.length,
+    await page.waitForFunction((n) => document.querySelectorAll('[data-node-id]').length === n, cards.length,
       { timeout: 30000 })
     await page.waitForTimeout(800) // let fonts and layout settle
     const canvas = await page.evaluate(() =>
       Object.fromEntries([...document.querySelectorAll('[data-node-id]')].map((el) =>
         [el.getAttribute('data-node-id'), Math.ceil(el.offsetHeight)])))
-    for (const n of g.nodes) {
-      const look = n.status === 'suggested' ? 'S' : n.status === 'not_in_paper' ? 'N' : hasKids.has(n.id) ? 'A1' : 'A0'
+    for (const n of cards) {
+      const look = n.states.CF ? 'CF' : 'C' // at the end, a card with follow-ups shows them
       const expected = heights[g.slug][n.id][look]
       checked++
       if (canvas[n.id] !== expected) mismatches.push({ graph: g.slug, node: n.id.slice(0, 8), look, expected, canvas: canvas[n.id] })

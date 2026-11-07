@@ -29,41 +29,54 @@
     }
    ],
    "states": {
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
       "edit"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "edit"
+     ],
+     "dots": [
+      {
+       "id": "750e98934ea246dea53cf2cc0fd891fe",
+       "question": "What problem does this paper address, and why does it matter?",
+       "status": "answered"
+      },
+      {
+       "id": "2c2103b243c44760a0400951f09d47f6",
+       "question": "What is the core idea of the proposed approach?",
+       "status": "answered"
+      },
+      {
+       "id": "f6bf5623ec1c465bb1f94d3645ec62c9",
+       "question": "How does the approach work, step by step?",
+       "status": "answered"
+      },
+      {
+       "id": "f4a1164235ac4ed8b84e739e522e635f",
+       "question": "How was the approach evaluated?",
+       "status": "answered"
+      },
+      {
+       "id": "b121d3afc13048bab79a3f2e27ed872e",
+       "question": "What are the main results compared to baselines?",
+       "status": "answered"
+      },
+      {
+       "id": "04f8609cf3934fea9a0c8a9ad82b57bc",
+       "question": "What are the limitations?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -89,18 +102,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -108,18 +112,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -145,18 +137,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -165,38 +148,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "81fc10bf09a7458e93fce811908cdd29",
+       "question": "What are PaLM-E-12B, 84B, and 562B composed of?",
+       "status": "answered"
+      },
+      {
+       "id": "e57e69ace67c484f9bbb12ba1e511dca",
+       "question": "How does PaLM-E refer to objects not easily named in words?",
+       "status": "answered"
+      },
+      {
+       "id": "fe63fa680e8345f997336d271c850a1d",
+       "question": "What changes when the LLM is frozen instead of finetuned?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -222,18 +199,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -241,39 +209,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A1": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -299,18 +234,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -318,39 +244,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A1": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -376,18 +269,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -396,38 +280,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "9e9c467b7ff2412fafbbe651e83c6abc",
+       "question": "How much does OSRT improve TAMP planning over the ViT-4B full mixture?",
+       "status": "answered"
+      },
+      {
+       "id": "34f22298c95c4eeaa6d3c41b7c43f469",
+       "question": "How does OK-VQA accuracy change from PaLM-E-12B to PaLM-E-562B?",
+       "status": "suggested"
+      },
+      {
+       "id": "37feae9655b54a98b703144cd17d458d",
+       "question": "What F1 scores does PaLM-E achieve in-distribution versus out-of-distribution mobile manipulation scenes?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -453,18 +331,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -472,18 +341,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -509,18 +366,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -529,38 +377,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "277140551e95456e89247006ece71ea6",
+       "question": "How many language tokens does the vocabulary contain?",
+       "status": "suggested"
+      },
+      {
+       "id": "1426e6f75af44d0b8d967fc7fc9478f1",
+       "question": "What pretrained vision model sizes are used besides ViT-4B?",
+       "status": "answered"
+      },
+      {
+       "id": "5f5bd47381884420b30d02bd0515f9f7",
+       "question": "How are the encoder outputs matched to the LLM embedding dimension?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -586,18 +428,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -606,38 +439,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "71d7792124514b0f8c1baf1a319443fc",
+       "question": "What special prompt prefix labels objects for referral?",
+       "status": "suggested"
+      },
+      {
+       "id": "0f642d305047482ca8b833c9d3e2dcff",
+       "question": "What problem do entity referrals solve in planning?",
+       "status": "suggested"
+      },
+      {
+       "id": "9e9ad38aaa73436aadf4c96ed86bff72",
+       "question": "Which low-level policies consume the <obj j> tokens?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -663,18 +490,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -683,38 +501,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "1099f969f0834547b0d6f91a2ecb042c",
+       "question": "Which encoder components are updated when the LLM is frozen?",
+       "status": "suggested"
+      },
+      {
+       "id": "ee763b9983354ba0b7c7427d4ddb54d7",
+       "question": "How does freezing affect zero-shot and few-shot performance on mobile manipulation?",
+       "status": "answered"
+      },
+      {
+       "id": "f3133684e03f42f5b18bbae45252e778",
+       "question": "What prompting setup is used for frozen PaLM-E in TAMP tasks?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -740,18 +552,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -760,38 +563,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "8ad1a83585034af0b50e04fe6e665083",
+       "question": "What are OSRT's TAMP planning scores without VQA data?",
+       "status": "suggested"
+      },
+      {
+       "id": "b270bfae5d5f4a1fa960ebada086ecca",
+       "question": "Are OSRT's object slots frozen during PaLM-E training?",
+       "status": "answered"
+      },
+      {
+       "id": "8c730612413244faa8fb80e448aed32f",
+       "question": "How many embedding vectors does each OSRT object slot produce?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -817,18 +614,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -836,18 +624,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -861,17 +637,7 @@
    "question": "How does OK-VQA accuracy change from PaLM-E-12B to PaLM-E-562B?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "37feae9655b54a98b703144cd17d458d",
@@ -883,17 +649,7 @@
    "question": "What F1 scores does PaLM-E achieve in-distribution versus out-of-distribution mobile manipulation scenes?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "4657f72f7f48416eb1fbc07e4ba03955",
@@ -917,18 +673,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -936,18 +683,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -973,18 +708,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -992,18 +718,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1029,18 +743,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1049,38 +754,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "0dd95e1d9ed14b1ca75e5041ce614720",
+       "question": "What language model size guides the mobile manipulation policies?",
+       "status": "suggested"
+      },
+      {
+       "id": "8594b7ad6efa4782b77e779147eb2392",
+       "question": "Which task demonstrates 1 Hz replanning with 5 Hz low-level actions?",
+       "status": "answered"
+      },
+      {
+       "id": "f0b4130ceaa84a34b8f07373b0555d1b",
+       "question": "How many sequences train the long-horizon mobile manipulation model?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1094,17 +793,7 @@
    "question": "What language model size guides the mobile manipulation policies?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "8594b7ad6efa4782b77e779147eb2392",
@@ -1128,18 +817,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1147,18 +827,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1184,18 +852,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1203,18 +862,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1228,17 +875,7 @@
    "question": "How many language tokens does the vocabulary contain?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "1426e6f75af44d0b8d967fc7fc9478f1",
@@ -1262,18 +899,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1281,18 +909,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1318,18 +934,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1337,18 +944,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1362,17 +957,7 @@
    "question": "What special prompt prefix labels objects for referral?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "0f642d305047482ca8b833c9d3e2dcff",
@@ -1384,17 +969,7 @@
    "question": "What problem do entity referrals solve in planning?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "9e9ad38aaa73436aadf4c96ed86bff72",
@@ -1406,17 +981,7 @@
    "question": "Which low-level policies consume the <obj j> tokens?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "8ad1a83585034af0b50e04fe6e665083",
@@ -1428,17 +993,7 @@
    "question": "What are OSRT's TAMP planning scores without VQA data?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "b270bfae5d5f4a1fa960ebada086ecca",
@@ -1457,18 +1012,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1477,38 +1023,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "39b410ff4af24c8393c9ea60cb9602a8",
+       "question": "What architecture discovers OSRT object slots without segmentations?",
+       "status": "suggested"
+      },
+      {
+       "id": "d1176987e60f48b988d59e3bd309f2da",
+       "question": "What task trains OSRT's 3D scene representations?",
+       "status": "not_in_paper"
+      },
+      {
+       "id": "63158717cc8843b181cd3b6d32341a1f",
+       "question": "How is each OSRT slot projected into language embeddings?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1529,18 +1069,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1548,18 +1079,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1573,17 +1092,7 @@
    "question": "Which encoder components are updated when the LLM is frozen?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "ee763b9983354ba0b7c7427d4ddb54d7",
@@ -1607,18 +1116,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1626,18 +1126,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1651,17 +1139,7 @@
    "question": "What prompting setup is used for frozen PaLM-E in TAMP tasks?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "39b410ff4af24c8393c9ea60cb9602a8",
@@ -1673,17 +1151,7 @@
    "question": "What architecture discovers OSRT object slots without segmentations?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "d1176987e60f48b988d59e3bd309f2da",
@@ -1707,31 +1175,13 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "N": {
+    "C": {
      "status": "not_in_paper",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "edit",
       "delete"
      ]
-    },
-    "Nq": {
-     "status": "not_in_paper",
-     "has_children": false,
-     "actions": [
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1745,17 +1195,7 @@
    "question": "How is each OSRT slot projected into language embeddings?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   }
  ]
 }

@@ -15,9 +15,9 @@ import { edgePath } from '../graph/placement'
 
 interface StateSpec {
   status: GraphNode['status']
-  has_children: boolean
+  has_followups: boolean
   actions: NodeAction[]
-  quotes_open?: boolean
+  dots?: { id: string; question: string; status: GraphNode['status'] }[] // look CF: the follow-up dots
 }
 
 interface GraphRecord {
@@ -39,21 +39,27 @@ async function measureCards(graphs: GraphRecord[]): Promise<{ heights: Heights; 
   const buttonsOut: Buttons = {}
   for (const g of graphs) {
     const nodes = new Map<string, GraphNode>()
-    const variants: { key: string; nodeId: string; state: string; open: boolean }[] = []
+    const dotsOf = new Map<string, GraphNode[]>()
+    const variants: { key: string; nodeId: string; state: string }[] = []
     for (const n of g.nodes) {
       for (const [state, s] of Object.entries(n.states)) {
         const key = `${n.id}|${state}`
-        const answered = s.status !== 'suggested'
         nodes.set(key, {
           id: key, parent_id: n.parent_id, depth: n.depth, position: n.position, question: n.question,
-          origin: n.origin, status: s.status, answer: answered ? n.answer : null, answer_outdated: false,
-          quotes: answered ? n.quotes : [], error: null, actions: s.actions,
+          origin: n.origin, status: s.status, answer: n.answer, answer_outdated: false,
+          quotes: n.quotes, error: null, actions: s.actions,
         })
-        variants.push({ key, nodeId: n.id, state, open: !!s.quotes_open })
+        // the follow-up dots of look CF, as unanswered children (the box then shows the first one)
+        dotsOf.set(key, (s.dots ?? []).map((d, i) => ({
+          id: `${key}|dot${i}`, parent_id: key, depth: n.depth + 1, position: i, question: d.question,
+          origin: 'llm' as const, status: 'suggested' as const, answer: null, answer_outdated: false,
+          quotes: [], error: null, actions: [],
+        })))
+        variants.push({ key, nodeId: n.id, state })
       }
     }
     const ui: GraphUi = {
-      nodes, headline: g.headline, childrenOf: () => [], pending: new Map(),
+      nodes, headline: g.headline, childrenOf: (id) => dotsOf.get(id) ?? [], pending: new Map(),
       runAction: () => {}, askQuestion: () => {}, openQuote: () => {}, focusNode: () => {}, reportHeight: () => {},
     }
 
@@ -74,10 +80,6 @@ async function measureCards(graphs: GraphRecord[]): Promise<{ heights: Heights; 
         </GraphUiContext.Provider>,
       ),
     )
-    // Open the quotes on the variants that need them, the same way a user does.
-    for (const v of variants.filter((v) => v.open)) {
-      host.querySelector<HTMLButtonElement>(`[data-variant="${CSS.escape(v.key)}"] .quotes-toggle`)?.click()
-    }
     await nextFrame()
     await nextFrame()
 
@@ -107,6 +109,7 @@ interface RenderSpec {
   positions: Record<string, { x: number; y: number }>
   looks: Record<string, string>
   heights: Record<string, Record<string, number>>
+  paths?: Record<string, { x: number; y: number }[]> // arrows as the layout routed them (else the shared rule)
   title: string
   scale: number
 }
@@ -114,7 +117,7 @@ interface RenderSpec {
 let figureRoot: ReturnType<typeof createRoot> | null = null
 
 /** Draw a graph's cards at given canvas positions (for figures of layout snapshots). */
-async function renderLayout({ graph, positions, looks, heights, title, scale }: RenderSpec): Promise<void> {
+async function renderLayout({ graph, positions, looks, heights, paths, title, scale }: RenderSpec): Promise<void> {
   await document.fonts.ready
   const ids = Object.keys(positions)
   const byId = new Map(graph.nodes.map((n) => [n.id, n]))
@@ -129,24 +132,31 @@ async function renderLayout({ graph, positions, looks, heights, title, scale }: 
   const at = (id: string) => ({ x: positions[id].x - minX + pad, y: positions[id].y - minY + pad })
 
   const nodes = new Map<string, GraphNode>()
+  const dotsOf = new Map<string, GraphNode[]>()
   for (const id of ids) {
     const n = byId.get(id)!
     const s = n.states[looks[id]]
-    const answered = s.status !== 'suggested'
     nodes.set(id, {
       id, parent_id: n.parent_id, depth: n.depth, position: n.position, question: n.question, origin: n.origin,
-      status: s.status, answer: answered ? n.answer : null, answer_outdated: false,
-      quotes: answered ? n.quotes : [], error: null, actions: s.actions,
+      status: s.status, answer: n.answer, answer_outdated: false, quotes: n.quotes, error: null, actions: s.actions,
     })
+    // dots as they stand at the end: green for follow-ups that became cards
+    dotsOf.set(id, (s.dots ?? []).map((d, i) => ({
+      id: `${id}|dot${i}`, parent_id: id, depth: n.depth + 1, position: i, question: d.question, origin: 'llm' as const,
+      status: d.status, answer: d.status === 'suggested' ? null : '', answer_outdated: false, quotes: [], error: null, actions: [],
+    })))
   }
   const ui: GraphUi = {
-    nodes, headline: graph.headline, childrenOf: () => [], pending: new Map(),
+    nodes, headline: graph.headline, childrenOf: (id) => dotsOf.get(id) ?? [], pending: new Map(),
     runAction: () => {}, askQuestion: () => {}, openQuote: () => {}, focusNode: () => {}, reportHeight: () => {},
   }
   const edges = ids.filter((id) => byId.get(id)!.parent_id && positions[byId.get(id)!.parent_id!]).map((id) => {
     // Same arrow geometry as the scorecard: from the side of the parent that faces the child.
     const pid = byId.get(id)!.parent_id!
-    const pts = edgePath({ ...at(pid), w: NODE_WIDTH, h: h(pid) }, { ...at(id), w: NODE_WIDTH, h: h(id) })
+    const shift = (p: { x: number; y: number }) => [p.x - minX + pad, p.y - minY + pad]
+    const pts = paths?.[id]
+      ? paths[id].map(shift)
+      : edgePath({ ...at(pid), w: NODE_WIDTH, h: h(pid) }, { ...at(id), w: NODE_WIDTH, h: h(id) })
     return `M${pts.map(([x, y]) => `${x},${y}`).join(' L')}`
   })
 
@@ -159,7 +169,12 @@ async function renderLayout({ graph, positions, looks, heights, title, scale }: 
         <div style={{ width: W * scale, height: H * scale, position: 'relative', overflow: 'hidden', border: '1px solid #d0d7de' }}>
           <div style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'absolute' }}>
             <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
-              {edges.map((d, i) => <path key={i} d={d} fill="none" stroke="#8c959f" strokeWidth={2} />)}
+              <defs>
+                <marker id="fig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="#8c959f" />
+                </marker>
+              </defs>
+              {edges.map((d, i) => <path key={i} d={d} fill="none" stroke="#8c959f" strokeWidth={2} markerEnd="url(#fig-arrow)" />)}
             </svg>
             <GraphUiContext.Provider value={ui}>
               <div className="tl-container tl-theme__light" style={{ position: 'absolute', inset: 0, background: 'transparent' }}>

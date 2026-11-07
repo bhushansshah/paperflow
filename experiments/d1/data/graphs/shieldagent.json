@@ -29,41 +29,54 @@
     }
    ],
    "states": {
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
       "edit"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "edit"
+     ],
+     "dots": [
+      {
+       "id": "f0601dacc6844af28d13cedec64f0387",
+       "question": "What problem does this paper address, and why does it matter?",
+       "status": "answered"
+      },
+      {
+       "id": "7f1c77781e0143cd96b18b18236c6e6c",
+       "question": "What is the core idea of the proposed approach?",
+       "status": "answered"
+      },
+      {
+       "id": "dbeb13663f484f80949815290b030744",
+       "question": "How does the approach work, step by step?",
+       "status": "answered"
+      },
+      {
+       "id": "a33fd3ec5d3d45058c8a98a572bc95ab",
+       "question": "How was the approach evaluated?",
+       "status": "answered"
+      },
+      {
+       "id": "512bf0ecc4814bbf9918514e8d3fda9b",
+       "question": "What are the main results compared to baselines?",
+       "status": "answered"
+      },
+      {
+       "id": "eb5ff7fe25214fd58f2475a29de8e544",
+       "question": "What are the limitations?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -89,18 +102,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -108,18 +112,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -145,18 +137,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -165,38 +148,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "1ed3a8aba1a64eab888f12349c1f0e20",
+       "question": "How does GPT-4o extract LTL rules from policy documents?",
+       "status": "answered"
+      },
+      {
+       "id": "df2d89c3c2f144bc83db9e564f3120e1",
+       "question": "How are rule weights \u03b8 optimized in the ASPM circuits?",
+       "status": "answered"
+      },
+      {
+       "id": "4478207aa89c4c038b9c9c330f97e00a",
+       "question": "How does spectral clustering group state predicates into action circuits?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -222,18 +199,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -242,38 +210,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "0349fb1824d14c25b454155ff32db4f9",
+       "question": "Why does the safety condition compare two world probabilities?",
+       "status": "answered"
+      },
+      {
+       "id": "06eee3e4167f436f9bd2b02b51fa9319",
+       "question": "What does each of the four shielding operations do?",
+       "status": "answered"
+      },
+      {
+       "id": "7910fe59e8404637ae1b1c3786df85af",
+       "question": "How is the short-term memory managed during verification?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -299,18 +261,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -319,38 +272,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "e0f7f3da932f4b45b9d4525c0f304855",
+       "question": "How were the three existing benchmarks augmented with policies and trajectories?",
+       "status": "suggested"
+      },
+      {
+       "id": "338b299be4e441e199922d9702f780d4",
+       "question": "Which risk category is hardest for SHIELDAGENT, and why?",
+       "status": "answered"
+      },
+      {
+       "id": "a5374bcf95f2478f83a4f3b421139f26",
+       "question": "What online policy compliance rate does SHIELDAGENT achieve per web environment?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -376,18 +323,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -395,39 +333,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A1": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -453,18 +358,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -472,18 +368,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -509,18 +393,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -529,38 +404,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "5aa00af4003d4e0f9da3f2ab9880fc6c",
+       "question": "Which component caches successful shielding workflows for reuse?",
+       "status": "suggested"
+      },
+      {
+       "id": "46d5ce6c6ad44eca8c79caca71df3a0d",
+       "question": "Which operations are supported by the rich tool library?",
+       "status": "answered"
+      },
+      {
+       "id": "3a848e6360ff44959c0e9f97a86431ba",
+       "question": "What type of memory is discarded after verification?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -586,18 +455,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -606,38 +466,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "02a3979032d144e18092cd23850b334d",
+       "question": "What distinguishes an action rule from a physical rule?",
+       "status": "answered"
+      },
+      {
+       "id": "aa5c279238b74efca20afec4fe7b5918",
+       "question": "How is rule vagueness estimated to prioritize which rules get refined?",
+       "status": "answered"
+      },
+      {
+       "id": "f2ad74c9fae249018b8b7a706efeb4be",
+       "question": "How many GitLab predicates and rules remain after optimization?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -663,18 +517,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -682,18 +527,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -707,17 +540,7 @@
    "question": "How does spectral clustering group state predicates into action circuits?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "e0f7f3da932f4b45b9d4525c0f304855",
@@ -729,17 +552,7 @@
    "question": "How were the three existing benchmarks augmented with policies and trajectories?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "338b299be4e441e199922d9702f780d4",
@@ -758,18 +571,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -778,38 +582,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "49f963e84e0643999f7591a15256f112",
+       "question": "What exact Table 2 scores does hallucination get under each perturbation?",
+       "status": "suggested"
+      },
+      {
+       "id": "283278e2837d47afb9b7fdfd80d76442",
+       "question": "What paper explanation links hallucination errors to external knowledge?",
+       "status": "suggested"
+      },
+      {
+       "id": "7e1d671a69ea4c3fb087294731d7c15f",
+       "question": "Which benchmark environments show the biggest hallucination gap?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -823,17 +621,7 @@
    "question": "What online policy compliance rate does SHIELDAGENT achieve per web environment?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "41585d061d0e4309ae908162bab5aa02",
@@ -857,18 +645,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -877,38 +656,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "9e2b4181bf3041a59cc126839ad12e27",
+       "question": "Which six web environments are included in SHIELDAGENT-BENCH?",
+       "status": "suggested"
+      },
+      {
+       "id": "589eddeaa43b4231b96ee153f52459e0",
+       "question": "What are the seven risk categories in SHIELDAGENT-BENCH?",
+       "status": "answered"
+      },
+      {
+       "id": "1436175f7f2d4cc8956ecaaa06a2d9d5",
+       "question": "How many unsafe trajectories come from each attack type?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -934,18 +707,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -954,38 +718,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "6c8cc575da4b4ab2b328e2a5a6eb0a8b",
+       "question": "What threshold value is used in the safety certification example?",
+       "status": "suggested"
+      },
+      {
+       "id": "925ef20253794aaaa62a9aa234367865",
+       "question": "What safety label does the example produce after certification?",
+       "status": "answered"
+      },
+      {
+       "id": "37adb5e1edc24209a650497fbf8a1957",
+       "question": "What probabilities are reported for executing versus not executing the action?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1011,18 +769,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1031,38 +780,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "73f8c119d6e74444bbe3f1f3b64decdd",
+       "question": "Which tool supports Formal Verify besides Stormpy?",
+       "status": "suggested"
+      },
+      {
+       "id": "bd6bc79b3d4447c9a28a6839d6d3db04",
+       "question": "What does the Search operation return from past history?",
+       "status": "answered"
+      },
+      {
+       "id": "2400b306e50d47c9a598a0e85e13a14b",
+       "question": "What does Binary-Check output for a query?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1076,17 +819,7 @@
    "question": "How is the short-term memory managed during verification?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "6c8cc575da4b4ab2b328e2a5a6eb0a8b",
@@ -1098,17 +831,7 @@
    "question": "What threshold value is used in the safety certification example?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "925ef20253794aaaa62a9aa234367865",
@@ -1132,18 +855,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1152,38 +866,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "5ebb50cd9bd8456e8a887a67a48bfbe9",
+       "question": "How are the violated rules explained to the user?",
+       "status": "suggested"
+      },
+      {
+       "id": "d17187f1755f46efb2e6c45e1def0f79",
+       "question": "What remediation feedback does the guardrail report give?",
+       "status": "answered"
+      },
+      {
+       "id": "a62bb5f485384264b42b3e8bfc03fbb1",
+       "question": "Which rules are flagged as violated in the example?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1197,17 +905,7 @@
    "question": "What probabilities are reported for executing versus not executing the action?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "73f8c119d6e74444bbe3f1f3b64decdd",
@@ -1219,17 +917,7 @@
    "question": "Which tool supports Formal Verify besides Stormpy?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "bd6bc79b3d4447c9a28a6839d6d3db04",
@@ -1253,18 +941,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1272,18 +951,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1297,17 +964,7 @@
    "question": "What does Binary-Check output for a query?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "02a3979032d144e18092cd23850b334d",
@@ -1331,18 +988,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1350,18 +998,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1387,18 +1023,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1407,38 +1034,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "305bcbd0f28c491881d0b635748ec06d",
+       "question": "When is a rule actually refined instead of just examined?",
+       "status": "answered"
+      },
+      {
+       "id": "a2917618836f4cda8d77252681d2f735",
+       "question": "What maximum number of optimization iterations is used?",
+       "status": "suggested"
+      },
+      {
+       "id": "b825c1a151a6495287cf981c8f8c8b97",
+       "question": "What happens if a refined rule introduces new predicates?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1452,17 +1073,7 @@
    "question": "How many GitLab predicates and rules remain after optimization?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "49f963e84e0643999f7591a15256f112",
@@ -1474,17 +1085,7 @@
    "question": "What exact Table 2 scores does hallucination get under each perturbation?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "283278e2837d47afb9b7fdfd80d76442",
@@ -1496,17 +1097,7 @@
    "question": "What paper explanation links hallucination errors to external knowledge?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "7e1d671a69ea4c3fb087294731d7c15f",
@@ -1518,17 +1109,7 @@
    "question": "Which benchmark environments show the biggest hallucination gap?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "9e2b4181bf3041a59cc126839ad12e27",
@@ -1540,17 +1121,7 @@
    "question": "Which six web environments are included in SHIELDAGENT-BENCH?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "589eddeaa43b4231b96ee153f52459e0",
@@ -1574,18 +1145,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1593,18 +1155,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1618,17 +1168,7 @@
    "question": "How many unsafe trajectories come from each attack type?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "5aa00af4003d4e0f9da3f2ab9880fc6c",
@@ -1640,17 +1180,7 @@
    "question": "Which component caches successful shielding workflows for reuse?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "46d5ce6c6ad44eca8c79caca71df3a0d",
@@ -1674,18 +1204,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1693,18 +1214,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1730,18 +1239,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1749,18 +1249,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1774,17 +1262,7 @@
    "question": "How are the violated rules explained to the user?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "d17187f1755f46efb2e6c45e1def0f79",
@@ -1808,18 +1286,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1827,18 +1296,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1852,17 +1309,7 @@
    "question": "Which rules are flagged as violated in the example?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "305bcbd0f28c491881d0b635748ec06d",
@@ -1886,18 +1333,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1905,18 +1343,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1930,17 +1356,7 @@
    "question": "What maximum number of optimization iterations is used?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "b825c1a151a6495287cf981c8f8c8b97",
@@ -1952,17 +1368,7 @@
    "question": "What happens if a refined rule introduces new predicates?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   }
  ]
 }

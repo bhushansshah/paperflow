@@ -128,23 +128,28 @@ export function overlap(rects) {
 
 /**
  * Closeness, clean lines and neatness of the boxes on the canvas.
- * rects: id -> rect; parentOf: id -> parent id (or null).
+ * rects: id -> rect; parentOf: id -> parent id (or null); paths (optional): id -> the arrow as
+ * the layout drew it ([{x, y}, ...]); without it, arrows follow the shared rule (edgePath).
  */
-export function messiness(rects, parentOf) {
+export function messiness(rects, parentOf, paths = null) {
   const ids = [...rects.keys()]
   const edges = ids.filter((id) => parentOf.get(id) && rects.has(parentOf.get(id))).map((id) => {
     const p = parentOf.get(id)
-    const pts = edgePath(rects.get(p), rects.get(id))
+    const pts = paths?.get(id)?.map((q) => [q.x, q.y]) ?? edgePath(rects.get(p), rects.get(id))
     return { child: id, parent: p, segs: segments(pts), length: pathLength(pts) }
   })
 
   // Lines: arrow pairs that cross (arrows sharing a box are exempt), arrows through other boxes.
-  let crossings = 0
+  // Separate arrows: two arrows from the same parent that touch anywhere other than at a shared
+  // start point (they run on top of each other, or cross) read as one line, not as two.
+  let crossings = 0, siblingsTouching = 0
   for (let i = 0; i < edges.length; i++) {
     for (let j = i + 1; j < edges.length; j++) {
       const e = edges[i], f = edges[j]
-      if (e.parent === f.parent || e.child === f.parent || f.child === e.parent) continue
-      if (e.segs.some((s) => f.segs.some((t) => segmentsMeet(s, t)))) crossings++
+      if (e.child === f.parent || f.child === e.parent) continue
+      const meet = e.segs.some((s) => f.segs.some((t) => segmentsMeet(s, t)))
+      if (e.parent === f.parent) siblingsTouching += meet ? 1 : 0
+      else crossings += meet ? 1 : 0
     }
   }
   let behind = 0
@@ -188,6 +193,7 @@ export function messiness(rects, parentOf) {
     mean_arrow_px: edges.length ? edges.reduce((s, e) => s + e.length, 0) / edges.length : 0,
     intruders,
     crossings,
+    sibling_arrows_touching: siblingsTouching,
     arrows_behind_boxes: behind,
     children_above_parent: above,
     pct_aligned: all.length > 1 ? (100 * aligned) / all.length : 100,

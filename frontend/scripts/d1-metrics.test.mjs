@@ -61,7 +61,19 @@ test('crossing arrows, arrows behind boxes, children above parents', () => {
   assert.equal(up.children_above_parent, 1)
 })
 
-test('intruders: a box of another branch inside a family area', () => {
+test('sibling arrows that share a line are counted; separate ones are not', () => {
+  const rects = new Map([['p', box(0, 0)], ['a', box(-200, 300)], ['b', box(200, 300)]])
+  // shared rule: both leave the bottom centre and run down the same stem -> touching
+  assert.equal(messiness(rects, parents({ p: null, a: 'p', b: 'p' })).sibling_arrows_touching, 1)
+  // own connection points and lanes -> separate
+  const paths = new Map([
+    ['a', [{ x: 100, y: 100 }, { x: 100, y: 180 }, { x: -30, y: 180 }, { x: -30, y: 300 }]],
+    ['b', [{ x: 240, y: 100 }, { x: 240, y: 160 }, { x: 370, y: 160 }, { x: 370, y: 300 }]],
+  ])
+  assert.equal(messiness(rects, parents({ p: null, a: 'p', b: 'p' }), paths).sibling_arrows_touching, 0)
+})
+
+test('intruders: a box of another branch between a parent and its child', () => {
   const rects = new Map([
     ['p', box(0, 0)], ['c1', box(0, 200)], ['c2', box(800, 200)], // family spans x 0..1140
     ['other', box(400, 200)], // from another branch, sitting between the siblings

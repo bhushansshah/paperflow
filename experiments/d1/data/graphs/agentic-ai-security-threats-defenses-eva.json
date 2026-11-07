@@ -29,41 +29,49 @@
     }
    ],
    "states": {
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
       "edit"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "edit"
+     ],
+     "dots": [
+      {
+       "id": "493e2905aa464aac9b7d0336e239e777",
+       "question": "What area does this survey cover, and why is it needed?",
+       "status": "answered"
+      },
+      {
+       "id": "2bcf070e527644ff9ad484b897c853cc",
+       "question": "How does the survey organize the field?",
+       "status": "answered"
+      },
+      {
+       "id": "770a2af4af73462a80ad4b003c2f3b1b",
+       "question": "What are the main categories of approaches?",
+       "status": "answered"
+      },
+      {
+       "id": "c2bcadcc0a10406493b55216e75151cb",
+       "question": "How do the approaches compare?",
+       "status": "answered"
+      },
+      {
+       "id": "4043ad282edb4866b4e3946f7075c11e",
+       "question": "What open problems and future directions does it identify?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -89,18 +97,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -108,18 +107,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -145,18 +132,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -164,39 +142,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A1": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -222,18 +167,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -242,38 +178,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "960c5e2c54874756bc4b0a2dae1d44f4",
+       "question": "How does Melon detect indirect prompt injection at runtime?",
+       "status": "answered"
+      },
+      {
+       "id": "e194fc093c5c42bc9ac61596abd94717",
+       "question": "What limits GuardAgent's scalability across different agents?",
+       "status": "suggested"
+      },
+      {
+       "id": "5088b1a997ac4373953f489c482fe1ee",
+       "question": "What trade-off does sandboxing impose in multi-agent settings?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -299,18 +229,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -319,38 +240,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "fb4d4c2969434ba2b000309abe80fdfa",
+       "question": "How does known-answer detection reveal a system-wide prompt injection compromise?",
+       "status": "suggested"
+      },
+      {
+       "id": "f7f0c0c891364da6ad1de9c7ac2b591d",
+       "question": "What did Jia et al. find about defensive fine-tuning trade-offs?",
+       "status": "answered"
+      },
+      {
+       "id": "a4d6fff903d148239986837b8bae6c00",
+       "question": "How does DataSentinel formulate prompt injection detection as minimax optimization?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -376,18 +291,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -395,18 +301,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -432,18 +326,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -452,38 +337,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "1fc51179eb0242a7b62968308bbd4d5c",
+       "question": "What subcategories structure autonomous cyber-exploitation and tool abuse threats?",
+       "status": "answered"
+      },
+      {
+       "id": "ab1d328b02f644fcba26f3496cde7b25",
+       "question": "What three dimensions characterize interface and environment risks?",
+       "status": "answered"
+      },
+      {
+       "id": "b36495bad6c44fdcbebd60665e328221",
+       "question": "What governance measures does the survey recommend for autonomous agents?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -509,18 +388,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -529,38 +399,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "fd1fa4eaf12c4686a17b0555a7a8273a",
+       "question": "What benchmark uses pass\u2227k to measure repeated-run reliability?",
+       "status": "suggested"
+      },
+      {
+       "id": "03482ea1d22f488a87402f4c801346ec",
+       "question": "Which benchmark assesses enterprise web-agent safety with CuP and Risk Ratio?",
+       "status": "answered"
+      },
+      {
+       "id": "53e13d0977c240ee998b039476bd0356",
+       "question": "Which benchmark evaluates safety risk awareness in agent trajectories?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -581,18 +445,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -601,38 +456,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "18b085cd7a1446f6b9acc73289602dc1",
+       "question": "What verification steps does Melon add after masked re-execution?",
+       "status": "suggested"
+      },
+      {
+       "id": "da56b5366bed43f28b5c41e3b5b008a7",
+       "question": "Which defense gap does Melon address beyond prompt augmentation?",
+       "status": "not_in_paper"
+      },
+      {
+       "id": "8a06f10b47df46c281eb96923177130d",
+       "question": "Why is Melon considered training-free?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -646,17 +495,7 @@
    "question": "What limits GuardAgent's scalability across different agents?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "5088b1a997ac4373953f489c482fe1ee",
@@ -680,18 +519,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -699,18 +529,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -724,17 +542,7 @@
    "question": "How does known-answer detection reveal a system-wide prompt injection compromise?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "f7f0c0c891364da6ad1de9c7ac2b591d",
@@ -758,18 +566,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -777,18 +576,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -802,17 +589,7 @@
    "question": "How does DataSentinel formulate prompt injection detection as minimax optimization?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "1fc51179eb0242a7b62968308bbd4d5c",
@@ -836,18 +613,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -856,38 +624,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "3951b9ea36724957b08c5b66d8d3dfb0",
+       "question": "How do indirect prompt injections differ from direct ones?",
+       "status": "answered"
+      },
+      {
+       "id": "ab9f690c71374697ac35b193cbe8fc01",
+       "question": "What evidence shows indirect prompt injection can bypass defenses?",
+       "status": "answered"
+      },
+      {
+       "id": "fa33f6de184b45449a05781e723dcc71",
+       "question": "Why are indirect prompt injections harder to detect?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -913,18 +675,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -932,18 +685,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -957,17 +698,7 @@
    "question": "What governance measures does the survey recommend for autonomous agents?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "5633be74ff064fdea6f9e5d2577b9ff9",
@@ -991,18 +722,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1011,38 +733,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "98d5afa9c50f4944b4177e67262849a1",
+       "question": "Which MCP attack types cause denial of service?",
+       "status": "suggested"
+      },
+      {
+       "id": "e0f2c7a468234df1a8718a2f8dd35dc1",
+       "question": "How can A2A enable malicious agent impersonation?",
+       "status": "suggested"
+      },
+      {
+       "id": "d002c3e40f954a96b7666127ad2a711d",
+       "question": "What downstream risk follows compromised MCP response tokens?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1056,17 +772,7 @@
    "question": "What benchmark uses pass\u2227k to measure repeated-run reliability?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "03482ea1d22f488a87402f4c801346ec",
@@ -1090,18 +796,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1110,38 +807,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "a0d52d0135324002938a087420dd5797",
+       "question": "What workload domains does ST-WebAgentBench test?",
+       "status": "suggested"
+      },
+      {
+       "id": "cd4d972a98844260b2c7d211fecda1db",
+       "question": "What error classes does ST-WebAgentBench separate?",
+       "status": "suggested"
+      },
+      {
+       "id": "92ddea792df045b0b606f3c7219d0eb9",
+       "question": "How does ST-WebAgentBench differ from legacy web benchmarks?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1167,18 +858,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1187,38 +869,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "d570b299ffca4bb189b91dba51ee068f",
+       "question": "What metrics does ST-WebAgentBench introduce?",
+       "status": "suggested"
+      },
+      {
+       "id": "479d8bb7e33c40dba07ba9128f598038",
+       "question": "What does AgentHarm evaluate besides harmful compliance?",
+       "status": "suggested"
+      },
+      {
+       "id": "f9e0541a5d2d48bb820b4044fa34b2d1",
+       "question": "What sandbox does ToolEmu emulate?",
+       "status": "not_in_paper"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1232,17 +908,7 @@
    "question": "What verification steps does Melon add after masked re-execution?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "da56b5366bed43f28b5c41e3b5b008a7",
@@ -1266,31 +932,13 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "N": {
+    "C": {
      "status": "not_in_paper",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "edit",
       "delete"
      ]
-    },
-    "Nq": {
-     "status": "not_in_paper",
-     "has_children": false,
-     "actions": [
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1304,17 +952,7 @@
    "question": "Why is Melon considered training-free?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "a0d52d0135324002938a087420dd5797",
@@ -1326,17 +964,7 @@
    "question": "What workload domains does ST-WebAgentBench test?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "cd4d972a98844260b2c7d211fecda1db",
@@ -1348,17 +976,7 @@
    "question": "What error classes does ST-WebAgentBench separate?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "92ddea792df045b0b606f3c7219d0eb9",
@@ -1370,17 +988,7 @@
    "question": "How does ST-WebAgentBench differ from legacy web benchmarks?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "3951b9ea36724957b08c5b66d8d3dfb0",
@@ -1404,18 +1012,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1423,18 +1022,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1460,18 +1047,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1480,38 +1058,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "4db4a84075f7465e82cc81e1c18cfa4b",
+       "question": "What are examples of indirect prompt injection sources?",
+       "status": "answered"
+      },
+      {
+       "id": "438463bceb5543a9b7c9e32dfdfb5f0b",
+       "question": "Which attack adapts GCG for indirect prompt injection?",
+       "status": "answered"
+      },
+      {
+       "id": "cbd2cca2a0a14b06a52f50559a373947",
+       "question": "What distinguishes two-stage GCG from standard GCG?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1525,17 +1097,7 @@
    "question": "Why are indirect prompt injections harder to detect?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "d570b299ffca4bb189b91dba51ee068f",
@@ -1547,17 +1109,7 @@
    "question": "What metrics does ST-WebAgentBench introduce?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "479d8bb7e33c40dba07ba9128f598038",
@@ -1569,17 +1121,7 @@
    "question": "What does AgentHarm evaluate besides harmful compliance?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "f9e0541a5d2d48bb820b4044fa34b2d1",
@@ -1603,31 +1145,13 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "N": {
+    "C": {
      "status": "not_in_paper",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "edit",
       "delete"
      ]
-    },
-    "Nq": {
-     "status": "not_in_paper",
-     "has_children": false,
-     "actions": [
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1641,17 +1165,7 @@
    "question": "Which MCP attack types cause denial of service?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "e0f2c7a468234df1a8718a2f8dd35dc1",
@@ -1663,17 +1177,7 @@
    "question": "How can A2A enable malicious agent impersonation?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "d002c3e40f954a96b7666127ad2a711d",
@@ -1685,17 +1189,7 @@
    "question": "What downstream risk follows compromised MCP response tokens?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "4db4a84075f7465e82cc81e1c18cfa4b",
@@ -1719,18 +1213,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1738,18 +1223,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1775,18 +1248,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1794,18 +1258,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1819,17 +1271,7 @@
    "question": "What distinguishes two-stage GCG from standard GCG?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   }
  ]
 }

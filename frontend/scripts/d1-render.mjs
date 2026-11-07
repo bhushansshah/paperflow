@@ -29,10 +29,7 @@ const finals = JSON.parse(readFileSync(join(resultsDir, 'final_positions.json'),
   .filter((f) => f.graph === graphSlug && f.movie === movieName && (!only || f.strategy === only))
 const summary = readFileSync(join(resultsDir, 'replay_summary.csv'), 'utf8').trim().split('\n').map((l) => l.split(','))
 const col = (row, name) => row[summary[0].indexOf(name)]
-const NAMES = {
-  A: 'A: rearrange all (auto-layout on)', B: 'B: place near parent (auto-layout off)', C: 'C: place nearby',
-  C2: 'C2: branch lanes',
-}
+const NAMES = { A: 'A: Tree', B: 'B: Manual', C: 'C: Free placement', C2: 'C2: Lanes', C3: 'C3: Mind map' }
 
 mkdirSync(figDir, { recursive: true })
 const server = await createServer({ root: frontend, logLevel: 'error', server: { port: 5198 } })
@@ -45,10 +42,10 @@ try {
   await page.waitForFunction(() => window.measureReady === true)
   for (const f of finals) {
     const row = summary.find((r) => r[0] === graphSlug && r[1] === movieName && r[2] === f.strategy)
-    const title = `${graph.paper_title?.slice(0, 60) ?? graphSlug} · ${movieName} movie · ${NAMES[f.strategy]} · ` +
-      `${Object.keys(f.positions).length} boxes, ${col(row, 'overlap_pairs_final')} overlapping pairs`
+    const title = `${NAMES[f.strategy]} · ${Object.keys(f.positions).length} cards · ` +
+      `${col(row, 'overlap_pairs_final')} overlaps · ${col(row, 'sibling_arrows_touching_final')} shared arrow lines`
     await page.evaluate((spec) => window.renderLayout(spec), {
-      graph, positions: f.positions, looks: f.looks, heights, title, scale,
+      graph, positions: f.positions, looks: f.looks, heights, paths: f.paths ?? undefined, title, scale,
     })
     const out = join(figDir, `${graphSlug}__${movieName}__${f.strategy}${tag ? `-${tag}` : ''}.png`)
     await page.locator('#figure').screenshot({ path: out })

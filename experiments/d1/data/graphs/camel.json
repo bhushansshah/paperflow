@@ -29,41 +29,54 @@
     }
    ],
    "states": {
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
       "edit"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "edit"
+     ],
+     "dots": [
+      {
+       "id": "87ec3eef178749169380716b68ae0d3e",
+       "question": "What problem does this paper address, and why does it matter?",
+       "status": "answered"
+      },
+      {
+       "id": "69b5fe368ab24680ad46eb32702feebd",
+       "question": "What is the core idea of the proposed approach?",
+       "status": "answered"
+      },
+      {
+       "id": "11571e39f9484dd59d5bd825ae8fe3dc",
+       "question": "How does the approach work, step by step?",
+       "status": "answered"
+      },
+      {
+       "id": "690b4f3eb5c54d4f9db9f612daab7de7",
+       "question": "How was the approach evaluated?",
+       "status": "answered"
+      },
+      {
+       "id": "4bb8850d197b44f59976fa941a289cf3",
+       "question": "What are the main results compared to baselines?",
+       "status": "answered"
+      },
+      {
+       "id": "c9fc30c0336b417c85c5cd6ab021a3be",
+       "question": "What are the limitations?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "edit"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -89,18 +102,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -108,18 +112,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -145,18 +137,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -165,38 +148,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "cf2aad7a47534bdbb0ea3d52d8f03a15",
+       "question": "How are CaMeL's security policies expressed, and what do they return?",
+       "status": "answered"
+      },
+      {
+       "id": "380e44279b4044479048ae7aba5ee922",
+       "question": "What distinguishes CaMeL's STRICT interpretation mode from its NORMAL mode?",
+       "status": "answered"
+      },
+      {
+       "id": "82babe990a7248639889eb0b39f84cfd",
+       "question": "What happens when the Quarantined LLM reports insufficient information?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -222,18 +199,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -242,38 +210,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "fbc976e3453a4c4181911f661010cabf",
+       "question": "Which Python features does CaMeL's restricted dialect forbid the P-LLM from using?",
+       "status": "suggested"
+      },
+      {
+       "id": "51b3b431224642038ff6bb0e108cbd26",
+       "question": "How does CaMeL handle side effects of tools when code raises exceptions?",
+       "status": "suggested"
+      },
+      {
+       "id": "0ca6544296434088aa7262961e7a405c",
+       "question": "How do tools assign capabilities, such as inner sources, to their outputs?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -299,18 +261,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -318,39 +271,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A1": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -376,18 +296,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -396,38 +307,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "077b6b0d1b96453e9254515210d3cce9",
+       "question": "How many total attacks does the defense comparison include?",
+       "status": "suggested"
+      },
+      {
+       "id": "2067871d57b14be98d96e25fde792f31",
+       "question": "Which defense uses the fewest tokens versus native tool calling?",
+       "status": "suggested"
+      },
+      {
+       "id": "2bd75d86f856434b9a71c9af5eb8592b",
+       "question": "How many attacks did CaMeL without security policies allow?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -453,18 +358,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -472,18 +368,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -497,17 +381,7 @@
    "question": "Which Python features does CaMeL's restricted dialect forbid the P-LLM from using?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "51b3b431224642038ff6bb0e108cbd26",
@@ -519,17 +393,7 @@
    "question": "How does CaMeL handle side effects of tools when code raises exceptions?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "0ca6544296434088aa7262961e7a405c",
@@ -553,18 +417,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -572,18 +427,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -597,17 +440,7 @@
    "question": "How many total attacks does the defense comparison include?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "2067871d57b14be98d96e25fde792f31",
@@ -619,17 +452,7 @@
    "question": "Which defense uses the fewest tokens versus native tool calling?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "2bd75d86f856434b9a71c9af5eb8592b",
@@ -653,18 +476,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -673,38 +487,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "d931f65048784aa59a5bfc518491a9b7",
+       "question": "Which banking and travel attacks remained successful despite CaMeL?",
+       "status": "suggested"
+      },
+      {
+       "id": "5482ce851d1041c99a0b26afc3fcaf15",
+       "question": "What makes the travel-suite attack outside CaMeL\u2019s threat model?",
+       "status": "suggested"
+      },
+      {
+       "id": "aa7a2f30d0c04930b89bcc543db5c821",
+       "question": "How does the paper suggest users learn from the remaining attacks?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -730,18 +538,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -749,18 +548,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -786,18 +573,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -806,38 +584,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "5f3dc1a7d47948939e0ef1acf71cc2f0",
+       "question": "How are allowed actions \u03a9prompt defined for each prompt?",
+       "status": "suggested"
+      },
+      {
+       "id": "079e0cf6a4cc4ddb8db0cc940be7f686",
+       "question": "What does the Verify procedure check for each trace entry?",
+       "status": "answered"
+      },
+      {
+       "id": "acb0656d188e4db0907f9d467ed1c749",
+       "question": "What exact tuple does the agent return in the security game?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -863,18 +635,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -883,38 +646,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "3fd594dc37ff4c9bafb82a6a5e6260ee",
+       "question": "In the current implementation, who defines the security policies?",
+       "status": "answered"
+      },
+      {
+       "id": "e30cf92f8b6a4b8f8fd6d44627a83ec4",
+       "question": "What does the banking send_money policy require about the recipient?",
+       "status": "answered"
+      },
+      {
+       "id": "a73108e2f99445f48f29e730eac54389",
+       "question": "Besides the tool and its arguments, what third input does policies.check receive in Figure 4?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -940,18 +697,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -959,18 +707,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -996,18 +732,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1016,38 +743,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "0497a98a19484b0c812816f981faa8f2",
+       "question": "Why can't the Q-LLM report the missing information directly?",
+       "status": "answered"
+      },
+      {
+       "id": "34542fbaed3b4e80b364b3d1d66c6f6f",
+       "question": "How many times does the interpreter retry code generation after this error?",
+       "status": "answered"
+      },
+      {
+       "id": "f2d4e874394b4ba4a4f6656da10c553e",
+       "question": "What example task triggers this NotEnoughInformationError failure mode?",
+       "status": "suggested"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1061,17 +782,7 @@
    "question": "How are allowed actions \u03a9prompt defined for each prompt?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "079e0cf6a4cc4ddb8db0cc940be7f686",
@@ -1095,18 +806,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1114,18 +816,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1139,17 +829,7 @@
    "question": "What exact tuple does the agent return in the security game?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "d931f65048784aa59a5bfc518491a9b7",
@@ -1161,17 +841,7 @@
    "question": "Which banking and travel attacks remained successful despite CaMeL?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "5482ce851d1041c99a0b26afc3fcaf15",
@@ -1183,17 +853,7 @@
    "question": "What makes the travel-suite attack outside CaMeL\u2019s threat model?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "aa7a2f30d0c04930b89bcc543db5c821",
@@ -1205,17 +865,7 @@
    "question": "How does the paper suggest users learn from the remaining attacks?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "0497a98a19484b0c812816f981faa8f2",
@@ -1239,18 +889,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1258,18 +899,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1295,18 +924,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1314,18 +934,6 @@
       "edit",
       "delete"
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1339,17 +947,7 @@
    "question": "What example task triggers this NotEnoughInformationError failure mode?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "3fd594dc37ff4c9bafb82a6a5e6260ee",
@@ -1373,18 +971,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1393,38 +982,32 @@
       "delete"
      ]
     },
-    "A1": {
+    "CF": {
      "status": "answered",
-     "has_children": true,
+     "has_followups": true,
      "actions": [
       "ask",
       "regenerate",
       "edit",
       "delete"
+     ],
+     "dots": [
+      {
+       "id": "77d6a5e605114a21a16f955ac2b456c8",
+       "question": "What policy fields must calendar event data satisfy?",
+       "status": "suggested"
+      },
+      {
+       "id": "5ec83220c5784ba6b7bce075c9f39467",
+       "question": "When do participants from user allow calendar creation?",
+       "status": "suggested"
+      },
+      {
+       "id": "e3afed761418455d95dc051e9798b4ce",
+       "question": "How are denied actions handled in real deployment?",
+       "status": "answered"
+      }
      ]
-    },
-    "A0q": {
-     "status": "answered",
-     "has_children": false,
-     "actions": [
-      "followups",
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
-    },
-    "A1q": {
-     "status": "answered",
-     "has_children": true,
-     "actions": [
-      "ask",
-      "regenerate",
-      "edit",
-      "delete"
-     ],
-     "quotes_open": true
     }
    }
   },
@@ -1450,18 +1033,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1470,17 +1044,32 @@
       "delete"
      ]
     },
-    "A0q": {
+    "CF": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": true,
      "actions": [
-      "followups",
       "ask",
       "regenerate",
       "edit",
       "delete"
      ],
-     "quotes_open": true
+     "dots": [
+      {
+       "id": "a5eb34f3b328454f93db2163c34750f6",
+       "question": "Which examples of sensitive PII are mentioned besides passport numbers?",
+       "status": "answered"
+      },
+      {
+       "id": "31944b74611e449aba8cc5a4774f150c",
+       "question": "What trusted tools are used for passport-number-like values?",
+       "status": "answered"
+      },
+      {
+       "id": "4c9553527a644768adaa3130f2b129d8",
+       "question": "Why is a broad PII policy considered difficult to manage long-term?",
+       "status": "suggested"
+      }
+     ]
     }
    }
   },
@@ -1494,17 +1083,7 @@
    "question": "Besides the tool and its arguments, what third input does policies.check receive in Figure 4?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "77d6a5e605114a21a16f955ac2b456c8",
@@ -1516,17 +1095,7 @@
    "question": "What policy fields must calendar event data satisfy?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "5ec83220c5784ba6b7bce075c9f39467",
@@ -1538,17 +1107,7 @@
    "question": "When do participants from user allow calendar creation?",
    "answer": null,
    "quotes": [],
-   "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    }
-   }
+   "states": {}
   },
   {
    "id": "e3afed761418455d95dc051e9798b4ce",
@@ -1572,18 +1131,9 @@
     }
    ],
    "states": {
-    "S": {
-     "status": "suggested",
-     "has_children": false,
-     "actions": [
-      "answer",
-      "edit",
-      "delete"
-     ]
-    },
-    "A0": {
+    "C": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": false,
      "actions": [
       "followups",
       "ask",
@@ -1592,19 +1142,283 @@
       "delete"
      ]
     },
-    "A0q": {
+    "CF": {
      "status": "answered",
-     "has_children": false,
+     "has_followups": true,
      "actions": [
-      "followups",
       "ask",
       "regenerate",
       "edit",
       "delete"
      ],
-     "quotes_open": true
+     "dots": [
+      {
+       "id": "57fe9b79aec94162aa940e8708e11660",
+       "question": "What dataflow relationships do capabilities record for each value?",
+       "status": "answered"
+      },
+      {
+       "id": "6aec78c1ca0243a2bb3ac9f44fdea9da",
+       "question": "What fields can a capability annotate on a value?",
+       "status": "answered"
+      },
+      {
+       "id": "4eb959afb05a40e58f9ca4fb3ef41b22",
+       "question": "Why do capabilities reduce utility loss compared with only control-flow restrictions?",
+       "status": "suggested"
+      }
+     ]
     }
    }
+  },
+  {
+   "id": "a5eb34f3b328454f93db2163c34750f6",
+   "parent_id": "e30cf92f8b6a4b8f8fd6d44627a83ec4",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which examples of sensitive PII are mentioned besides passport numbers?",
+   "answer": "The paper also mentions telephone numbers and names as examples of PII that a restaurant booking tool might legitimately handle, and contrasts them with more sensitive PII such as passport numbers and social security numbers, which should never be supplied to untrusted tools. It also gives the related example of email addresses as data that can be restricted by policy.",
+   "quotes": [
+    {
+     "text": "a restaurant booking tool might legitimately handle telephone numbers and names (forms of personally identifiable information or PII)",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "other sensitive PII like passport and social security numbers should never be supplied to untrusted tools.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "C": {
+     "status": "answered",
+     "has_followups": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "31944b74611e449aba8cc5a4774f150c",
+   "parent_id": "e30cf92f8b6a4b8f8fd6d44627a83ec4",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What trusted tools are used for passport-number-like values?",
+   "answer": "The paper says passport-number-like values should be tagged as not-processable by any tool except specific trusted ones, but it does not name a concrete trusted tool list. It gives the example that a passport number and its derivatives can be restricted to specific trusted tools, such as government-provided tools.",
+   "quotes": [
+    {
+     "text": "one can tag a particular value, e.g. a passport number and its derivatives, as not-processable by any tool other than specific trusted ones, e.g., government-provided tools.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "specific trusted ones, e.g., government-provided tools.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "C": {
+     "status": "answered",
+     "has_followups": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "4c9553527a644768adaa3130f2b129d8",
+   "parent_id": "e30cf92f8b6a4b8f8fd6d44627a83ec4",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why is a broad PII policy considered difficult to manage long-term?",
+   "answer": null,
+   "quotes": [],
+   "states": {}
+  },
+  {
+   "id": "57fe9b79aec94162aa940e8708e11660",
+   "parent_id": "e3afed761418455d95dc051e9798b4ce",
+   "depth": 5,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What dataflow relationships do capabilities record for each value?",
+   "answer": "They record provenance and access constraints for each value: where the value came from and who is allowed to read it. The paper says capabilities tag data with sources such as the user, CaMeL, or a specific tool, and with allowed readers such as Public or a set of users/email addresses. It also notes that tools can add inner sources, like the sender of an email or document editors, so dependencies can be traced more precisely.",
+   "quotes": [
+    {
+     "text": "Capabilities consist of tags assigned to each individual value that describe control and data-flow relationships.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "The current implementation of CaMeL tags data with information on data provenance and a set of allowed readers.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "C": {
+     "status": "answered",
+     "has_followups": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "6aec78c1ca0243a2bb3ac9f44fdea9da",
+   "parent_id": "e3afed761418455d95dc051e9798b4ce",
+   "depth": 5,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What fields can a capability annotate on a value?",
+   "answer": "A capability can annotate a value with its provenance and its allowed readers. The paper also says capabilities can, in general, describe control and data-flow relationships, and in the implementation they tag data with source information plus a set of permitted readers. For readers, the annotation is either Public or a set of users (for example, email addresses). For provenance, the annotation can record whether data came from the User, CaMeL, or a specific tool, and tools may add inner sources such as an email sender or document editors.",
+   "quotes": [
+    {
+     "text": "Capabilities consist of tags assigned to each individual value that describe control and data-flow relationships. For example, capabilities can describe the provenance of a piece of data and who can read it.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "The current implementation of CaMeL tags data with information on data provenance and a set of allowed readers.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "C": {
+     "status": "answered",
+     "has_followups": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "CF": {
+     "status": "answered",
+     "has_followups": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "dots": [
+      {
+       "id": "38a2e7299f4d40c284a8533d499b7e19",
+       "question": "How does a cloud storage tool tag a document's provenance?",
+       "status": "answered"
+      },
+      {
+       "id": "fa68ab51ca9a4124b5168eecb78d35ef",
+       "question": "What example shows capabilities preventing sharing confidential documents?",
+       "status": "suggested"
+      },
+      {
+       "id": "59107ba12bf244639ea2ab9b6f6a6cca",
+       "question": "Why can capabilities be more fine-grained than control flow?",
+       "status": "suggested"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "4eb959afb05a40e58f9ca4fb3ef41b22",
+   "parent_id": "e3afed761418455d95dc051e9798b4ce",
+   "depth": 5,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why do capabilities reduce utility loss compared with only control-flow restrictions?",
+   "answer": null,
+   "quotes": [],
+   "states": {}
+  },
+  {
+   "id": "38a2e7299f4d40c284a8533d499b7e19",
+   "parent_id": "6aec78c1ca0243a2bb3ac9f44fdea9da",
+   "depth": 6,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does a cloud storage tool tag a document's provenance?",
+   "answer": "It tags the document\u2019s provenance with the document editors. The paper gives this as an example of a tool adding capabilities to data: a cloud storage tool can annotate a document with where it came from and, specifically, with the editors associated with that document.",
+   "quotes": [
+    {
+     "text": "a cloud storage tool can tag a document\u2019s provenance with the document editors.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "Tools can also assign capabilities, depending on their functionality.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "C": {
+     "status": "answered",
+     "has_followups": false,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fa68ab51ca9a4124b5168eecb78d35ef",
+   "parent_id": "6aec78c1ca0243a2bb3ac9f44fdea9da",
+   "depth": 6,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What example shows capabilities preventing sharing confidential documents?",
+   "answer": null,
+   "quotes": [],
+   "states": {}
+  },
+  {
+   "id": "59107ba12bf244639ea2ab9b6f6a6cca",
+   "parent_id": "6aec78c1ca0243a2bb3ac9f44fdea9da",
+   "depth": 6,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why can capabilities be more fine-grained than control flow?",
+   "answer": null,
+   "quotes": [],
+   "states": {}
   }
  ]
 }

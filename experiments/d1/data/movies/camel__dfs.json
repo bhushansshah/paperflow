@@ -121,9 +121,71 @@
    "t": null
   },
   {
+   "type": "appear",
+   "ids": [
+    "57fe9b79aec94162aa940e8708e11660",
+    "6aec78c1ca0243a2bb3ac9f44fdea9da",
+    "4eb959afb05a40e58f9ca4fb3ef41b22"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "57fe9b79aec94162aa940e8708e11660"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "6aec78c1ca0243a2bb3ac9f44fdea9da"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "38a2e7299f4d40c284a8533d499b7e19",
+    "fa68ab51ca9a4124b5168eecb78d35ef",
+    "59107ba12bf244639ea2ab9b6f6a6cca"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "38a2e7299f4d40c284a8533d499b7e19"
+   ],
+   "t": null
+  },
+  {
    "type": "answer",
    "ids": [
     "e30cf92f8b6a4b8f8fd6d44627a83ec4"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "a5eb34f3b328454f93db2163c34750f6",
+    "31944b74611e449aba8cc5a4774f150c",
+    "4c9553527a644768adaa3130f2b129d8"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "a5eb34f3b328454f93db2163c34750f6"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "31944b74611e449aba8cc5a4774f150c"
    ],
    "t": null
   },
