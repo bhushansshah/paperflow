@@ -58,6 +58,17 @@ body,
   background: var(--bg);
 }
 
+.model-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.model-picker-label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .graph-select {
   max-width: 340px;
 }
@@ -73,14 +84,6 @@ body,
 
 .usage {
   color: var(--muted);
-  white-space: nowrap;
-}
-
-.toggle {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
   white-space: nowrap;
 }
 
@@ -176,11 +179,6 @@ body,
   border-bottom: 1px solid var(--border);
 }
 
-.pdf-panel iframe {
-  flex: 1;
-  border: none;
-  width: 100%;
-}
 
 .empty {
   max-width: 560px;
@@ -294,45 +292,179 @@ body,
   white-space: pre-wrap;
 }
 
-.node-quotes {
-  margin-top: 7px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.quote {
-  font-size: 11.5px;
-  color: var(--muted);
-  border-left: 2px solid var(--border);
-  padding-left: 7px;
-}
-
-.quote-text {
-  font-style: italic;
-}
-
-.quote-warning {
-  color: var(--error);
-  font-style: normal;
-}
-
 .node-error-text {
   margin-top: 6px;
   color: var(--error);
   font-size: 11.5px;
 }
 
-.node-actions {
+/* quote markers + icon actions in one compact row */
+.node-toolbar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   margin-top: 9px;
 }
 
-.node-actions .spacer {
+.node-toolbar .spacer {
   flex: 1;
+}
+
+.quote-chip {
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quote-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.quote-chip-unverified {
+  color: var(--error);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  flex: none;
+}
+
+.icon-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.icon-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.icon-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.icon-btn-danger {
+  color: var(--error);
+}
+
+/* follow-up section: one dot per suggested question + one box showing the selected one */
+.followups {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.followup-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 7px;
+}
+
+.followup-dot {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--suggested);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.followup-dot.dot-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dot-answered {
+  background: #1a7f37;
+  border-color: #1a7f37;
+}
+
+.dot-not_in_paper {
+  background: var(--not-in-paper);
+  border-color: var(--not-in-paper);
+}
+
+.dot-error {
+  background: var(--error);
+  border-color: var(--error);
+}
+
+.dot-pending {
+  border-color: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.followup-box {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px; /* fixed: two lines of question text */
+  padding: 4px 4px 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+}
+
+.followup-question {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dot-text-answered {
+  color: #1a7f37;
+}
+
+.followup-busy {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.followup-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+/* the paper, rendered with pdf.js */
+.pdf-viewer-host {
+  flex: 1;
+  position: relative;
+}
+
+.pdf-viewer-container {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: #e9ebee;
 }
 
 /* --- dialogs & toasts --- */

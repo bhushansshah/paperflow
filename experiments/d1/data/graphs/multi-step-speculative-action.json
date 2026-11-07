@@ -1,0 +1,2350 @@
+{
+ "graph_id": "e3b1ca1dcc8b437b9a30009f6c2041ae",
+ "slug": "multi-step-speculative-action",
+ "paper_title": "Multi-Step Speculative Actions: From Single Guesses to Speculative Tree in LLM Agents",
+ "paper_type": "method",
+ "headline": "MSSA unifies breadth and depth speculation into one event-driven tree pipeline that speeds up LLM agent action loops losslessly.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "b0980590ba4a47e48e442c8b70447ab0",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "LLM agents are bottlenecked by strictly sequential perceive-reason-act loops. Prior speculative-action work expands either breadth (b parallel candidate actions at one step) or depth (a single long chain of pre-launched calls), but never both. MSSA (Multi-Step Speculative Actions) builds a tree of pre-launched Actor and Speculator calls during the root Actor's flight, bounded by one budget parameter, max_inflight_actor, so consecutive confirmed steps cascade without cold restarts. On a TextArena chess benchmark across three Actor-Speculator pairs (GPT-OSS-120B/20B, GPT-OSS-120B/120B, Qwen3-235B/Qwen3.6-35B), MSSA cuts end-to-end latency up to 40.0% versus sequential and beats breadth-only by up to +20.6 percentage points; cascaded hits drive the gains, and both axes plateau around b in [10,15] and max_inflight_actor in [15,20].",
+   "quotes": [
+    {
+     "text": "We propose Multi-Step Speculative Actions (MSSA), a unified, event-driven algorithm that builds a tree of pre-launched Actor and Speculator calls during the time the root Actor is in flight, allowing multiple confirmed steps to cascade back-to-back without any cold restart.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "On a chess agent benchmark with three Actor\u2013Speculator configurations, MSSA achieves up to 40.0% end-to-end latency reduction over sequential execution, exceeding the strongest breadth-only baseline by up to 20.6 percentage points.",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f874750c67f247e5b81ac6b28a0828d1",
+   "parent_id": "b0980590ba4a47e48e442c8b70447ab0",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What problem does this paper address, and why does it matter?",
+   "answer": "The paper targets the strictly sequential agent loop, where each step blocks until the previous LLM call returns, making per-call latency a first-class bottleneck for deployment. It matters because agentic episodes take tens of minutes for OS-level tasks, deep research, web search, or games, and in real-time or safety-critical domains (autonomous driving, clinical decision support, financial monitoring) even a few seconds of sequential overhead can be unacceptable \u2014 while switching to a smaller model sacrifices reasoning quality. The stated central question is how to accelerate LLM agents without compromising the actions they take, which speculative actions answer by pre-launching Actor calls losslessly.",
+   "quotes": [
+    {
+     "text": "The central question is therefore: how can we accelerate LLM agents without compromising the actions they take?",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "In real-time or safety-critical settings\u2014autonomous driving (Mao et al., 2023; Sima et al., 2024), clinical decision support (Tu et al., 2025), and financial monitoring or trading (Yu et al., 2024)\u2014even a few seconds of sequential overhead can be unacceptable, yet switching to a smaller model sacrifices reasoning quality.",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "7d28331c6fc34e3e9b9a822976aca7be",
+   "parent_id": "b0980590ba4a47e48e442c8b70447ab0",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "What is the core idea of the proposed approach?",
+   "answer": "Speculation is recursive rather than one layer (breadth) or one chain (depth) deep. Every tree node holds a speculative state plus its own Actor and Speculator calls; each Speculator's b guesses become children that launch their own Speculator and Actor, so the tree grows several levels while the root Actor is still in flight. Only max_inflight_actor limits this: Speculator calls fire immediately, deferred Actor calls wait for a slot. Commits are lossless\u2014only Actor-produced actions are committed\u2014and when the root Actor resolves, its matching child becomes the new root; if that child's Actor already resolved, consecutive steps commit back-to-back with no wait, while a mismatch discards the tree and restarts cold.",
+   "quotes": [
+    {
+     "text": "Unlike breadth-only, a speculative state does not merely host a pre-launched Actor call: it also launches its own Speculator, whose b candidates create the next layer of speculative states, which in turn launch their own Speculators, and so on.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "When the root Actor resolves, MSSA keeps the matching child and immediately checks whether that child\u2019s Actor has already resolved; if so, a cascade of consecutive confirmations proceeds with zero additional latency.",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "eb9324db543e460fa6976a330993d5d3",
+   "parent_id": "b0980590ba4a47e48e442c8b70447ab0",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "How does the approach work, step by step?",
+   "answer": "Seed a root at s0; every node fires a cheap Speculator immediately, plus an Actor call only while |inflight_actor| < max_inflight_actor. When a Speculator resolves, each of its b guesses becomes a child: hypothetical state s' = f(u.s, \u00e2), target (h', q') = \u03c0(s'), and that child launches its own Actor and Speculator\u2014recursion deepens the tree while the root Actor is still blocked. When the root Actor returns the ground-truth action, MSSA commits it and matches it against the root's children. A miss discards the tree and starts a fresh root cold, costing the sequential baseline. A hit promotes the matching child to root; while that root's Actor has already resolved, commits repeat back-to-back as a cascade until a pending Actor or mismatch ends the streak.",
+   "quotes": [
+    {
+     "text": "For each of the b guesses \u02c6a(i) it computes the hypothetical next state s\u2032 = f(u.s, \u02c6a(i)) and its policy target (h\u2032, q\u2032) = \u03c0(s\u2032), and \u201ccreates a child c\u201d for it\u2014a new node recording the guess, s\u2032, and (h\u2032, q\u2032).",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "If a child matches (Hit), that child becomes the new root.",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9cb5105fdedd4f23b59889d425be6daa",
+   "parent_id": "b0980590ba4a47e48e442c8b70447ab0",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "How was the approach evaluated?",
+   "answer": "On TextArena's deterministic chess environment, where UCI moves allow exact-string matching. Each episode runs 20 steps for the main comparison (Table 2, mean over 3 episodes) and 15 steps for later analyses, with five to six trajectories replicated per configuration. Four metrics are reported: time saving \u0394T = (Tseq \u2212 Tspec)/Tseq, USD API cost per episode, hit rate, and cascaded hit rate. Two ablations with the GPT-OSS-120B/20B pair isolate the axes: a breadth sweep over b \u2208 {2,3,5,7,10,15,20} at max_inflight_actor = 15, and a budget sweep over max_inflight_actor \u2208 {5,10,15,20,25,30} at b = 2. All models are accessed via OpenRouter with the provider pinned.",
+   "quotes": [
+    {
+     "text": "We evaluate three Actor\u2013Speculator pairs that span open-weight families and reasoning budgets",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "to isolate the contributions of breadth and depth, we conduct two complementary ablations with the GPT-OSS-120B/20B pair: a breadth sweep over b \u2208{2, 3, 5, 7, 10, 15, 20} at fixed max_inflight_actor = 15, and a budget sweep over max_inflight_actor \u2208{5, 10, 15, 20, 25, 30} at fixed b = 2.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "0221221ca8bb4694a1fcedfbdd5f141f",
+   "parent_id": "b0980590ba4a47e48e442c8b70447ab0",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the main results compared to baselines?",
+   "answer": "At b=2 and max_inflight_actor=25 (3 episodes per configuration), MSSA beats breadth-only on time saving in all three pairs: GPT-120B/GPT-20B 33.6% vs 13.5% (+20.1 pp); GPT-120B/GPT-120B 36.0% vs 28.2% (+7.8 pp); Qwen3-235B/Qwen3.6-35B 40.0% vs 19.4% (+20.6 pp). The gain is largest where the Actor-Speculator latency gap and Speculator accuracy are largest. Cost is higher: $0.428 vs $0.068 and $0.269 vs $0.036 per episode for the GPT-OSS pairs, $1.326 vs $0.676 for Qwen3. In the budget sweep (b=2), time saving rises from 18.2% at cap 5 to 30.6% at 20, then plateaus.",
+   "quotes": [
+    {
+     "text": "The largest margin is for the Qwen3-235B / Qwen3.6-35B pair: 40.0% time saving vs. 19.4% for breadth-only, a +20.6 pp improvement, with the GPT-120B / GPT-20B pair very close behind at +20.1 pp (33.6% vs. 13.5%).",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "The overhead is roughly 6\u20137\u00d7 for the cheaper GPT-OSS pairs ($0.428 vs. $0.068 per episode for GPT-120B/20B; $0.269 vs. $0.036 for GPT-120B/120B) and roughly 2\u00d7 for the most expensive Qwen3 pair ($1.326 vs. $0.676).",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9e232d9f0403448092f5ff3d9ba0f8e6",
+   "parent_id": "b0980590ba4a47e48e442c8b70447ab0",
+   "depth": 1,
+   "position": 5,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the limitations?",
+   "answer": "The paper lists three. (1) Single environment: evaluation is only chess in TextArena, a deliberate scoping choice; stochastic, partially observed, or longer-horizon tasks remain future work. (2) Inference under rate limiting: all models go through OpenRouter, which \"frequently throttles concurrent requests,\" so measured gains are likely conservative. (3) Blind tree expansion: every Speculator action becomes a child whose Actor and Speculator calls are pre-launched, incurring substantial API cost\u20146\u20137\u00d7 breadth-only for the GPT-OSS pairs ($0.428 vs $0.068 per episode) and ~2\u00d7 for Qwen3 ($1.326 vs $0.676). Suggested remedies are confidence-based selective expansion and learning b and max_inflight_actor online.",
+   "quotes": [
+    {
+     "text": "MSSA expands tree nodes blindly: every Speculator-returned action becomes a child whose Actor and Speculator calls are pre-launched, incurring substantial API cost.",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "We evaluate in only one environment (chess in TextArena), a deliberate scoping choice",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "57d61824b3b340fd978db5554381e6b5",
+   "parent_id": "0221221ca8bb4694a1fcedfbdd5f141f",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why does the GPT-120B/GPT-120B pair show the smallest time-saving gain?",
+   "answer": "Because in that pairing the same model fills both roles, so the slow-Actor/fast-Speculator latency asymmetry that depth speculation exploits largely disappears. The paper notes that in pairing (ii) the two roles use the same model and differ only in reasoning configuration (medium effort for the Actor, reasoning disabled for the Speculator), so the latency gap shrinks and MSSA's depth advantage shrinks with it. More generally, MSSA's gain is largest when the Actor-Speculator latency gap is largest and Speculator predictions are accurate, since the speculative tree then resolves several levels deep while the root Actor is still in flight, producing long cascades.",
+   "quotes": [
+    {
+     "text": "When the same model serves both roles (GPT-120B / GPT-120B), though with different reasoning-level settings as mentioned previously, the latency gap shrinks and the depth advantage of MSSA shrinks accordingly.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "The gain is largest when the Actor\u2013Speculator latency gap is largest and Speculator predictions are accurate: under those conditions, the speculative tree resolves several levels deep while the root Actor is still in flight, producing long cascades.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "5c80086f0e5344f4abaa5a9b1687d4e9",
+   "parent_id": "0221221ca8bb4694a1fcedfbdd5f141f",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why is MSSA's cost overhead only about 2x for the Qwen3 pair?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c6aec7df3bbd46f1b4ec0b5292961ddc",
+   "parent_id": "0221221ca8bb4694a1fcedfbdd5f141f",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What happens to time saving beyond an in-flight Actor cap of 20?",
+   "answer": "It plateaus. Past a cap of roughly 15\u201320, raising the budget no longer meaningfully improves time saving: the GPT-OSS-120B/20B sweep gives 30.6% at 20, 29.3% at 25, and 30.3% at 30 at fixed b=2. The paper attributes this plateau to the tree being unable to productively exploit more concurrent Actor calls than the cascade can use, and notes the \u00b11 std. dev. band widens there, indicating noisier runs under heavier concurrency. It adds that this extra cost and rate-limiting pressure is avoided by operating at max_inflight_actor \u2208 [15, 20].",
+   "quotes": [
+    {
+     "text": "30.6% at 20, 29.3% at 25, and 30.3% at 30. Beyond a cap of roughly 15\u201320 the curve enters the shaded plateau region: increasing the budget further does not meaningfully improve time saving, and the \u00b11 std. dev. band widens, indicating noisier runs under heavier concurrency.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "8d3152adc7154a0bbf22a50e25536fc6",
+   "parent_id": "0221221ca8bb4694a1fcedfbdd5f141f",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "not_in_paper",
+   "question": "How do hit rate and cascaded hit rate compare between MSSA and breadth-only?",
+   "answer": "The paper never reports a head-to-head hit-rate comparison between MSSA and the breadth-only baseline; hit statistics are broken down inside MSSA across breadth b (GPT-OSS-120B/20B, 15-step episodes). There, the regular hit rate stays roughly flat as b grows, while the cascaded hit rate climbs steeply and overtakes the regular rate at b=7, since wider speculation makes descendant Actor calls more likely to have resolved by commit time. Cascaded hits stagnate beyond b\u224810, and mean cascade length grows from 1.6 at b=2 to 3.9 at b=10. Because only the Actor's own output is ever committed, the committed trajectory\u2014and hence which steps are hits\u2014is identical to sequential execution.",
+   "quotes": [
+    {
+     "text": "The regular hit rate is roughly flat across b: each step\u2019s first prediction either matches or it does not, and widening the search at the same step has only a secondary effect on first-step match probability for this Speculator.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "The cascaded hit rate, in contrast, rises steeply with b and overtakes the regular",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "b4d137d8ea6f447c8372f17860c25f0f",
+   "parent_id": "7d28331c6fc34e3e9b9a822976aca7be",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What happens when an Actor call resolves at a non-root node?",
+   "answer": "Its result is simply recorded and stored on that node \u2014 no commitment happens. The handler writes a\u2217 onto node u and returns immediately if u is not T.root, because non-root nodes hold purely hypothetical, unconfirmed states; only the root's Actor output is ground truth. That stored result is what later makes cascades possible: if this node is eventually promoted to root via a match, the algorithm checks whether its Actor has already resolved and can commit it back-to-back with no network wait.",
+   "quotes": [
+    {
+     "text": "ONACTORDONE(u, a\u2217) records the Actor result a\u2217on node u. If u is not the root, there is nothing to commit yet and it returns.",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "u.a\u2217\u2190a\u2217; if u\u0338 = T .root return",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9c8a2d4ffc0a423d9c5402d471894276",
+   "parent_id": "7d28331c6fc34e3e9b9a822976aca7be",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why does raising breadth under a fixed budget shorten cascade chains?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a494e0e87d5044bd9e85dc01979cbca7",
+   "parent_id": "7d28331c6fc34e3e9b9a822976aca7be",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which conditions produce the longest cascades in MSSA?",
+   "answer": "Two conditions. (1) A large Actor\u2013Speculator latency gap plus accurate Speculator predictions: then the tree resolves several levels deep while the root Actor is still in flight, producing long cascades. (2) Sufficiently large breadth b: the cascade-length distribution shifts rightward and its tail thickens as b grows, with mean cascade length rising from 1.6 at b=2 to a peak of 3.9 at b=10, and non-trivial mass at lengths 8\u201314 once b\u226510. Beyond b\u224810 the effect saturates\u2014extra breadth just consumes the fixed Actor budget at shallower depth, shortening cascades.",
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dffdfd1d663a40bcb560674ecdd89bd9",
+   "parent_id": "7d28331c6fc34e3e9b9a822976aca7be",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "What are the Actor and the Speculator, and which models play each role?",
+   "answer": "The Actor is the slow, authoritative LLM (or tool/API) that returns the ground-truth action for the current header and query; the Speculator is a fast predictor that returns b candidate actions it believes the Actor will take, used only to pre-launch Actor calls. Roles are played by three pairs: GPT-OSS-120B (Actor) with GPT-OSS-20B (Speculator); GPT-OSS-120B as both, with medium reasoning effort for the Actor and reasoning disabled for the Speculator; and Qwen3-235B (Actor) with Qwen3.6-35B (Speculator). In every pairing the Actor runs at medium reasoning effort while the Speculator runs with reasoning disabled.",
+   "quotes": [
+    {
+     "text": "We evaluate three Actor\u2013Speculator pairs that span open-weight families and reasoning budgets: (i) GPT-OSS-120B as Actor with GPT-OSS-20B as Speculator; (ii) GPT-OSS-120B as both Actor and Speculator, with medium reasoning effort for the Actor and reasoning disabled for the Speculator; and (iii) Qwen3-235B (Actor) with Qwen3.6-35B (Speculator) (Yang et al., 2025).",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "In every pairing the Actor is run with medium reasoning effort while the Speculator runs with reasoning disabled, so in pairing (ii) the two roles use the same model and differ only in reasoning configuration.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4a30562a5817431796b0706a550a263d",
+   "parent_id": "9cb5105fdedd4f23b59889d425be6daa",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why is the Actor pinned to a higher-latency provider than the Speculator?",
+   "answer": "To reproduce the asymmetry the framework assumes. Pinning is deliberate rather than latency-minimizing: the Actor is sent to a slower provider and the Speculator to a low-latency one (typically Groq-hosted, also chosen for low variance), simulating a realistic deployment where the Actor dominates latency and the Speculator resolves well ahead of it. Appendix D adds that without pinning, OpenRouter could route the Speculator to a slow provider and the Actor to a fast one, collapsing or inverting the latency gap the speculative tree depends on and making measured speedups uninterpretable.",
+   "quotes": [
+    {
+     "text": "Rather than minimizing latency uniformly, we pin providers to deliberately reproduce the asymmetry the framework assumes\u2014a slow, authoritative Actor and a fast Speculator: the Actor is pinned to a higher-latency provider and the Speculator to a low-latency one (typically a Groq-hosted endpoint), preferring low variance in both",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Without pinning, the Speculator could be routed to a slow provider and the Actor to a fast one, collapsing or even inverting the latency gap the speculative tree relies on, and making measured speedups uninterpretable.",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "c242e4773a11476797583813a04d23ac",
+   "parent_id": "9cb5105fdedd4f23b59889d425be6daa",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How is API cost per episode computed from token usage?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "8901164e268348e59dbecdd3f6510d68",
+   "parent_id": "9cb5105fdedd4f23b59889d425be6daa",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How are regular and cascaded hits distinguished in the hit-rate metrics?",
+   "answer": "Both are subsets of hits (steps where at least one of the b guesses matched). A regular hit is the first hit in a consecutive run: a hit at step t whose predecessor (t\u22121) was a miss, or that is the first step. A cascaded hit is any hit whose predecessor was also a hit \u2014 exactly the steps the warm pipeline commits with no cold restart. Cascaded hits are tallied separately and excluded from the regular hit count, so total hit steps equal regular plus cascaded hits. This separation isolates depth speculation's contribution, since only cascaded hits produce the back-to-back commits breadth-only cannot.",
+   "quotes": [
+    {
+     "text": "A regular hit is the first hit in a consecutive run\u2014a hit at step t whose predecessor (step t\u22121) was a miss, or which is the first step.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "A cascaded hit is any hit whose predecessor was also a hit; these are exactly the steps that the warm pipeline commits with no cold restart.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "6b2f154652fa407abc6acc7761029a56",
+   "parent_id": "9cb5105fdedd4f23b59889d425be6daa",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "Why was chess chosen as the evaluation environment?",
+   "answer": "Because TextArena's chess environment is deterministic and its actions are UCI strings (e.g. e2e4), enabling exact-string matching \u2014 which is exactly what MSSA's framework requires: deterministic transitions st+1 = f(st, at) and a MATCH predicate testing equivalence between speculative and ground-truth actions. The paper also frames the single-environment choice as deliberate scoping rather than benchmark coverage: the goal was to propose MSSA and analyze the breadth\u2013depth dynamics deeply enough to be interpretable. It notes that applying MSSA to stochastic, partially-observed, or longer-horizon agentic tasks is left to follow-up work.",
+   "quotes": [
+    {
+     "text": "We use the deterministic chess environment from TextArena (Guertler et al., 2025). Actions are UCI strings (e.g. e2e4), enabling exact-string matching.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "We evaluate in only one environment (chess in TextArena), a deliberate scoping choice: our goal is to propose MSSA and analyze it deeply enough to make the breadth\u2013depth dynamics interpretable rather than to maximize benchmark coverage.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "b10261a724714fb5ba100a055242bf04",
+   "parent_id": "eb9324db543e460fa6976a330993d5d3",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does MSSA guarantee the committed trajectory matches a sequential agent's?",
+   "answer": "MSSA only ever commits an action that the Actor itself has produced; speculative branches are never used as the committed action, they merely pre-warm (pre-launch) Actor calls so those calls are already in flight when needed. Since the ground-truth Actor is the sole authority on each step's action, and pruning a miss simply discards speculative work and proceeds as usual, the committed trajectory is identical, action by action, to the non-speculative sequential agent\u2014so accuracy is never traded for speed. This mirrors the losslessness property of prior speculative-action work.",
+   "quotes": [
+    {
+     "text": "Like prior speculative-action work (Ye et al., 2025), MSSA only commits an action when the Actor itself has produced it; speculative branches are used solely to pre-warm Actor calls. The committed trajectory is therefore identical, action by action, to the sequential agent.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "The committed trajectory is identical to that of a sequential agent, so accuracy is never traded for speed.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "b6992ab3483a4898a019a011e5d5fec9",
+   "parent_id": "eb9324db543e460fa6976a330993d5d3",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What equivalence predicate decides whether a speculative action matches ground truth?",
+   "answer": "MATCH(\u00e2, a), a domain-specific predicate that tests equivalence between a speculative action and the ground truth; in this work it is exact string match. Chess actions are UCI strings (e.g. e2e4), which makes exact-string matching possible. MSSA uses MATCH at commit time to find which child of the root corresponds to the Actor's ground-truth action: a child matching a* promotes to the new root (hit), while no match means the tree is discarded (miss). The predicate is deliberately domain-specific so the framework stays environment-agnostic.",
+   "quotes": [
+    {
+     "text": "a domain-specific predicate MATCH(\u02c6a, a) checks equivalence between a speculative action and the ground truth (exact string match, in our setting).",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Actions are UCI strings (e.g. e2e4), enabling exact-string matching.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1b243ab72c044f5f9a52367fb2d14d09",
+   "parent_id": "eb9324db543e460fa6976a330993d5d3",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What happens to Actor calls deferred when the in-flight budget is full?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9cdd7270de944acd8a2ae422e87017ed",
+   "parent_id": "f874750c67f247e5b81ac6b28a0828d1",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "What did prior speculative-action work do, and what was missing?",
+   "answer": "Ye et al. (2025) introduced action-level speculative execution, studying a breadth variant that pre-launches b candidate actions per step; Guan et al. (2025) adapt the depth of a single forward chain with asynchronous online RL, trading latency against cost. Concurrent efforts each take a different direction: Nichols et al. (2025) predict tool calls verified by the main model, Sui et al. (2026) exploit recurring control-flow to execute whole tool-call sequences, Hooper et al. (2026) pair asynchronous I/O with held read-only tool calls, and Huang et al. (2025) co-design algorithm and system for search agents. All commit to a single chain or one candidate layer; none jointly explores breadth and depth or how to split a fixed budget between them.",
+   "quotes": [
+    {
+     "text": "All of these threads commit to either a single speculative chain or one layer of candidates, and none characterizes the joint breadth\u2013depth allocation.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Crucially, no prior work jointly explores breadth and depth or characterizes how to allocate a fixed speculative budget across the two.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9e0b0617b41443519179c1c4ac244b81",
+   "parent_id": "4a30562a5817431796b0706a550a263d",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which provider field is pinned in each request?",
+   "answer": "The paper says the requests are pinned using the provider.order field, so the chosen upstream provider is fixed per request. The text does not name any other field for this pinning; it only explains that this is done to select a higher-latency provider for the Actor and a low-latency one for the Speculator.",
+   "quotes": [
+    {
+     "text": "We therefore pin the provider via the provider.order field in every request",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "the provider.order field in every request, deliberately selecting a higher-\nlatency provider for the Actor and a low-latency\none",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1fddf8623385414fb293856005843d2f",
+   "parent_id": "4a30562a5817431796b0706a550a263d",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What happens if the Actor and Speculator are not pinned?",
+   "answer": "Without pinning, OpenRouter may route the Actor and Speculator to different upstream providers with very different latencies, so the intended slow-Actor/fast-Speculator asymmetry can collapse or even invert. The paper says this would make the speculative tree\u2019s measured speedups uninterpretable, because the Actor might become fast and the Speculator slow. Pinning is therefore used to keep that asymmetry fixed across runs.",
+   "quotes": [
+    {
+     "text": "OpenRouter serves the same model through multiple upstream providers, and as Figure 5 shows, these providers exhibit markedly different latencies\u2014differing by more than an order of magnitude for an identical model.",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "Without pinning, the Speculator could be routed to a slow provider and the Actor to a fast one, collapsing or even inverting the latency gap the speculative tree relies on, and making measured speedups uninterpretable.",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "b3b9cc1d3067494fb17f26184bb72ebf",
+   "parent_id": "4a30562a5817431796b0706a550a263d",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why does OpenRouter provider variance matter for MSSA's speedups?",
+   "answer": "OpenRouter\u2019s provider variance can hide or reverse the latency gap MSSA relies on: if the Speculator is routed to a slow provider and the Actor to a fast one, the speculative tree no longer has a slow authoritative root and a fast predictor, so the measured speedups become uninterpretable. The paper therefore pins providers to keep the Actor slower and the Speculator faster, making the speedup results reflect MSSA rather than routing noise.",
+   "quotes": [
+    {
+     "text": "OpenRouter serves the same model through multiple upstream providers, and as Figure 5 shows, these providers exhibit markedly different latencies\u2014differing by more than an order of magnitude for an identical model.",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "Without pinning, the Speculator could be routed to a slow provider and the Actor to a fast one, collapsing or even inverting the latency gap the speculative tree relies on, and making measured speedups uninterpretable.",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "96066a81e38f402b90481581fbb327c3",
+   "parent_id": "6b2f154652fa407abc6acc7761029a56",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What turns each guessed action into a child node?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bac741333a6f46dead2fbe7513254562",
+   "parent_id": "6b2f154652fa407abc6acc7761029a56",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many candidate actions does the Speculator return per node?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "1853587bde584306aad9ff8abd1297f2",
+   "parent_id": "6b2f154652fa407abc6acc7761029a56",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What is the root node initialized from?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "b4810f43e1ba44d4ba624d37dfb5d3ea",
+   "parent_id": "8901164e268348e59dbecdd3f6510d68",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What is the first-hit rate in the step-0 opening move?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1a84310ff1c4e8e9dd7743940d203e0",
+   "parent_id": "8901164e268348e59dbecdd3f6510d68",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "At which breadth do cascaded hits overtake regular hits?",
+   "answer": "Cascaded hits overtake regular hits at b=7. The paper says the cascaded hit rate \u201covertakes the regular hit rate at b=7,\u201d and Figure 3 marks that same breakpoint. Beyond that, cascaded hits continue to rise until about b\u224810, where they stagnate.",
+   "quotes": [
+    {
+     "text": "the cascaded hit rate, in contrast, rises steeply with b and overtakes the regular",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "hit rate at b=7, because wider speculation raises",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "35b0fc37ffa64f1e9df8d2c7d0865b3d",
+   "parent_id": "8901164e268348e59dbecdd3f6510d68",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does cascade length change from b=2 to b=10?",
+   "answer": "It increases substantially. The paper reports the mean cascade length rises from 1.6 at b=2 to 3.9 at b=10, and notes that at b=10 there is non-trivial probability mass at cascade lengths 8\u201314. It also says the distribution shifts rightward as b grows, with longer cascades until the gains start to plateau.",
+   "quotes": [
+    {
+     "text": "The mean cascade length rises from 1.6 at b=2 to 3.9 at b=10, after",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "At b=2 the distribution is heavily right-skewed with mean cascade length 1.6: most hits are isolated.",
+     "page": 12,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "5a57e481bffa4a1c8fabf4b6e6d0e260",
+   "parent_id": "a494e0e87d5044bd9e85dc01979cbca7",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How is a cascade's length defined and counted in the paper?",
+   "answer": "Cascade length is defined in Appendix E as the number of steps committed back-to-back in a single warm-pipeline burst\u2014the run of consecutive hits the algorithm confirms without any cold restart, beginning at the first hit in the run and continuing through each following hit until a miss or a still-pending Actor ends the streak. A length of 1 means an isolated hit; a length of 5 means five consecutive steps committed with no network wait between them. Counting separates hit types: a regular hit is a hit whose predecessor was a miss (or the first step), while a cascaded hit is any hit whose predecessor was also a hit; cascaded hits are tallied separately and excluded from the regular count, so total hits equal regular plus cascaded.",
+   "quotes": [
+    {
+     "text": "We define the cascade length of a cascade as the number of steps committed back-to-back in a single warm-pipeline burst\u2014that is, the number of consecutive hits the algorithm confirms without any cold restart, starting from the first hit in the run and continuing through every subsequent hit until a miss or a still-pending Actor ends the streak.",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "Cascaded hits are counted separately and are not included in the regular hit count, so the total number of hit steps is the sum of regular and cascaded hits.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "bc09fbaf78c34fe0beef1ed796a7d19d",
+   "parent_id": "a494e0e87d5044bd9e85dc01979cbca7",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why does widening breadth stop improving the per-step hit probability?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "47457f7e051a4415856c8932f4663b05",
+   "parent_id": "a494e0e87d5044bd9e85dc01979cbca7",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many steps per episode were used for the cascade-length analysis?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "991067fbd0f9486eb95084fbecf2dd1a",
+   "parent_id": "b10261a724714fb5ba100a055242bf04",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What triggers a cascade to stop?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "714656d9d47d44e48d48b974ffc32b7d",
+   "parent_id": "b10261a724714fb5ba100a055242bf04",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What happens when the matching child's Actor is still pending?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c99ac1b08be742cf9997aaccfbbec30c",
+   "parent_id": "b10261a724714fb5ba100a055242bf04",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What is tallied for each cascaded step?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "b1436f0866d5486c8d02cd07b27ff4a3",
+   "parent_id": "c6aec7df3bbd46f1b4ec0b5292961ddc",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What time-saving values occur at caps 5, 10, and 15?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "7aa327d53435470196aa094201233075",
+   "parent_id": "c6aec7df3bbd46f1b4ec0b5292961ddc",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What does the budget curve imply about practical max_inflight_actor settings?",
+   "answer": "The practical setting is around max_inflight_actor \u2208 [15, 20]. The budget curve shows most of the achievable speedup is already captured there, while larger caps give little or no additional benefit and add extra API cost and rate-limiting pressure. So the paper\u2019s recommendation is to operate near that plateau rather than pushing the budget higher.",
+   "quotes": [
+    {
+     "text": "The practical sweet spot is there-fore around max_inflight_actor \u2208[15, 20], where nearly all of the achievable speedup is captured without the extra API cost and rate-limiting pres-sure of launching more concurrent Actor calls than the cascade can productively exploit.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "Beyond a cap of roughly 15\u201320 the curve enters the shaded plateau region: increasing the budget further does not meaning-fully improve time saving",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a34eed738a14491e997f275ad0fc5be5",
+   "parent_id": "c6aec7df3bbd46f1b4ec0b5292961ddc",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why do larger caps increase run-to-run noise?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "930996939d604765a1605068d6e81c54",
+   "parent_id": "dffdfd1d663a40bcb560674ecdd89bd9",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What max_tokens limits apply to the Actor and the Speculator?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2469c32268064db0880054c4f9dbefd2",
+   "parent_id": "dffdfd1d663a40bcb560674ecdd89bd9",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How must the Speculator format and order its b candidate moves?",
+   "answer": "The Speculator receives the same system prompt and environment observation, with an extra instruction appended (Appendix G) in which {num_guesses} equals the breadth b. It must reason very succinctly and return exactly b candidates for the next move, \"ordered from most to least favorable,\" as a comma-separated list of moves in [UCI_MOVE] format with square brackets (e.g. [e2e4], [e2e3], [d2d4]), all drawn from the valid-moves list; even under uncertainty it must return precisely b valid moves, no more and no less.",
+   "quotes": [
+    {
+     "text": "Reason\nvery\nvery\nsuccinctly\nabout\nthe\nnext\nmove,\nreturn\n{num_guesses}\ncandidates for the next move, ordered\nfrom most to least favorable.",
+     "page": 13,
+     "verified": true
+    },
+    {
+     "text": "Ensure\nall\nmoves\nare\nfrom\nthe\nlist\nof\nvalid\nmoves.\nEven\nif\nuncertain,\nreturn exactly {num_guesses} candidates.",
+     "page": 13,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4c1735c50f074816825bd4cdc7f3c7bc",
+   "parent_id": "dffdfd1d663a40bcb560674ecdd89bd9",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What temperature and top_p settings are used for sampling?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c0a297a20bdf461c99b0d81a5a5ebb5d",
+   "parent_id": "2469c32268064db0880054c4f9dbefd2",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What happens when a model returns a malformed or illegal move?",
+   "answer": "The call is re-issued, up to a fixed retry budget. The retry prompt is appended to the original input and reminds the model that it is acting as {role} in the chess game, that it must make a valid move from the last valid-moves list, and that it should return the move in [UCI_MOVE] format, e.g. [e2e4]. Appendix G states this retry mechanism applies when a model returns a malformed or illegal move; the attempt number is inserted as {attempt}.",
+   "quotes": [
+    {
+     "text": "If a model returns a malformed or illegal move, the following is appended and the call is re-issued (up to a fixed retry budget):",
+     "page": 13,
+     "verified": true
+    },
+    {
+     "text": "Attempt\n{attempt}\nfailed,\nplease\nremember that you are acting as {role}\nin the chess game, and you need to make\na valid move from the last valid moves\nlist.\nReturn the move in the format\n[UCI_MOVE], for example [e2e4].",
+     "page": 13,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "86ac7458e63644edb28ce469bb1464c6",
+   "parent_id": "2469c32268064db0880054c4f9dbefd2",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which observation fields does the chess environment supply at each step?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "1c143a15397247e9a69122ebee604f90",
+   "parent_id": "2469c32268064db0880054c4f9dbefd2",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What does the shared system prompt require the Actor to return?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ea2bab4eaba842489f407db7e6b070ec",
+   "parent_id": "c0a297a20bdf461c99b0d81a5a5ebb5d",
+   "depth": 5,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What does the retry prompt remind the model about its role?",
+   "answer": "It reminds the model that it is acting as {role} in the chess game, and that it needs to make a valid move from the last valid moves list. It also tells the model to return the move in [UCI_MOVE] format, with an example like [e2e4].",
+   "quotes": [
+    {
+     "text": "remember that you are acting as {role}\nin the chess game, and that you need to make\na valid move from the last valid moves list.",
+     "page": 13,
+     "verified": true
+    },
+    {
+     "text": "Return the move in the format\n[UCI_MOVE], for example [e2e4].",
+     "page": 13,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "99136f9c3856423b8c28c634eb05e2f8",
+   "parent_id": "c0a297a20bdf461c99b0d81a5a5ebb5d",
+   "depth": 5,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Where is the retry mechanism described in the paper?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "eca573c14c87449e9002da3a843a6180",
+   "parent_id": "c0a297a20bdf461c99b0d81a5a5ebb5d",
+   "depth": 5,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What fixed budget limits move-retry attempts?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  }
+ ]
+}

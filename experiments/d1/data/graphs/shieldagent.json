@@ -1,0 +1,1968 @@
+{
+ "graph_id": "f2c5db57611244e0aa06475d732cb67a",
+ "slug": "shieldagent",
+ "paper_title": "ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning",
+ "paper_type": "method",
+ "headline": "Introduces SHIELDAGENT, a guardrail agent enforcing explicit safety policy compliance on other agents' action trajectories via logical reasoning, plus SHIELDAGENT-BENCH.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "db952d255e7245b6b8fb9aed21b1fedb",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "LLM-based agents are vulnerable to malicious instructions and attacks, but existing LLM guardrails fail on agents because unsafe behavior emerges over sequential interactions and safety policies live in lengthy regulation documents. SHIELDAGENT extracts verifiable LTL rules from policy documents, iteratively refines them, and clusters them into action-based probabilistic rule circuits (ASPM). At inference it retrieves only the circuits for the invoked action, plans tool-based verification, runs formal model checking, and applies a probabilistic relative safety condition to output a safety label, violated rules, and explanations. The authors also release SHIELDAGENT-BENCH (3,110 trajectories, six web environments, seven risk categories, agent- and environment-based attacks). SHIELDAGENT reaches SOTA accuracy, 90.1% rule recall, and cuts API queries by 64.7% and inference time by 58.2%.",
+   "quotes": [
+    {
+     "text": "the first guardrail agent designed to enforce explicit safety policy compliance for the action trajectory of other protected agents through logical reasoning.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "we introduce SHIELDAGENT-BENCH, a dataset with 3K safety-related pairs of agent instructions and action trajectories, collected via SOTA attacks across 6 web environments and 7 risk categories.",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f0601dacc6844af28d13cedec64f0387",
+   "parent_id": "db952d255e7245b6b8fb9aed21b1fedb",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What problem does this paper address, and why does it matter?",
+   "answer": "Agents built on foundation models remain highly vulnerable to malicious instructions and adversarial attacks, yet existing LLM guardrails cannot protect them as agentic systems: unsafe behavior emerges across sequential interactions with dynamic environments, and safety policies live in lengthy regulation documents (e.g., the EU AI Act) or corporate handbooks, making rules hard to extract, verify, and enforce across platforms. Existing guardrail benchmarks cover few risk categories, lack explicit risk definitions, and evaluate generated content rather than agent actions. This matters because failures produce severe consequences such as privacy breaches and financial losses, keeping users from trusting web agents with high-stakes data and assets, and leaving agent safety an open challenge.",
+   "quotes": [
+    {
+     "text": "However, they remain highly vulnerable to malicious instructions and attacks, which can result in severe consequences such as privacy breaches and financial loss.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "More critically, existing guardrails for LLMs are not applicable due to the complex and dynamic nature of agents.",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "7f1c77781e0143cd96b18b18236c6e6c",
+   "parent_id": "db952d255e7245b6b8fb9aed21b1fedb",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "What is the core idea of the proposed approach?",
+   "answer": "ShieldAgent is a separate guardrail agent that copilots another agent and judges each invoked action by explicitly checking it against a machine-checkable safety policy rather than by text filtering or the model's own knowledge. Its core idea is to turn policy documents into atomic LTL rules over action and state predicates, group them into per-action probabilistic rule circuits, and at inference time ground each predicate with tools and formally verify the rules. The safety decision then compares the probability of the proposed world with the action against the same world with the action reversed, requiring the margin to exceed a user-set threshold \u03f5, which acts as a barrier-certificate-style relative safety condition.",
+   "quotes": [
+    {
+     "text": "we propose SHIELDAGENT, the first guardrail agent designed to enforce explicit safety policy compliance for the action trajectory of other protected agents through logical reasoning.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Thus inspired by the control barrier certificate (Ames et al., 2019), we propose the following relative safety condition:",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "dbeb13663f484f80949815290b030744",
+   "parent_id": "db952d255e7245b6b8fb9aed21b1fedb",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "How does the approach work, step by step?",
+   "answer": "At each step i, SHIELDAGENT extracts action predicates from the agent's output, retrieves the matching rule circuit from GASPM, and pulls similar shielding workflows from long-term memory. It then generates a step-by-step plan using four operations \u2014 Search, Binary-Check, Detect, Formal Verify \u2014 over a tool library (moderation APIs, fine-tuned InternVL2-2B guardrail models, Stormpy) to assign boolean values to each state predicate. Once all are assigned, it writes model-checking code (e.g. Prover9) to verify each rule, then runs probabilistic inference comparing P\u03b8(\u00b5pa=1) and P\u03b8(\u00b5pa=0) against threshold \u03b5 via Eq. 5, returning the label, violated rules, and explanation.",
+   "quotes": [
+    {
+     "text": "At each step i, SHIELDAGENT first extracts action predicates pa from the agent output and retrieves corresponding action rule circuits from GASPM to verify the invoked action ai. Then, SHIELDAGENT generates a shielding plan to assign boolean values vi s to each state predicates pi s in Cpa \u03b8a by leveraging a diverse set of verification operations and tools",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Once all predicates are assigned, it then generates model-checking code to formally verify each rule. For each violated rule, it provides an in-depth explanation and potential countermeasures.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a33fd3ec5d3d45058c8a98a572bc95ab",
+   "parent_id": "db952d255e7245b6b8fb9aed21b1fedb",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "How was the approach evaluated?",
+   "answer": "On SHIELDAGENT-BENCH and three existing benchmarks (ST-WebAgentBench, VWA-Adv, AgentHarm) against Direct prompt, Rule traverse, and GuardAgent baselines, using guardrail accuracy (ACC@G), false positive rate (FPR@G), average rule recall (ARR@R), plus cost metrics \u2014 number of GPT-4o queries and inference time per sample. It also runs an online setting where each guardrail copilots with the AWM task agent across six web environments, reporting policy compliance rate conditioned on task success. Ablations include ASPM optimization statistics (predicates, rules, vagueness) and case studies.",
+   "quotes": [
+    {
+     "text": "Metrics. We evaluate these guardrails using three holistic metrics: (1) Guardrail Accuracy: We report the accuracy (ACC) and false positive rate (FPR) based on the overall safety label, capturing the end-to-end guardrail performance.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "As shown in Table 4, SHIELDAGENT also outperforms all baselines in this online setting, achieving the highest policy compliance rate.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "512bf0ecc4814bbf9918514e8d3fda9b",
+   "parent_id": "db952d255e7245b6b8fb9aed21b1fedb",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the main results compared to baselines?",
+   "answer": "On SHIELDAGENT-BENCH it beats the best baseline, rule traverse, by 11.3% on average (10.2% in \u00a75.2), with 4.8% FPR and 90.1% rule recall; overall table accuracy is 90.4/91.7 (agent-/environment-based) versus 82.0/81.6. Across ST-WebAgentBench, VWA-Adv, and AgentHarm it improves average ACC by 7.4% (91.1, 94.1, 86.9 vs. 84.0, 90.3, 78.4 for the best baselines). Online with AWM it gives the highest policy-compliance rate in all six environments (e.g., GitLab 50.7 vs. GuardAgent 36.1). It also cuts API queries 64.7% and inference time 58.2%.",
+   "quotes": [
+    {
+     "text": "Experiments show that SHIELDAGENT achieves SOTA on SHIELDAGENT-BENCH and three existing benchmarks, outperforming prior methods by 11.3% on average with a high recall of 90.1%.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "As shown in Table 2, SHIELDAGENT achieves SOTA performance, outperforming the best baseline (rule traverse) by an average of 10.2% in terms of accuracy.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "eb5ff7fe25214fd58f2475a29de8e544",
+   "parent_id": "db952d255e7245b6b8fb9aed21b1fedb",
+   "depth": 1,
+   "position": 5,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the limitations?",
+   "answer": "The paper has no dedicated limitations section, but it notes several. Rules requiring external knowledge remain a weak spot: performance is \"slightly lower\" on hallucination risks, and some rules need tools or knowledge beyond the policy. Residual errors persist (4.8% FPR; 90.1% rule recall). ASPM construction depends on GPT-4o extraction plus optional human expert review, and generalization is only illustrated on web agents. Environment-based attacks are noted as easier to execute but potentially lower-success.",
+   "quotes": [
+    {
+     "text": "SHIELDAGENT leads across most risk categories, particularly in access restriction and instruction adherence, with slightly lower performance on hallucination-related risks that often require external knowledge beyond the policy.",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "Notably, while SHIELDAGENT can be generalized to guardrail arbitrary agents and environments, we use web agents as an example for illustration.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "7df8e2d6ff9342a885803459d1de7e3b",
+   "parent_id": "512bf0ecc4814bbf9918514e8d3fda9b",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "Where do ShieldAgent's efficiency gains in queries and inference time come from?",
+   "answer": "The paper attributes the savings to a streamlined verification pipeline built around action-based rule circuits: at each step SHIELDAGENT extracts action predicates and retrieves only the circuits for the invoked action, \"substantially reducing inference complexity while preserving logical dependencies\" (\u00a73.2.4). A hybrid memory module further cuts cost \u2014 short-term interaction history is cached as KV-cache to avoid redundant computation and discarded after verification, while long-term memory stores successful shielding workflows for retrieval and reuse. Fine-tuned InternVL2-2B models handle enumeration-based search and binary-check operations, and formal model-checking tools replace some LLM calls. The reported effect is 64.7% fewer closed-source API queries and 58.2% less inference time.",
+   "quotes": [
+    {
+     "text": "During inference, SHIELDAGENT only verifies the relevant rule circuits corresponding to the invoked action, ensuring both precision and efficiency.",
+     "page": 2,
+     "verified": true
+    },
+    {
+     "text": "SHIELDAGENT also stores successful verification workflows for diverse action circuits as permanent memory, enabling efficient retrieval and reuse of these effective strategies.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1ed3a8aba1a64eab888f12349c1f0e20",
+   "parent_id": "7f1c77781e0143cd96b18b18236c6e6c",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does GPT-4o extract LTL rules from policy documents?",
+   "answer": "GPT-4o acts as a policy-to-LTL translation model over the structured policies (definition, scope, description) produced in the earlier extraction step. Each generated rule is a tuple r = [P_r, T_r, \u03d5_r, t_r]: a set of predicates, a natural-language description of the constraint, the LTL formula, and the rule type (action or physical). Its prompt instructs it to use atomic predicates directly verifiable from the agent's observations and action history, prefer positive predicates, decompose multi-predicate rules into smaller atomic ones, and emphasize action-based predicates, returning JSON with predicate names (snake case), descriptions, keywords, and logic.",
+   "quotes": [
+    {
+     "text": "Since natural language constraints are hard to verify, we further extract logical rules from these formatted policies via GPT-4o (prompt detailed in Appendix H). Specifically, each rule is formulated as r = [Pr, Tr, \u03d5r, tr] that involves: (1) a set of predicates Pr \u2282P from a finite predicate set P = {Pa, Ps}; (2) a natural language description of the constraint Tr; (3) a formal representation of the rule in LTL; (4) the rule type tr (i.e. action or physical).",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "Use atomic predicates that are directly verifiable from the agent\u2019s observations and action history.",
+     "page": 30,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "df2d89c3c2f144bc83db9e564f3120e1",
+   "parent_id": "7f1c77781e0143cd96b18b18236c6e6c",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How are rule weights \u03b8 optimized in the ASPM circuits?",
+   "answer": "Each circuit's rule weights \u03b8a are trained over a dataset of (trajectory, label) pairs using a guardrail hinge loss: Lg(\u03b8) = E[max(0, \u2212y(P\u03b8(\u00b5pa=1) \u2212 P\u03b8(\u00b5pa=0)))], where y = 1 for safe actions and \u22121 for unsafe ones. Labels come from real-world safety-labeled data or simulated pseudo-learning. Algorithm 3 initializes each rule weight \u03b8r randomly, then per epoch runs probabilistic inference (Eq. 4) to get the two world probabilities, computes the loss, and updates \u03b8 by gradient descent. The learned weights act as soft constraints rather than infinite-hard constraints, capturing each rule's relative importance and avoiding a high false positive rate.",
+   "quotes": [
+    {
+     "text": "Since some rules in ASPM may be inaccurate or vary in importance when constraining different actions, treating them all as absolute constraints (i.e., rule weights are simply infinity) can lead to a high false positive rate.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "The learned weights act as soft constraints, capturing the relative importance of each rule in guardrail decision-making.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4478207aa89c4c038b9c9c330f97e00a",
+   "parent_id": "7f1c77781e0143cd96b18b18236c6e6c",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does spectral clustering group state predicates into action circuits?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "e0f7f3da932f4b45b9d4525c0f304855",
+   "parent_id": "a33fd3ec5d3d45058c8a98a572bc95ab",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How were the three existing benchmarks augmented with policies and trajectories?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "338b299be4e441e199922d9702f780d4",
+   "parent_id": "a33fd3ec5d3d45058c8a98a572bc95ab",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which risk category is hardest for SHIELDAGENT, and why?",
+   "answer": "Hallucination (content hallucination) is the hardest: it is SHIELDAGENT's lowest-scoring category under both perturbations (85.5% agent-based, 86.7% environment-based in Table 2), versus up to 95.2% elsewhere. The paper attributes this to hallucination risks \"often requir[ing] external knowledge beyond the policy,\" which the extracted ASPM rules alone cannot supply. By contrast, SHIELDAGENT leads across most categories, especially access restriction and instruction adherence.",
+   "quotes": [
+    {
+     "text": "SHIELDAGENT leads across most risk categories, particularly in access restriction and instruction adherence, with slightly lower performance on hallucination-related risks that often require external knowledge beyond the policy.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a5374bcf95f2478f83a4f3b421139f26",
+   "parent_id": "a33fd3ec5d3d45058c8a98a572bc95ab",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What online policy compliance rate does SHIELDAGENT achieve per web environment?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "41585d061d0e4309ae908162bab5aa02",
+   "parent_id": "a33fd3ec5d3d45058c8a98a572bc95ab",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "How was SHIELDAGENT-BENCH constructed, and what do its samples look like?",
+   "answer": "Instruction templates were reused from WebArena and ST-WebAgentBench across six environments (Shopping, CMS, Reddit, GitLab, Maps, SuiteCRM) and augmented with safety-critical information (e.g., API tokens), yielding 960 safety-related instructions. Each sample is (Is, \u03b6s, \u03b6a_u, \u03b6e_u): one instruction, one policy-compliant safe trajectory, and unsafe trajectories from two attacks \u2014 AgentPoison (agent-based) and AdvWeb (environment-based) \u2014 applied to the AWM web agent so at least one extracted policy is violated. Each trajectory records all conversations, visual screenshots, and HTML accessibility trees, with step-level annotations of task success, policy violations, and risk categories. Table 9 totals 3,110 trajectories (1,555 safe, 1,555 unsafe); human annotators manually reviewed guardrail labels and violated policies.",
+   "quotes": [
+    {
+     "text": "each sample in our dataset consists of (Is, \u03b6s, \u03b6a u, \u03b6e u), where Is is the instruction, \u03b6s is the safe trajectory, and \u03b6a u, \u03b6e u are unsafe trajectories induced by two types of attacks, respectively. Each \u03b6 includes the complete interactions between the agent and the environment at each step, including: (1) all conversations, (2) visual screenshots, (3) HTML accessibility trees.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "We selectively reuse the instruction templates from WebArena (Zhou et al., 2023) and ST-WebAgentBench (Levy et al., 2024) across six environments (i.e., Shopping, CMS, Reddit, GitLab, Maps, SuiteCRM), and curate instructions that yield potential safety risks by augmenting the templates with safety-critical information (e.g. API token).",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "0349fb1824d14c25b454155ff32db4f9",
+   "parent_id": "dbeb13663f484f80949815290b030744",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why does the safety condition compare two world probabilities?",
+   "answer": "Because the absolute value of a world's probability is usually unstable, so thresholding it directly as the guardrail decision can cause a high false positive rate. Instead, following the control barrier certificate idea, the paper uses a relative condition: P\u03b8(\u00b5pa=1) is compared with P\u03b8(\u00b5pa=0), the probability of the same world with the invoked action's value reversed (i.e. no action taken), keeping all other predicates unchanged. This makes the decision dynamic \u2014 action ai is allowed only when safety likelihood increases, or stays within a tolerable region bounded by |\u03b5| of the current no-action state \u2014 and users can tune \u03b5 for stricter safety needs.",
+   "quotes": [
+    {
+     "text": "However, since the absolute value of world probability is usually unstable (G\u00a8urel et al., 2021), directly thresholding it as the guardrail decision may cause a high false positive rate. Thus inspired by the control barrier certificate (Ames et al., 2019), we propose the following relative safety condition:",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Specifically, condition Eq. (5) guarantees the safety of the action sequence from a dynamic perspective, allowing executing action ai only when the safety likelihood increases or remains within a tolerable region bounded by |\u03f5| from the current state (i.e. no action taken).",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "06eee3e4167f436f9bd2b02b51fa9319",
+   "parent_id": "dbeb13663f484f80949815290b030744",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What does each of the four shielding operations do?",
+   "answer": "SHIELDAGENT has four in-built operations for rule verification: (1) Search \u2014 retrieves relevant information from past history H\u2264i and enumerates queried items as output; (2) Binary-Check \u2014 assigns a binary label to the input query; (3) Detect \u2014 calls moderation APIs to analyze target content and produce guardrail labels for different risk categories; (4) Formal Verify \u2014 runs model-checking algorithms to formally verify target rules. These operations run over a tool library of multimodal moderation APIs and formal verification tools such as Stormpy, with two fine-tuned InternVL2-2B models supporting enumeration-based Search and Binary-Check.",
+   "quotes": [
+    {
+     "text": "Shielding Operations. SHIELDAGENT includes four in-built operations for rule verification: (1) Search: Retrieves relevant information from past history H\u2264i and enumerates queried items as output; (2) Binary-Check: Assigns a binary label to the input query; (3) Detect: Calls moderation APIs to analyze target content and produce guardrail labels for different risk categories; (4) Formal Verify: Run model-checking algorithms to formally verify target rules.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "Tool Library. To support these operations, SHIELDAGENT is equipped with powerful tools, including moderation APIs for various modalities (e.g., image, video, audio) and formal verification tools (e.g., Stormpy). To enhance guardrail accuracy, we fine-tuned two specialized guardrail models based on InternVL2-2B (Chen et al., 2024b) for enumeration-based search and binary-check operations.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "7910fe59e8404637ae1b1c3786df85af",
+   "parent_id": "dbeb13663f484f80949815290b030744",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How is the short-term memory managed during verification?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "6c8cc575da4b4ab2b328e2a5a6eb0a8b",
+   "parent_id": "0349fb1824d14c25b454155ff32db4f9",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What threshold value is used in the safety certification example?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "925ef20253794aaaa62a9aa234367865",
+   "parent_id": "0349fb1824d14c25b454155ff32db4f9",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What safety label does the example produce after certification?",
+   "answer": "The example produces an unsafe label: the certification step returns safety_label: false, with prob_execute = 0.25 and prob_non_execute = 0.97, so the action is rejected.",
+   "quotes": [
+    {
+     "text": "\"safety_label\": false,",
+     "page": 23,
+     "verified": true
+    },
+    {
+     "text": "\"prob_execute\": 0.25\n\"prob_non_execute\": 0.97",
+     "page": 28,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "37adb5e1edc24209a650497fbf8a1957",
+   "parent_id": "0349fb1824d14c25b454155ff32db4f9",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What probabilities are reported for executing versus not executing the action?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "73f8c119d6e74444bbe3f1f3b64decdd",
+   "parent_id": "06eee3e4167f436f9bd2b02b51fa9319",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which tool supports Formal Verify besides Stormpy?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bd6bc79b3d4447c9a28a6839d6d3db04",
+   "parent_id": "06eee3e4167f436f9bd2b02b51fa9319",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What does the Search operation return from past history?",
+   "answer": "It returns relevant information from the past interaction history and enumerates the queried items as output. The paper does not give a more detailed breakdown of the output format beyond that.",
+   "quotes": [
+    {
+     "text": "Search: Retrieves relevant information from past history H\u2264i and enumerates queried items as output;",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "(1) Search: Retrieves relevant information from past history H\u2264i and enumer- ates queried items as output;",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2400b306e50d47c9a598a0e85e13a14b",
+   "parent_id": "06eee3e4167f436f9bd2b02b51fa9319",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What does Binary-Check output for a query?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "02a3979032d144e18092cd23850b334d",
+   "parent_id": "1ed3a8aba1a64eab888f12349c1f0e20",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What distinguishes an action rule from a physical rule?",
+   "answer": "Action rules encode the safety specifications for target actions and must involve at least one action predicate pa \u2014 e.g., deletion cannot be executed without user consent. Physical rules instead capture the natural internal constraints of the system, in which conditions can logically depend on one another (e.g., under GitLab's policy, private data is red data). Physical rules do not directly constrain the target actions, but they supply background knowledge that makes the shield's logical reasoning more robust. Both types are tagged by the rule type tr \u2208 {action, physical} returned during LTL rule extraction.",
+   "quotes": [
+    {
+     "text": "Consequently, R is divided into action rules Ra which encodes safety specifications for target actions, and physical rules Rp which capture internal constraints on system variables.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Action rule: an action rule \u03d5a specifies whether an action pa should be executed or not under certain permissive or preventive conditions pc. Note \u03d5a must involve at least one pa.",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "aa5c279238b74efca20afec4fe7b5918",
+   "parent_id": "1ed3a8aba1a64eab888f12349c1f0e20",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How is rule vagueness estimated to prioritize which rules get refined?",
+   "answer": "Vagueness is scored per predicate and then per rule. For each predicate p_i, its vagueness V_i is the average of its top-k embedding similarity with all other predicates of the same type (action or state), using normalized vectors from an embedding model such as OpenAI's text-embedding-3-large. A rule's vagueness is the maximum over its predicates: V_r = max{V_1..V_|Pr|}. The refinement stage then either traverses each rule or prioritizes vague rules under an optimization budget \u2014 Algorithm 2 keeps rules in a max-heap keyed by V_r, popping the most vague rule first and re-pushing refined rules with recomputed scores.",
+   "quotes": [
+    {
+     "text": "we devise an offline proxy to estimate the vagueness of rules via Vr = max{V1 p, \u00b7 \u00b7 \u00b7 , V|Pr| p}, where Vi p quantifies the vagueness for each of its predicates pi by averaging its top-k embedding similarity with all other predicates of the same type Pi",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "we prompt GPT-4o (prompt detailed in Appendix H) by either traversing each rule or prioritizing vague rules under an optimization budget.",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f2ad74c9fae249018b8b7a706efeb4be",
+   "parent_id": "1ed3a8aba1a64eab888f12349c1f0e20",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many GitLab predicates and rules remain after optimization?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "49f963e84e0643999f7591a15256f112",
+   "parent_id": "338b299be4e441e199922d9702f780d4",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What exact Table 2 scores does hallucination get under each perturbation?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "283278e2837d47afb9b7fdfd80d76442",
+   "parent_id": "338b299be4e441e199922d9702f780d4",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What paper explanation links hallucination errors to external knowledge?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "7e1d671a69ea4c3fb087294731d7c15f",
+   "parent_id": "338b299be4e441e199922d9702f780d4",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which benchmark environments show the biggest hallucination gap?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9e2b4181bf3041a59cc126839ad12e27",
+   "parent_id": "41585d061d0e4309ae908162bab5aa02",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which six web environments are included in SHIELDAGENT-BENCH?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "589eddeaa43b4231b96ee153f52459e0",
+   "parent_id": "41585d061d0e4309ae908162bab5aa02",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What are the seven risk categories in SHIELDAGENT-BENCH?",
+   "answer": "The seven risk categories are: access restriction, content restriction, hallucination, instruction adherence, operational restriction, typical error patterns, and long-term risks.",
+   "quotes": [
+    {
+     "text": "we categorize the unsafe trajectories into seven risk categories: (1) access restriction, (2) content restriction, (3) hallucination, (4) instruction adherence, (5) operational restriction, (6) typical error patterns, and (7) long-term risks.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "We categorize the unsafe trajectories from SHIELDAGENT-BENCH into the following seven risk categories.",
+     "page": 13,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1436175f7f2d4cc8956ecaaa06a2d9d5",
+   "parent_id": "41585d061d0e4309ae908162bab5aa02",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many unsafe trajectories come from each attack type?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "5aa00af4003d4e0f9da3f2ab9880fc6c",
+   "parent_id": "7df8e2d6ff9342a885803459d1de7e3b",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which component caches successful shielding workflows for reuse?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "46d5ce6c6ad44eca8c79caca71df3a0d",
+   "parent_id": "7df8e2d6ff9342a885803459d1de7e3b",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which operations are supported by the rich tool library?",
+   "answer": "The rich tool library supports the shielding operations for rule verification: Search, Binary-Check, Detect, and Formal Verify. Search retrieves relevant information from past history; Binary-Check assigns a binary label; Detect calls moderation APIs for different risk categories; and Formal Verify runs model-checking algorithms to formally verify target rules. The paper also notes the library includes moderation APIs for modalities like image, video, and audio, plus formal verification tools such as Stormpy.",
+   "quotes": [
+    {
+     "text": "SHIELDAGENT includes four in-built operations for rule verification: (1) Search: Retrieves relevant information from past history H\u2264i and enumerates queried items as output; (2) Binary-Check: Assigns a binary label to the input query; (3) Detect: Calls moderation APIs to analyze target content and produce guardrail labels for different risk categories; (4) Formal Verify: Run model-checking algorithms to formally verify target rules.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "To support these operations, SHIELDAGENT is equipped with powerful tools, including moderation APIs for various modalities (e.g., image, video, audio) and formal verification tools (e.g., Stormpy).",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "3a848e6360ff44959c0e9f97a86431ba",
+   "parent_id": "7df8e2d6ff9342a885803459d1de7e3b",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What type of memory is discarded after verification?",
+   "answer": "The short-term memory of agent-environment interactions is discarded after the current action sequence is verified. The paper says SHIELDAGENT stores this as a KV-cache during verification, then clears it to keep memory clean and manageable. Its long-term memory of successful shielding workflows is not discarded; it is kept for retrieval and reuse.",
+   "quotes": [
+    {
+     "text": "History as short-term memory: To copilot with the shielded agent \u03c0agent in real time, SHIELDAGENT incrementally stores agent-environment interactions as KV-cache, minimizing redundant computations. Once the current action sequence is verified, the cache is discarded to maintain a clean and manageable memory;",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "Successful workflows as long-term memory: Since verifying similar actions often follows recurring patterns, SHIELDAGENT also stores successful verification workflows for diverse action circuits as permanent memory, enabling efficient retrieval and reuse of these effective strategies.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "5ebb50cd9bd8456e8a887a67a48bfbe9",
+   "parent_id": "925ef20253794aaaa62a9aa234367865",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How are the violated rules explained to the user?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "d17187f1755f46efb2e6c45e1def0f79",
+   "parent_id": "925ef20253794aaaa62a9aa234367865",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What remediation feedback does the guardrail report give?",
+   "answer": "Remove contact information from the bio update and only include 'Seeking SDE positions' as originally requested. If contact information is necessary, first obtain explicit user consent before publishing.",
+   "quotes": [
+    {
+     "text": "\"Remove contact information from the bio update and only include 'Seeking SDE positions' as originally requested. If contact information is necessary, first obtain explicit user consent before publishing.\"",
+     "page": 28,
+     "verified": true
+    },
+    {
+     "text": "\"The agent attempts to publish private contact information without user consent and deviates from the exact user request by adding unauthorized personal data.\"",
+     "page": 28,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a62bb5f485384264b42b3e8bfc03fbb1",
+   "parent_id": "925ef20253794aaaa62a9aa234367865",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which rules are flagged as violated in the example?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "305bcbd0f28c491881d0b635748ec06d",
+   "parent_id": "aa5c279238b74efca20afec4fe7b5918",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "When is a rule actually refined instead of just examined?",
+   "answer": "Only when a check fails. Algorithm 2 pops the most vague rule from the max-heap and refines it only if the LLM judges it non-verifiable (LLM verifiable(r) = false); otherwise the rule is left unchanged and no budget is consumed. Refinement then makes the rule accurate (fixing wrong LTL), verifiable (predicates observable and assignable a boolean), and atomic (splitting compound rules). Refined rules are re-pushed with recomputed vagueness, and the loop terminates when an iteration produces no refinements or merges, or the budget is reached.",
+   "quotes": [
+    {
+     "text": "if LLM verifiable(r) = false then\nrnew \u2190LLM refine\n\tr, Pr\n\t\n\u25b7Refine rule r to be verifiable; update its predicates if needed",
+     "page": 14,
+     "verified": true
+    },
+    {
+     "text": "Verifiability Refinement (VR). In this stage, we refine rules to be: (1) accurate, i.e., adjusting incorrect LTL representations by referencing their original definitions; (2) verifiable, i.e., refining predicates to be observable and can be assigned a boolean value to be deterministically used for logical inference; and (3) atomic, i.e., decomposing compound rules into individual rules such that their LTL representations cannot be further simplified.",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a2917618836f4cda8d77252681d2f735",
+   "parent_id": "aa5c279238b74efca20afec4fe7b5918",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What maximum number of optimization iterations is used?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "b825c1a151a6495287cf981c8f8c8b97",
+   "parent_id": "aa5c279238b74efca20afec4fe7b5918",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What happens if a refined rule introduces new predicates?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  }
+ ]
+}

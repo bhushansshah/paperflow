@@ -1,0 +1,1761 @@
+{
+ "graph_id": "9f94a2ce33cd46a499936916d0c037e5",
+ "slug": "palme",
+ "paper_title": "PaLM-E: An Embodied Multimodal Language Model",
+ "paper_type": "method",
+ "headline": "PaLM-E injects continuous sensor observations into a pretrained PaLM language model to build a single embodied multimodal model.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "168daf63a05e49b99089d9e26ffe9dc6",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "The problem is grounding: LLMs trained on text alone cannot connect words to real-world visual and physical sensor input, limiting robotic inference. The authors propose embodied language models that encode images, state estimates, and 3D object-centric scene representations (ViT, OSRT, MLPs) into the same embedding space as text tokens, forming \"multimodal sentences\" processed by a pretrained PaLM and trained end-to-end. PaLM-E is evaluated on TAMP planning, Language-Table pushing, and mobile manipulation across three embodiments, plus VQA and captioning. Results show positive transfer: joint training on the full mixture raises TAMP planning success roughly twofold over single-domain training, OSRT encodings are most effective, and PaLM-E-562B reaches state-of-the-art OK-VQA (66.1) while largely retaining language abilities.",
+   "quotes": [
+    {
+     "text": "We propose embodied language models to directly incorporate real-world continuous sensor modalities into language models and thereby establish the link between words and percepts.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Our results indicate that multi-task training improves performance compared to training models on individual tasks.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "750e98934ea246dea53cf2cc0fd891fe",
+   "parent_id": "168daf63a05e49b99089d9e26ffe9dc6",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What problem does this paper address, and why does it matter?",
+   "answer": "Grounding. LLMs trained on massive text may hold world-related representations, but connecting them to real-world visual and physical sensor modalities is needed for grounded problems in vision and robotics. Text-only interfaces to LLMs are insufficient for tasks where the scene's spatial layout matters, and state-of-the-art vision-language models trained on typical VQA and captioning tasks cannot directly solve robotic reasoning tasks. It matters because agents must make sequential decisions in the real world: the paper's TAMP domains involve large plan combinatorics and infeasible sequences, and Language-Table requires fine-grained scene geometry rather than rough object relationships, while mobile manipulation plans must react to disturbances and low-level policy failures.",
+   "quotes": [
+    {
+     "text": "However, enabling general inference in the real world, e.g. for robotics problems, raises the challenge of grounding.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Previous work (Ahn et al., 2022) interfaces the output of LLMs with learned robotic policies and affordance functions to make decisions, but is limited in that the LLM itself is only provided with textual input, which is insufficient for many tasks where the spatial layout of the scene is important.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2c2103b243c44760a0400951f09d47f6",
+   "parent_id": "168daf63a05e49b99089d9e26ffe9dc6",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "What is the core idea of the proposed approach?",
+   "answer": "Inject continuous embodied observations directly into the embedding space of a pretrained LLM: trained encoders (MLP for state vectors, ViT for images, OSRT for 3D object slots) map each observation into a sequence of vectors sized like text token embeddings. These are interleaved with word tokens to form \"multimodal sentences\", so the LLM's self-attention processes sensor input exactly like text, reusing existing positional encodings with embeddings placed dynamically rather than at fixed positions. PaLM-E then generates text autoregressively \u2014 answers, or plans that condition low-level policies in a control loop \u2014 and everything is trained end-to-end with a cross-entropy loss on the non-prefix tokens.",
+   "quotes": [
+    {
+     "text": "The main architectural idea of PaLM-E is to inject continuous, embodied observations such as images, state estimates, or other sensor modalities into the language embedding space of a pre-trained language model.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Injecting the continuous information this way into the LLM reuses its existing positional encodings. In contrast to other VLM approaches (e.g, (Chen et al., 2022)), the observation embeddings are not inserted at fixed positions, but instead placed dynamically within the surrounding text.",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f6bf5623ec1c465bb1f94d3645ec62c9",
+   "parent_id": "168daf63a05e49b99089d9e26ffe9dc6",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "How does the approach work, step by step?",
+   "answer": "Encoders map each continuous observation into q vectors matching the LLM's token-embedding dimension; a special token in the text is replaced by these vectors, so text and observation embeddings interleave into one multimodal-sentence prefix (Eq. 3), reusing the LLM's positional encodings. A decoder-only PaLM then generates the completion autoregressively \u2014 an answer, or plan text naming skills/objects (e.g. obj j tokens). Training minimizes cross-entropy over non-prefix text tokens only, updating encoders, projector and optionally the LLM (or freezing it as soft-prompting). At deployment, generated text conditions language-conditioned low-level policies inside a control loop: PaLM-E replans from new observations at 1 Hz while policies act at 5 Hz.",
+   "quotes": [
+    {
+     "text": "The main architectural idea of PaLM-E is to inject continuous, embodied observations such as images, state estimates, or other sensor modalities into the language embedding space of a pre-trained language model.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "In this sense, PaLM-E can be understood as a high-level policy that sequences and controls the low-level policies.",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f4a1164235ac4ed8b84e739e522e635f",
+   "parent_id": "168daf63a05e49b99089d9e26ffe9dc6",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "How was the approach evaluated?",
+   "answer": "Evaluated on three robotic manipulation domains\u2014simulated TAMP grasping/stacking (1% data = 320 examples per planning task), Language-Table pushing in simulation and on a real robot (10\u201380 demos), and real-kitchen mobile manipulation with RT-1 low-level policies\u2014plus general vision-language tasks (OK-VQA, VQAv2, COCO captioning) and 21 NLU/NLG language benchmarks. Comparisons covered input encoders (state, ViT+TL, ViT-4B, OSRT, CLIP variants), frozen vs. finetuned LLM, single-domain vs. full-mixture co-training, and scales 12B/84B/562B, against PaLI zero-shot, SayCan with oracle affordances, CLIP-FT, and QT-OPT. Metrics included planning success rates, VQA accuracy, failure/affordance F1, and captioning scores; real robots ran closed-loop at 1 Hz replanning and 5 Hz low-level actions under disturbances.",
+   "quotes": [
+    {
+     "text": "Our experiments consider diverse robotic (mobile) manipulation tasks across three different robot embodiments, in simulation and with two different real robots.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "As baselines, we consider the state-of-the art visual language model PaLI (Chen et al., 2022), which has not been trained on embodiment robot data, as well as the SayCan algorithm (Ahn et al., 2022), supplied with oracle affordances.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "b121d3afc13048bab79a3f2e27ed872e",
+   "parent_id": "168daf63a05e49b99089d9e26ffe9dc6",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the main results compared to baselines?",
+   "answer": "PaLM-E beats PaLI (zero-shot) and SayCan (oracle affordances). On TAMP it gets 82.5/76.2 on p1/p2 (OSRT) vs SayCan's 38.7/33.3 and PaLI's 0.0 on q2/q3. On Language-Table, PaLI and SayCan solve 0.0 of Tasks 1-2, while PaLM-E-12B full mixture reaches 80.0/58.8. Mobile manipulation: failure detection F1 0.91 vs PaLI 0.73, CLIP-FT 0.65; affordance 0.91 vs PaLI 0.62, QT-OPT 0.63. On OK-VQA, PaLM-E-562B scores 66.1, beating Flamingo (57.8) and PaLI (64.5), though PaLI leads VQAv2 (84.3 vs 80.0).",
+   "quotes": [
+    {
+     "text": "PaLM-E outperforms both PaLI and SayCan.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "A single, generalist PaLM-E-562B model achieves the highest reported number on OK-VQA, including outperforming models finetuned specifically on OK-VQA.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "04f8609cf3934fea9a0c8a9ad82b57bc",
+   "parent_id": "168daf63a05e49b99089d9e26ffe9dc6",
+   "depth": 1,
+   "position": 5,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the limitations?",
+   "answer": "Appendix B notes PaLM-E depends on low-level language-conditioned policies: if the underlying policy cannot \"peel the banana\" when asked, textual primitives cannot guide it, and when a goal requires interacting with scene parts that are hard to describe verbally, outputting only text is limiting (mitigated by self-supervised entity-centric labeling). Appendix C adds risks inherited from LLMs\u2014hallucination, non-factual answers, and biases, potentially amplified by vision-language data\u2014plus physical risks from deployment in real-world control loops. Notably, freezing the LLM \"occasionally struggled for robotics tasks\", and some small-model configurations showed poor out-of-distribution generalization (state with an 8B non-pretrained LLM scored 0 on some TAMP OOD tasks).",
+   "quotes": [
+    {
+     "text": "One limitation of PaLM-E\u2019s formulation is that it relies on low-level language-conditioned policies to solve robotics tasks.",
+     "page": 14,
+     "verified": true
+    },
+    {
+     "text": "Additionally, if the goal requires interacting with speci\ufb01c parts of a scene that is dif\ufb01cult to describe verbally, then outputting only text can also be limiting.",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "81fc10bf09a7458e93fce811908cdd29",
+   "parent_id": "2c2103b243c44760a0400951f09d47f6",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What are PaLM-E-12B, 84B, and 562B composed of?",
+   "answer": "Each is a PaLM decoder-only LLM paired with a pretrained ViT image encoder: PaLM-E-12B is the 8B PaLM plus the 4B ViT (ViT-4B), PaLM-E-84B is the 62B PaLM plus the 22B ViT (ViT-22B), and PaLM-E-562B is the 540B PaLM plus the 22B ViT. Notably, 562B makes it, to the authors' knowledge, the largest vision-language model reported at the time. A 66B variant (62B LLM with ViT-4B) also appears in the VQA comparison table. As described earlier, observations enter through these encoders plus a projector into the LLM's token embedding space.",
+   "quotes": [
+    {
+     "text": "We refer to an 8B LLM combined with a 4B ViT as PaLM-E-12B, similarly a 62B LLM + 22B ViT as PaLM-E-84B, and 540B LLM + 22B ViT as PaLM-E-562B.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "integrating the 540B PaLM (Chowdhery et al., 2022) LLM and the 22B Vision Transformer (ViT) (Dehghani et al., 2023) into, to our knowledge, the largest vision-language model currently reported",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "e57e69ace67c484f9bbb12ba1e511dca",
+   "parent_id": "2c2103b243c44760a0400951f09d47f6",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does PaLM-E refer to objects not easily named in words?",
+   "answer": "With entity referrals: for object-centric encoders such as OSRT, the multimodal tokens for each object are labeled in the input prompt as \"Object 1 is <obj 1>. . . . Object j is <obj j>.\" This lets PaLM-E reference objects by special tokens of the form obj j in its generated sentences, instead of describing them in natural language. This matters when objects are not easily identifiable in a few words, e.g. multiple blocks of the same color at different locations on a table. The paper assumes low-level policies operate on these tokens as well.",
+   "quotes": [
+    {
+     "text": "there also exist settings where objects are not easily identi\ufb01able by language in few words, e.g. if there are multiple blocks on a table of the same color at different locations. For object-centric representations such as OSRT, we label the multimodal tokens corresponding to an object in the input prompt as follows: Object 1 is <obj 1>. . . . Object j is <obj j>.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "This enables PaLM-E to reference objects via special tokens of the form obj j in its generated output sentences. In this case, we assume that the low-level policies operate on these tokens as well.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "fe63fa680e8345f997336d271c850a1d",
+   "parent_id": "2c2103b243c44760a0400951f09d47f6",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What changes when the LLM is frozen instead of finetuned?",
+   "answer": "Freezing means only the input encoders (and, for OSRT, the small projector \u03c8) are updated; the encoder must produce embeddings that ground a fixed LLM, which the paper calls input-conditioned soft-prompting. Frozen models lose no language ability \u2014 a frozen PaLM-E matches its underlying PaLM. The trade-off is task performance: on TAMP with 1% data, frozen PaLM-E-12B reaches 74.3% planning success on the full mixture versus 94.9% finetuned, and frozen VQA scores fall to 70.3 VQAv2 / 51.5 OK-VQA (vs 76.2 / 55.5). End-to-end finetuning instead retains more language as scale grows (87.3% NLG drop at 12B vs 3.9% at 562B).",
+   "quotes": [
+    {
+     "text": "In this case, the encoder has to produce embedding vectors such that the frozen LLM is grounded on the observations, and also propagate information to the LLM about the capabilities of an embodiment.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "As one option, freezing the LLM and only training the input encoders is a viable path for building embodied language models, although this approach occasionally struggled for robotics tasks (Tab. 2).",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "fcb1484c288443d28e03981b02c12b8d",
+   "parent_id": "2c2103b243c44760a0400951f09d47f6",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "What is OSRT, and why does it work best as an input encoder?",
+   "answer": "OSRT (Object Scene Representation Transformer) is a 3D-aware, object-centric encoder that learns neural scene representations via a novel view synthesis task; instead of relying on ground-truth segmentations, it discovers objects unsupervised through architectural inductive biases, yielding per-object slots that are projected into the LLM's embedding space. It works best because it supplies structured, geometry-aware object tokens rather than a static grid: on TAMP with only 1% data it gives the highest planning (82.5/76.2) and VQA scores, beating state, ViT+TL and ViT-4B variants \u2014 despite using no large-scale data. Its limitations are handled by entity referrals and an OSRT encoder scaled up with more data or larger LLMs does not appear better, as OSRT is still much smaller.",
+   "quotes": [
+    {
+     "text": "OSRT learns 3D-centric neural scene representations through a novel view synthesis task. Its scene representations consist of object slots oj = \u00af\u03c6OSRT(I1:v)j \u2208R\u00afk.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "OSRT, despite using no large-scale data, provides the most effective input encodings for learning.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9e9c467b7ff2412fafbbe651e83c6abc",
+   "parent_id": "b121d3afc13048bab79a3f2e27ed872e",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How much does OSRT improve TAMP planning over the ViT-4B full mixture?",
+   "answer": "In the 1%-data TAMP comparison (Tab. 1), OSRT scores 82.5 (p1, grasping) and 76.2 (p2, stacking), versus 74.1 and 74.6 for ViT-4B full mixture \u2014 a gain of about +8.4 and +1.6 points. So the improvement is clear on the grasping task but small on stacking, where both encodings are already comparable. OSRT is nonetheless the best-performing input representation here, which the authors attribute to its 3D-aware object representations, and it achieves this without large-scale data.",
+   "quotes": [
+    {
+     "text": "Finally, using OSRT as the input representation leads to the best performance here, demonstrating the strengths of 3D-aware object representations.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "OSRT, despite using no large-scale data, provides the most effective input encodings for learning.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "34f22298c95c4eeaa6d3c41b7c43f469",
+   "parent_id": "b121d3afc13048bab79a3f2e27ed872e",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does OK-VQA accuracy change from PaLM-E-12B to PaLM-E-562B?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "37feae9655b54a98b703144cd17d458d",
+   "parent_id": "b121d3afc13048bab79a3f2e27ed872e",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What F1 scores does PaLM-E achieve in-distribution versus out-of-distribution mobile manipulation scenes?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "4657f72f7f48416eb1fbc07e4ba03955",
+   "parent_id": "b121d3afc13048bab79a3f2e27ed872e",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "How much general language ability does PaLM-E lose, and how does model scale affect this?",
+   "answer": "Unfrozen multimodal training degrades language ability, but far less as scale grows. Averaged over 21 NLU/NLG benchmarks (Tab. 10), the relative NLG drop versus the underlying PaLM is 87.3% for PaLM-E-12B, 61.6% for PaLM-E-84B and 3.8% (reported as 3.9% in Fig. 5) for PaLM-E-562B; NLU deltas are \u221215.0%, \u22124.3% and +0.4% respectively. Freezing the LLM is an alternative that fully retains language capability \u2014 frozen models score identically to their base PaLM \u2014 but this occasionally hurt robotics tasks on Language-Table. So scaling the LLM reduces catastrophic forgetting while still yielding an embodied agent.",
+   "quotes": [
+    {
+     "text": "As seen in Fig. 5, while for the smallest (PaLM-E-12B) model 87.3% of its NLG performance (relative) has degraded during multimodal training, merely 3.9% have been degraded for the largest model (PaLM-E-562B).",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "The PaLM-E models with a frozen LLM have the same performance as their corresponding underlying PaLM models.",
+     "page": 19,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "d68cffd580724faa9611619e5e826a9a",
+   "parent_id": "f4a1164235ac4ed8b84e739e522e635f",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "What data is in the full training mixture, and how much of it is robotics data?",
+   "answer": "The full mixture is dominated by internet-scale vision-language data, listed with sampling frequencies in Tab. 6: WebLI (52.4%), VQ2A (13.1%), CC3M (13.1%), VQG (5.2%), Object Aware (5.2%), plus small shares of OK-VQA, VQAv2, COCO and Wikipedia text (0.5% each). Robotics data is only three entries: real mobile manipulator (3.1%), Language-Table sim and real (4.2%), and simulated TAMP (1.6%), totaling 8.9% \u2014 under 10% of the mixture \u2014 with several tasks per embodiment. Varying robot data between 10% and 100% mainly affected general vision-language performance, not robot task performance.",
+   "quotes": [
+    {
+     "text": "The sampling frequencies are set such that only 8.9% of the full mixture is embodied data, and there are several tasks for each embodiment.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Tab. 6 shows the dataset and sampling frequency for the \u201cfull mixture\u201d as referred to in the experiments. The majority of the data distribution is general vision-language tasks, with less than 10% robot data.",
+     "page": 16,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "47fdaaa318044100a000a3bbd425db9f",
+   "parent_id": "f6bf5623ec1c465bb1f94d3645ec62c9",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "How do the low-level policies execute the plans PaLM-E generates?",
+   "answer": "Each instruction PaLM-E emits is fed as a language command to a pretrained language-conditioned policy that turns it into actions. For mobile manipulation, the policies are RT-1, taking RGB image plus instruction and outputting end-effector controls, with each decoded plan step mapped to a policy as in Ahn et al. (2022). On Language-Table, PaLM-E outputs language subgoals at 1 Hz to the policies of Lynch et al. (2022), which emit low-level robot actions at 5 Hz; in the simulated setup a policy executes the instruction for 4 seconds before a new one is issued. Executing steps yields new observations, letting PaLM-E replan.",
+   "quotes": [
+    {
+     "text": "Given the observed image and a long-horizon goal, e.g. \u201csort the blocks by colors into corners\u201d, PaLM-E outputs language subgoals at 1 Hz to the policies from Lynch et al. (2022), that output low-level robot actions at 5 Hz.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "The low-level policies are from RT-1 (Brohan et al., 2022), with RGB image and language instruction as input, and end-effector controls as outputs.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "0dd95e1d9ed14b1ca75e5041ce614720",
+   "parent_id": "47fdaaa318044100a000a3bbd425db9f",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What language model size guides the mobile manipulation policies?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "8594b7ad6efa4782b77e779147eb2392",
+   "parent_id": "47fdaaa318044100a000a3bbd425db9f",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which task demonstrates 1 Hz replanning with 5 Hz low-level actions?",
+   "answer": "The mobile manipulation long-horizon planning task demonstrates this setup. The paper says PaLM-E is used for \u201clong-horizon planning\u201d in mobile manipulation, where it outputs the next step of the plan, and \u201cAfter each step is decoded, we map them to a low-level policy.\u201d In the real-robot figure, PaLM-E replans at 1 Hz while the robot\u2019s language-conditioned policy executes actions at 5 Hz.",
+   "quotes": [
+    {
+     "text": "After each step is decoded, we map them to a low-level policy",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "PaLM-E replans at 1hz\nrobot actions \nat 5hz",
+     "page": 15,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f0b4130ceaa84a34b8f07373b0555d1b",
+   "parent_id": "47fdaaa318044100a000a3bbd425db9f",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How many sequences train the long-horizon mobile manipulation model?",
+   "answer": "The long-horizon mobile manipulation model is trained on the runs from Ahn et al. (2022), which contain 2,912 sequences.",
+   "quotes": [
+    {
+     "text": "We train the model by using the runs from (Ahn et al., 2022), which contains 2912 sequences.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "We train the model by using the runs from (Ahn et al., 2022), which contains 2912 sequences.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "277140551e95456e89247006ece71ea6",
+   "parent_id": "81fc10bf09a7458e93fce811908cdd29",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many language tokens does the vocabulary contain?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "1426e6f75af44d0b8d967fc7fc9478f1",
+   "parent_id": "81fc10bf09a7458e93fce811908cdd29",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What pretrained vision model sizes are used besides ViT-4B?",
+   "answer": "Besides ViT-4B, the paper uses ViT-22B and also compares against CLIP vision encoders: CLIP ViT-L/14 (427M) and CLIP ViT-G/14 (1.8B). It also mentions a 4 billion parameter ViT-4B and a 22 billion parameter ViT-22B as the main pretrained vision models, with CLIP variants investigated separately in the image-encoder appendix.",
+   "quotes": [
+    {
+     "text": "We consider several variants, including the 4 billion parameter model from Chen et al. (2022), which we refer to as ViT-4B, and a similar 22 billion parameter model, ViT-22B (Dehghani et al., 2023)",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "CLIP L-14d\n427M",
+     "page": 20,
+     "verified": false
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "5f5bd47381884420b30d02bd0515f9f7",
+   "parent_id": "81fc10bf09a7458e93fce811908cdd29",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How are the encoder outputs matched to the LLM embedding dimension?",
+   "answer": "They are projected into the LLM\u2019s embedding space with a learned affine transformation. For ViT, the encoder outputs have dimension \\u007e k, which may differ from the language embedding size, so each embedding is mapped as xi = \\u03c8(\\u007e\\u03c6ViT(I)i), where \\u03c8 is a learned affine transformation. For OSRT, each slot is likewise mapped through an MLP projector \\u03c8 into the language space, and the same idea applies generally: an encoder plus projector converts continuous observations into vectors with the same dimension as text token embeddings.",
+   "quotes": [
+    {
+     "text": "We therefore project each embedding into xi = \\u03c6ViT(I)i = \\u03c8(\\u007e\\u03c6ViT(I)i) with \\u03c8 being a learned affine transformation.",
+     "page": 4,
+     "verified": false
+    },
+    {
+     "text": "We project each of these slots into xj\n1:m = \\u03c8(\\u0304\\u03c6OSRT(I1:v)j) with an MLP \\u03c8.",
+     "page": 5,
+     "verified": false
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "71d7792124514b0f8c1baf1a319443fc",
+   "parent_id": "e57e69ace67c484f9bbb12ba1e511dca",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What special prompt prefix labels objects for referral?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "0f642d305047482ca8b833c9d3e2dcff",
+   "parent_id": "e57e69ace67c484f9bbb12ba1e511dca",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What problem do entity referrals solve in planning?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9e9ad38aaa73436aadf4c96ed86bff72",
+   "parent_id": "e57e69ace67c484f9bbb12ba1e511dca",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which low-level policies consume the <obj j> tokens?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "8ad1a83585034af0b50e04fe6e665083",
+   "parent_id": "fcb1484c288443d28e03981b02c12b8d",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What are OSRT's TAMP planning scores without VQA data?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "b270bfae5d5f4a1fa960ebada086ecca",
+   "parent_id": "fcb1484c288443d28e03981b02c12b8d",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Are OSRT's object slots frozen during PaLM-E training?",
+   "answer": "Yes, at least in the OSRT experiments: the slot representation is frozen and only the small projector \u03c8 that interfaces OSRT with the LLM is updated. This mirrors the broader freezing study in Section 4.2, where the option considered is freezing the LLM and training only input encoders (input-conditioned soft-prompting), and one TAMP result is labeled \"state (unfrozen)\" as a variant. The paper does not otherwise state whether OSRT's encoder weights themselves receive gradients; the explicit freezing statement concerns the slots, so the trainable interface between OSRT and PaLM is \u03c8.",
+   "quotes": [
+    {
+     "text": "In experiments with \u03c6OSRT, we also freeze the slot representation, i.e. we only update the small projector \u03c8 which serves as the interface between OSRT and the LLM.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "8c730612413244faa8fb80e448aed32f",
+   "parent_id": "fcb1484c288443d28e03981b02c12b8d",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How many embedding vectors does each OSRT object slot produce?",
+   "answer": "Each OSRT object slot is projected by an MLP projector \u03c8 into m-many embeddings: the slot oj \u2208 R^k\u0304 is mapped as \u03c8 : R^k\u0304 \u2192 R^{m\u00d7k}, so one object always yields multiple embedding vectors rather than a single one. The paper states this qualitatively and does not give a numeric value for m in the provided text (unlike the ViT variants, where 256 patch tokens, or 257 including the read-out token, are mentioned).",
+   "quotes": [
+    {
+     "text": "Note that individual objects are always tokenized into multiple embeddings each, i.e. \u03c8 : R\u00afk \u2192Rm\u00d7k for OSRT maps into m-many embeddings.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1099f969f0834547b0d6f91a2ecb042c",
+   "parent_id": "fe63fa680e8345f997336d271c850a1d",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which encoder components are updated when the LLM is frozen?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ee763b9983354ba0b7c7427d4ddb54d7",
+   "parent_id": "fe63fa680e8345f997336d271c850a1d",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does freezing affect zero-shot and few-shot performance on mobile manipulation?",
+   "answer": "The paper does not break out zero-shot versus few-shot results specifically by whether the LLM is frozen, but it does show that freezing can still work for mobile manipulation. In the out-of-distribution mobile-manipulation table, the frozen full-mixture model reaches 0.91 F1 on failure detection and 0.91 F1 on affordance prediction, outperforming the single-robot frozen model (0.91 and 0.78) on affordance prediction. The paper also says PaLM-E can do real-robot long-horizon planning and that freezing the LLM is a viable path, though occasionally weaker for robotics tasks.",
+   "quotes": [
+    {
+     "text": "The low-level policies are from RT-1 (Brohan\net al., 2022), with RGB image and language instruction as\ninput, and end-effector controls as outputs.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "As one option, freezing the LLM and only training the input encoders is a viable path for building\nembodied language models, although this approach occa-\nsionally struggled for robotics tasks (Tab. 2).",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f3133684e03f42f5b18bbae45252e778",
+   "parent_id": "fe63fa680e8345f997336d271c850a1d",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What prompting setup is used for frozen PaLM-E in TAMP tasks?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "39b410ff4af24c8393c9ea60cb9602a8",
+   "parent_id": "b270bfae5d5f4a1fa960ebada086ecca",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What architecture discovers OSRT object slots without segmentations?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "d1176987e60f48b988d59e3bd309f2da",
+   "parent_id": "b270bfae5d5f4a1fa960ebada086ecca",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "not_in_paper",
+   "question": "What task trains OSRT's 3D scene representations?",
+   "answer": "The paper does not state a separate task that trains OSRT\u2019s 3D scene representations. It only says OSRT is an alternative encoder that learns 3D-centric neural scene representations through a novel view synthesis task, and in PaLM-E experiments the projector (and in the broader setup, the input encoders) are trained on embodied tasks such as TAMP, Language-Table, and mobile manipulation.",
+   "quotes": [
+    {
+     "text": "OSRT learns 3D-centric neural scene representa- tions through a novel view synthesis task.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "In this case, the encoder has to produce embed- ding vectors such that the frozen LLM is grounded on the observations, and also propagate information to the LLM about the capabilities of an embodiment.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "63158717cc8843b181cd3b6d32341a1f",
+   "parent_id": "b270bfae5d5f4a1fa960ebada086ecca",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How is each OSRT slot projected into language embeddings?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  }
+ ]
+}

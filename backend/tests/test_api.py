@@ -26,7 +26,10 @@ def model():
 @pytest.fixture
 def client(model, monkeypatch):
     monkeypatch.setenv("DEFAULT_MODEL", "fake")
-    registry = ModelRegistry({"fake": ModelSpec(alias="fake", provider="fake", model_id="fake")})
+    registry = ModelRegistry({
+        "fake": ModelSpec(alias="fake", provider="fake", model_id="fake"),
+        "fake2": ModelSpec(alias="fake2", provider="fake", model_id="fake2"),
+    })
     llm = LLMService(registry, providers={"fake": FakeProvider(model)})
     app.dependency_overrides[get_llm] = lambda: llm
     yield TestClient(app)
@@ -81,6 +84,24 @@ def test_full_click_flow(client, paper_id):
     change = client.post(f"/api/nodes/{children[0]['id']}/answer").json()
     assert change["nodes"][0]["status"] == "answered"
     assert change["usage"]["calls"] == 4
+
+
+def test_request_model_overrides_the_graphs_model(client, paper_id):
+    from sqlmodel import select
+    from paperflow.db import LLMCall, get_session
+
+    graph = client.post("/api/graphs", json={"paper_id": paper_id}).json()
+    assert graph["model_alias"] == "fake"
+    seeds = [n for n in graph["nodes"] if n["depth"] == 1]
+
+    assert client.post(f"/api/nodes/{seeds[0]['id']}/answer", json={"model": "nope"}).status_code == 400
+    assert client.post(f"/api/nodes/{seeds[0]['id']}/answer", json={"model": "fake2"}).status_code == 200
+    assert client.post(f"/api/nodes/{seeds[1]['id']}/answer").status_code == 200  # falls back to the graph's model
+
+    with get_session() as session:
+        used = {c.node_id: c.model_alias for c in session.exec(select(LLMCall)) if c.node_id}
+    assert used[seeds[0]["id"]] == "fake2" and used[seeds[1]["id"]] == "fake"
+    assert client.get(f"/api/graphs/{graph['id']}").json()["model_alias"] == "fake"
 
 
 def test_not_in_paper_node_offers_no_generation(client, paper_id):
@@ -164,3 +185,15 @@ def test_errors(client, paper_id):
     assert client.post("/api/graphs", json={"paper_id": "nope"}).status_code == 404
     assert client.post("/api/graphs", json={"paper_id": paper_id, "model": "nope"}).status_code == 400
     assert client.post("/api/nodes/nope/answer").status_code == 404
+
+
+def test_own_question_does_not_block_suggestions(client, paper_id):
+    graph = client.post("/api/graphs", json={"paper_id": paper_id}).json()
+    seed = by_question(graph, "core idea")
+    client.post(f"/api/nodes/{seed['id']}/answer")
+    change = client.post(f"/api/nodes/{seed['id']}/ask", json={"question": "What does the interpreter check?"}).json()
+    parent = next(n for n in change["nodes"] if n["id"] == seed["id"])
+    assert "followups" in parent["actions"]  # an own question is not a suggestion
+    assert client.post(f"/api/nodes/{seed['id']}/followups").status_code == 200
+    again = client.post(f"/api/nodes/{seed['id']}/followups")
+    assert again.status_code == 409 and "already has follow-up" in again.json()["detail"]

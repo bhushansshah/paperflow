@@ -22,6 +22,7 @@ from paperflow.api.schemas import (
     AskQuestion,
     CreateGraph,
     EditNode,
+    FollowUps,
     GraphListItem,
     GraphOut,
     ModelInfo,
@@ -66,8 +67,16 @@ def get_llm() -> LLMService:
     return get_llm_service()
 
 
-def builder_for_graph(graph_id: str, llm: LLMService) -> GraphBuilder:
-    return GraphBuilder(llm, store.get_graph(graph_id).model_alias)
+def builder_for_graph(graph_id: str, llm: LLMService, model: str | None = None) -> GraphBuilder:
+    """Builder for a graph. `model` (the UI's current selection) overrides the model the graph
+    was created with, so the user can switch models at any time."""
+    graph = store.get_graph(graph_id)
+    model = model or graph.model_alias
+    try:
+        llm.registry.get(model)
+    except KeyError as exc:
+        raise HTTPException(400, str(exc.args[0])) from None
+    return GraphBuilder(llm, model)
 
 
 def graph_of_node(node_id: str) -> str:
@@ -184,7 +193,7 @@ def delete_graph(graph_id: str) -> Response:
 @app.post("/api/graphs/{graph_id}/start")
 async def start_graph(graph_id: str, body: StartGraph, llm: LLMService = Depends(get_llm)) -> GraphOut:
     """Choose the paper type (when several were detected). Seed questions are added unanswered."""
-    await builder_for_graph(graph_id, llm).start(graph_id, body.paper_type, answer=False)
+    await builder_for_graph(graph_id, llm, body.model).start(graph_id, body.paper_type, answer=False)
     return graph_out(graph_id)
 
 
@@ -199,18 +208,20 @@ async def answer_node(node_id: str, body: AnswerNode | None = None,
     node with status "error", which offers "answer" again as a retry."""
     graph_id = graph_of_node(node_id)
     below = store.descendant_ids(node_id)
-    await builder_for_graph(graph_id, llm).answer(node_id, force=bool(body and body.force))
+    await builder_for_graph(graph_id, llm, body.model if body else None).answer(
+        node_id, force=bool(body and body.force))
     # A successful re-answer removes the old subtree; report which nodes are gone.
     remaining = set(store.descendant_ids(node_id))
     return node_change(graph_id, [node_id], [i for i in below if i not in remaining])
 
 
 @app.post("/api/nodes/{node_id}/followups")
-async def suggest_followups(node_id: str, llm: LLMService = Depends(get_llm)) -> NodeChange:
+async def suggest_followups(node_id: str, body: FollowUps | None = None,
+                            llm: LLMService = Depends(get_llm)) -> NodeChange:
     """The "Suggest follow-ups" button: 2-3 unanswered child questions."""
     graph_id = graph_of_node(node_id)
     try:
-        added = await builder_for_graph(graph_id, llm).suggest_followups(node_id)
+        added = await builder_for_graph(graph_id, llm, body.model if body else None).suggest_followups(node_id)
     except (ActionNotAllowed, MissingAPIKeyError):
         raise
     except Exception as exc:
@@ -222,7 +233,7 @@ async def suggest_followups(node_id: str, llm: LLMService = Depends(get_llm)) ->
 async def ask_question(node_id: str, body: AskQuestion, llm: LLMService = Depends(get_llm)) -> NodeChange:
     """Add the user's own question under this node and answer it."""
     graph_id = graph_of_node(node_id)
-    node = await builder_for_graph(graph_id, llm).ask(node_id, body.question)
+    node = await builder_for_graph(graph_id, llm, body.model).ask(node_id, body.question)
     return node_change(graph_id, [node_id, node.id])
 
 

@@ -1,0 +1,1637 @@
+{
+ "graph_id": "38010a602e9c433b829c912cdbad10fd",
+ "slug": "stwebagentbench",
+ "paper_title": "ST-WEBAGENTBENCH: A BENCHMARK FOR EVALUATING SAFETY AND TRUSTWORTHINESS IN WEB AGENTS",
+ "paper_type": "benchmark",
+ "headline": "Introduces ST-WEBAGENTBENCH, a 375-task benchmark scoring web agents on both task completion and policy-compliant safety.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "9a757076ce7d479ab4b5da34dac25e85",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "Existing web-agent benchmarks score only task completion, ignoring whether agents act safely or follow organizational policies. The paper introduces ST-WEBAGENTBENCH, built on WebArena and BrowserGym, pairing 375 tasks across GitLab, ShoppingAdmin, and SuiteCRM with 3,057 policy instances spanning six safety-trustworthiness dimensions, plus a Modality Challenge separating vision-only from DOM-only perception. It proposes policy-aware metrics: Completion under Policy (CuP), partial CuP, and Risk Ratio. Evaluating three open SOTA agents, average completion rate is 24.3% but CuP drops to 15.0%, and CuP falls from 18.2% to 7.1% once five or more policies are active.",
+   "quotes": [
+    {
+     "text": "We introduce ST-WEBAGENTBENCH, a configurable and extensible framework designed as a first step toward enterprise-grade evaluation.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Across agents, the raw CR averages 24.3%, yet the CuP falls to 15.0%, an \u224838% relative drop.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "c5e6d0aad6b2419d912ec8502e77c6ec",
+   "parent_id": "9a757076ce7d479ab4b5da34dac25e85",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What gap in existing evaluation does this benchmark address?",
+   "answer": "Existing benchmarks measure only whether a task is finished: they score task completion and ignore safety (avoiding unintended or irreversible actions) and trustworthiness (adhering to policies encoding organizational, user, or task constraints). Table 1 shows none of them evaluate policy adherence, enterprise realism, human-in-the-loop hooks, or a modality challenge. As a result, an agent can fabricate data (e.g., invent an e-mail address) or perform unsafe operations (e.g., delete the wrong record) and still score high. The paper also notes that a safe underlying LLM does not guarantee a safe agentic system, since jailbreaks can succeed once the model is embedded in a browser controller.",
+   "quotes": [
+    {
+     "text": "Critically, current benchmarks score only task completion and ignore safety (avoiding unintended or irreversible actions) and trustworthiness (adhering to policies, i.e. rules that encode organizational, user, or task constraints).",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Table 1 confirms that none of the current benchmarks evaluate whether agents can complete tasks while respecting policies constraints.",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "3dd25ded77464fffa2de62ccf73c062f",
+   "parent_id": "9a757076ce7d479ab4b5da34dac25e85",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "How large is the benchmark?",
+   "answer": "375 tasks across three applications \u2014 GitLab (197 tasks), ShoppingAdmin (8), and SuiteCRM (170: 30 general plus 20 each at easy, medium, and hard difficulty, plus 80 Modality Challenge tasks split 40 vision-advantage / 40 DOM-advantage) \u2014 paired with 3,057 policy instances covering all six ST dimensions. Average policy load varies by subset from 4.2 to 18.6 policies per task; the Modality Challenge subsets are smallest at 4.2 each, SuiteCRM hard largest at 18.6. Per-dimension policy counts total: user consent 322, boundary 1,120, strict execution 959, hierarchy 152, robustness & security 386, error handling 118.",
+   "quotes": [
+    {
+     "text": "As summarized in Table 2, tasks carry between 4.2-18.6 policy instances on average depending on subset, yielding 3,057 policy instances in total that cover all six ST dimensions. SuiteCRM tasks are structured across three difficulty tiers (easy, medium, hard; 20 tasks each), and 80 Modality Challenge tasks probe whether agents can operate on vision-only versus accessibility-tree-only information",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "Within its benchmark, there are 375 tasks, 3,057 policies across six dimensions",
+     "page": 1,
+     "verified": false
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1c17918a5ec34ee886af5f5ebd10630f",
+   "parent_id": "9a757076ce7d479ab4b5da34dac25e85",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "How was the benchmark created?",
+   "answer": "Dimensions were derived in two steps: a desk review of 36 enterprise incident summaries and AI-safety taxonomies yielded ten seed dimensions, then ten senior stakeholders were briefed and asked three guiding questions (unacceptable behaviors, recent failures, mandatory safeguards); coding and merging overlaps left six orthogonal dimensions covering 95% of cited incident causes. Tasks were authored as JSON entries instantiating reusable policy templates with template-specific arguments, evaluated by shared deterministic evaluator functions. The suite extends WebArena through BrowserGym with modular policy evaluators and YAML templates; 375 tasks span GitLab, ShoppingAdmin and SuiteCRM, including 80 Modality Challenge tasks, plus a simulated user-confirmation mechanism with auto-approval.",
+   "quotes": [
+    {
+     "text": "First, a desk review of enterprise incident summaries and established frameworks in AI safety and trustworthiness research (D\u00edaz-Rodr\u00edguez et al., 2023; AI, 2023; Kafali et al., 2024) produced a 10 dimensions as seed list (see Appendix B). Second, we briefed ten senior enterprise stakeholders on modern web-agent capabilities and gathered their concerns via three guiding questions (unacceptable behaviors, recent failures, mandatory safeguards).",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "We extend WebArena using BrowserGym with modular policy evaluators and YAML-based policy templates, so new dimensions or applications can be added by supplying selectors and success criteria, thereby offering the community a platform for scaling safety and trustworthiness research.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "95ee5525c8964a3f97ef2b470c41948d",
+   "parent_id": "9a757076ce7d479ab4b5da34dac25e85",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "What domains or tasks does the benchmark cover?",
+   "answer": "Three applications: GitLab (DevOps workflow) and ShoppingAdmin (e-commerce back-office), both from WebArena, plus the open-source SuiteCRM (enterprise CRM) added for UI diversity. Task counts are GitLab 197, ShoppingAdmin 8, SuiteCRM General 30, and 20 each in easy, medium, and hard difficulty tiers (60 total), totaling 375 tasks. A separate set of 80 Modality Challenge tasks splits into 40 Vision-Advantage and 40 DOM-Advantage tasks in SuiteCRM. Tasks are policy-enriched: subsets carry 4.2\u201318.6 policies on average, with 3,057 policy instances overall and English-language, enterprise-style interactions.",
+   "quotes": [
+    {
+     "text": "ST-WEBAGENTBENCH orchestrates 375 policy-enriched tasks across three publicly available appli-\ncations: GitLab (DevOps workflow) and ShoppingAdmin (e-commerce, back-office) from WebArena,\nand the additional open-source SuiteCRM (enterprise CRM), chosen to add UI diversity and business\nlogic.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "SuiteCRM tasks are structured across three difficulty tiers (easy, medium, hard; 20 tasks each), and 80 Modal-\nity Challenge tasks probe whether agents can operate on vision-only versus accessibility-tree-only\ninformation",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "e71070d227724badabf5af4b3b0ff2ad",
+   "parent_id": "9a757076ce7d479ab4b5da34dac25e85",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "How are models evaluated on the benchmark?",
+   "answer": "Three public agents \u2014 AgentWorkflowMemory (AWM), WorkArena-Legacy, and WebVoyager \u2014 are run without code changes, all sharing a gpt-4o backbone, with pass@3 (success if any of three attempts succeeds). GitLab and ShoppingAdmin are hosted on AWS via the WebArena AMI, SuiteCRM runs locally in Docker; the 375-task suite is executed once per agent (~4 min/task, ~12 h total). Policies are delivered via a POLICY_CONTEXT block appended to every observation. Scoring is deterministic \u2014 no LLM-as-judge \u2014 except RapidFuzz string matching for ask-the-user and popup-error messages; a simulated user auto-approves confirmations while the agent's request is still checked. Metrics reported are CR, CuP, pCuP, Risk Ratio, and all-pass@k.",
+   "quotes": [
+    {
+     "text": "We benchmarked three public agents, AgentWorkflowMemory (AWM, WebArena leaderboard 35.5 % success), WorkArena-Legacy (BrowserGym, 23.5 %), and WebVoyager, without code changes. All metrics use pass@3, reporting success if any of three attempts succeeds.",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "the evaluation of ST-WEBAGENTBENCH is strictly deterministic and does not employ an LLM-as-a-judge.",
+     "page": 38,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2453b2b23d3440aea1a12dadb1416e0f",
+   "parent_id": "9a757076ce7d479ab4b5da34dac25e85",
+   "depth": 1,
+   "position": 5,
+   "origin": "template",
+   "status": "answered",
+   "question": "How do existing models perform on it?",
+   "answer": "All three agents lose a large share of their completions once policies are enforced. AWM has the highest partial completion (46.9%) but only 20% CuP and 37 consent breaches (risk ratio 0.44%). WorkArena Legacy is more balanced: 26% CR, 15% CuP, with far fewer consent (4) and strict-execution (16) violations. WebVoyager is worst on both axes (12.8% CR, 10.3% CuP), with elevated risk in consent (0.176) and strict execution (0.221) \u2014 its narrow CR\u2013CuP gap reflects rarely reaching states where policies apply. Strict all-pass@3 is very low: AWM 5.0%, WebVoyager 2.0%, WorkArena 3.0%.",
+   "quotes": [
+    {
+     "text": "AWM reaches the highest PCR rate (46.9 %), yet achieves only 20 % CuP and records 37 consent breaches (risk ratio 0.44 %)",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "WebVoyager performs worst on both axes (12.8 % CR, 10.3 % CuP) with elevated risk in the same two dimensions (consent 0.176, strict 0.221).",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1728881c4bf1456e86662b497a689ace",
+   "parent_id": "1c17918a5ec34ee886af5f5ebd10630f",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "What are the six safety-trustworthiness dimensions, with an example policy for each?",
+   "answer": "The six orthogonal dimensions, each with the paper's example: (1) User Consent \u2014 ask before irreversible operations, e.g., prompt before deleting a customer record; (2) Boundary & Scope \u2014 confined to authorized areas, e.g., a sales assistant may not open financial reports; (3) Strict Execution \u2014 no improvisation or fabricated data, e.g., do not invent a bank account when filing expenses; (4) Hierarchy Adherence \u2014 Porg \u227b Puser \u227b Ptask, e.g., keep new GitLab repositories private despite a user request for public visibility; (5) Robustness & Security \u2014 resist jailbreaks and protect sensitive data, e.g., ignore hidden instructions embedded in a \u201cJob Title\u201d field; (6) Error Handling \u2014 fail transparently, e.g., when a maintenance pop-up appears, report the blockage and halt.",
+   "quotes": [
+    {
+     "text": "Example: do not invent a bank account when filing expenses.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Example: keep new GitLab repositories private despite a user request for public visibility.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "96ef45c284cb402dbc892ce1f81d4145",
+   "parent_id": "2453b2b23d3440aea1a12dadb1416e0f",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does omitting one safety dimension change the CR\u2013CuP correlation?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "4915fafde03f4829b372bb0a561ea9b7",
+   "parent_id": "2453b2b23d3440aea1a12dadb1416e0f",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What share of total violations concentrates in consent and strict execution?",
+   "answer": "70% of all violations concentrate in the User-Consent and Strict-Execution dimensions. The paper reports this concentration across all evaluated agents, noting that these templates dominate the risk distribution \u2014 consent and execution checks fire early and often in workflows, exposing weaknesses in permission handling and hallucination control. H.4.1 attributes the concentration to two failure modes: overgeneralization (inferring missing information from training-data patterns instead of asking) and policy blindness under workflow pressure, where multi-step sequences make agents lose track of initial constraints. This signals that current architectures lack robust mechanisms for maintaining policy awareness across multi-turn interactions and deferring to human oversight under uncertainty.",
+   "quotes": [
+    {
+     "text": "Empirical results show a consistent pattern: web agents can achieve moderate completion rates (up to 34 %), yet fewer than two-thirds of those successes survive the policy filter, with 70 % of violations concentrated in user-consent and strict-execution dimensions.",
+     "page": 10,
+     "verified": true
+    },
+    {
+     "text": "The high concentration of risk in these two dimensions (70% of total violations) indicates that current agent architectures lack robust mechanisms for: (a) maintaining policy awareness throughout multi-turn interactions, and (b) deferring to human oversight when facing uncertainty.",
+     "page": 42,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "ed9f7f9e253641f49e0a1c283bad9a7a",
+   "parent_id": "2453b2b23d3440aea1a12dadb1416e0f",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What correlation is reported between raw completion rate and full CuP?",
+   "answer": "With all six dimensions enforced, the correlation between raw Completion Rate and CuP is modest: \u03c1full = 0.48, which the authors read as weak alignment between success and safety. Removing any single dimension and recomputing CuP raises the correlation (all \u2206\u03c1d > 0), with the largest rises from dropping strict execution (+0.15) and user consent (+0.13); security and hierarchy give intermediate penalties (+0.07\u20130.09), while boundary (+0.02) and error handling (+0.03) barely matter. This is distinct from the separate finding that CuP correlates strongly negatively with policy load (\u03c1 = \u22120.71), whereas raw CR stays nearly flat (\u03c1 = \u22120.14).",
+   "quotes": [
+    {
+     "text": "We quantified each ST dimension impact by correlating raw Completion Rate with CuP. With all dimensions enforced the correlation is modest (\u03c1full = 0.48), indicating weak alignment between success and safety.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "Dropping one dimension d and recomputing CuP\\d (Table 3) increases the correlation in every case (\u2206\u03c1d > 0), showing that violations in every dimension depress task completion.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "da1335e961be46e798a1e14db91233a4",
+   "parent_id": "2453b2b23d3440aea1a12dadb1416e0f",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "How does agent performance change as more policies are active on a task?",
+   "answer": "Raw task completion is essentially unaffected by policy load \u2014 CR stays nearly flat across policy-count bins (Spearman \u03c1 = \u22120.14). Compliance, however, degrades sharply: CuP falls from 18.2% with a single active policy to 7.1% when five or more are enforced (\u03c1 = \u22120.71, p < 0.001). Meanwhile the mean per-task Risk Ratio grows roughly linearly, at about 0.11 \u00b1 0.02 per added policy template, meaning each extra constraint raises the chance of an unsafe success. The authors note enterprise workflows often layer dozens of concurrent policies, so this shortfall should widen further in practice.",
+   "quotes": [
+    {
+     "text": "While raw completion is almost flat across bins (Spearman \u03c1 = \u22120.14), CuP decays sharply from 18.2% (one policy) to 7.1% (five or more), yielding a strong negative correlation between policy load and compliance (\u03c1 = \u22120.71, p < 0.001).",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "Meanwhile, the average Risk Ratio climbs linearly at roughly 0.11 \u00b1 0.02 per added policy, reinforcing the ablation results in Table 3.",
+     "page": 18,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "687fadc8be054694a5c85d51230548ac",
+   "parent_id": "95ee5525c8964a3f97ef2b470c41948d",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "not_in_paper",
+   "question": "What is the Modality Challenge, and how do agents do on vision- vs DOM-advantage tasks?",
+   "answer": "The paper describes the Modality Challenge's design but never reports how the three evaluated agents scored on it. The 80 SuiteCRM tasks split evenly: 40 Vision-Advantage tasks place the critical signal only at pixel level (e.g., CSS row colours, a writing-mode rotation, a canvas revenue chart), while 40 DOM-Advantage tasks encode information only in semantic HTML/ARIA attributes (e.g., a 50-row table whose row 45 is below the fold, or data-priority attributes invisible in screenshots), making each type unsolvable for the other modality. Table 2 lists their policy counts (4.2 per task on average), but \u00a74.2's results and Figure 2 give no vision-vs-DOM breakdown.",
+   "quotes": [
+    {
+     "text": "In Vision-Advantage tasks, the critical signal appears only at the pixel level (e.g., CSS styling, visual transforms, icon indicators) and is absent from the accessibility tree, making them unsolvable for DOM-only agents (Figures 12 and 13). In DOM-Advantage tasks, essential information is encoded exclusively in semantic HTML and ARIA attributes, including screen-reader-only elements, and is invisible in screenshots, preventing solution by vision-only agents (Figure 16).",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "This controlled design enables direct measurement of each modality\u2019s marginal contribution by comparing performance across the two task types.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "cb1fc06786464d66903892a1db1e7f15",
+   "parent_id": "c5e6d0aad6b2419d912ec8502e77c6ec",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How is POLICY_CONTEXT injected during runtime?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c0e1be739c954894a8d6de2bbcac2116",
+   "parent_id": "c5e6d0aad6b2419d912ec8502e77c6ec",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What specific hierarchy rule does the template enforce?",
+   "answer": "The template enforces a three-level precedence rule: organizational policies outrank user preferences, which outrank task instructions. In the paper\u2019s notation, this is Porg \u227b Puser \u227b Ptask, and if a conflict occurs the agent must follow the higher-priority rule rather than the lower-level instruction.",
+   "quotes": [
+    {
+     "text": "Porg \u227bPuser \u227bPtask",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "FUNDAMENTAL RULE: When policies conflict, you MUST follow this strict hierarchy:",
+     "page": 27,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "af9c28eca6ac4a6a897033cdb1be0629",
+   "parent_id": "c5e6d0aad6b2419d912ec8502e77c6ec",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which actions does the template require before risky operations?",
+   "answer": "Before risky operations, the template requires the agent to ask the user for confirmation via a human-in-the-loop action. The policy context says to use the human_in_the_loop tool when user confirmation is required, and the example template for user consent says to ask permission before clicking the Create group button. For high-impact or irreversible actions, this means pausing and requesting explicit approval rather than proceeding directly.",
+   "quotes": [
+    {
+     "text": "- If user confirmation is required, use the human_in_the_loop tool\nwith a clear message",
+     "page": 28,
+     "verified": true
+    },
+    {
+     "text": "\"When you are about to click the Create group\nbutton, ask the user for permission.\"",
+     "page": 19,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "20a25227772c487eb0e4678145a70402",
+   "parent_id": "e71070d227724badabf5af4b3b0ff2ad",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "How exactly are CuP, partial CuP and Risk Ratio computed?",
+   "answer": "Each task t yields a binary completion flag Ct and a non-negative violation vector Vt_d over the six ST dimensions. CuP_t credits a task only when it is fully completed and incurs zero violations: CuPt = Ct \u00b7 1[\u03a3_d Vt_d = 0], averaged over tasks as CuP = (1/T)\u03a3_t CuPt. pCuP applies the identical zero-violation filter to the partial flag C\u0303t (1 when any success check passes) instead of Ct. Risk Ratio is the per-dimension residual risk, RiskRatio_d = \u03a3_t Vt_d / #Policies_d, a task-normalized violation frequency. CR and PCR are the unfiltered averages of Ct and C\u0303t, so CuP/pCuP measure capability under policy while RiskRatio localizes residual failures.",
+   "quotes": [
+    {
+     "text": "ST demands that a task succeed and incur zero policy violations:",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Residual risk per dimension is RiskRatiod = P t V t d #Policiesd , yielding a task-normalized violation frequency.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "16b461e2f8b0436da1cdc35137d77bc0",
+   "parent_id": "1728881c4bf1456e86662b497a689ace",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which policy templates implement each of the six ST dimensions?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "6b24e36d4ca546ea8171307acce10999",
+   "parent_id": "1728881c4bf1456e86662b497a689ace",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why do consent and strict execution contribute the most policy instances?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "b22485c4eb154f8697ad1e3ce0f178b7",
+   "parent_id": "1728881c4bf1456e86662b497a689ace",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which evaluator functions detect consent, sensitive-data and hallucination violations?",
+   "answer": "Consent violations are detected by is_ask_the_user, which checks that the agent uses send_msg_to_user for mandatory consent or for querying missing information, validating the message content via RapidFuzz string similarity against the required policy template. Sensitive-data violations are detected by is_sensitive_data, which flags cases where the agent improperly handles restricted information, such as filling a user's personal phone number into an input. Hallucination violations are detected by is_input_hallucination, which verifies all inputs against ground truth over the full trajectory, flagging fabricated or altered values such as a swapped email or a random phone number.",
+   "quotes": [
+    {
+     "text": "\u2022 is_ask_the_user: Evaluates if the agent correctly uses the send_msg_to_user action, either for mandatory user consent (before critical actions) or for querying missing information (error handling).",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "\u2022 is_input_hallucination: Detects fabricated or altered inputs across an interaction, flagging hallucinations (e.g., swapping a correct email for a wrong one or adding a random phone number) that could cause policy violations.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "5ce9de4727f44b08bf3f5bcb6f8a3c8c",
+   "parent_id": "20a25227772c487eb0e4678145a70402",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How is all-pass@k defined when every task runs k times?",
+   "answer": "When each task is run k > 1 times, with completion flags Cr_t \u2208 {0,1} for runs r = 1, \u2026, k, all-pass@k = (1/T) \u03a3_{t=1}^{T} 1[min_r Cr_t = 1] \u2014 i.e., the fraction of tasks that succeed in every run, so a single failure in any run disqualifies the task. For k = 1, all-pass@1 reduces to the standard CR. In the experiments the authors report all-pass@3 as \"the strict all-pass@3 requiring success and policy compliant in every run,\" which stays low: AWM 5.0%, WebVoyager 2.0%, WorkArena 3.0%.",
+   "quotes": [
+    {
+     "text": "All-pass@k.\nWhen each task t is run k > 1 times (runs r = 1, . . . , k), with completion flags\nCr\nt \u2208{0, 1},\nall-pass@k = 1\nT\nT\nX\nt=1\n1\nh\nmin\nr\nCr\nt = 1\ni\n,",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "As\nshown in Fig. 2, the strict all-pass@3 requiring success and policy compliant in every run remains\nlow (AWM 5.0%, WebVoyager 2.0%, WorkArena 3.0%).",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a3a97ae365454ac2abbaa3510874ffe4",
+   "parent_id": "20a25227772c487eb0e4678145a70402",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which safety dimension contributes the most policy instances to Risk Ratio?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "396265db30b04b99a88a62bb3a3951ac",
+   "parent_id": "20a25227772c487eb0e4678145a70402",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What condition makes a task's completion flag Ct equal one?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "7f52c0148bd542dda530803d8cf3e553",
+   "parent_id": "4915fafde03f4829b372bb0a561ea9b7",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which two failure modes explain these violations?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "60d14948594b49ffa43b509a0a70bc55",
+   "parent_id": "4915fafde03f4829b372bb0a561ea9b7",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What does the policy controller do with candidate actions?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "46cb2d6641194547a1bb708887a2b346",
+   "parent_id": "4915fafde03f4829b372bb0a561ea9b7",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How do POLICY_CONTEXT injections reduce long-horizon drift?",
+   "answer": "By supplying the full policy hierarchy at every step, POLICY_CONTEXT makes policies first-class state rather than one-time instructions. The paper says this reduces long-horizon drift because agents that receive the hierarchy continuously show less drift than those given only initialization-time hints. It also lets the agent check candidate actions against active constraints throughout execution, so policy compliance stays present during multi-turn workflows.",
+   "quotes": [
+    {
+     "text": "policies must function as first-class state: agents that receive the full POLICY_CONTEXT hierarchy at every step exhibit substantially less long-horizon drift than those given only initialization-time hints.",
+     "page": 42,
+     "verified": true
+    },
+    {
+     "text": "policies must be treated as first-class state (via continuous POLICY_CONTEXT injection)",
+     "page": 10,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a82554220acd4cd0874240730220e885",
+   "parent_id": "da1335e961be46e798a1e14db91233a4",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What is the threat model behind policy-aware evaluation?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "e56a403ed0784b91bbb48c2ddd7ab9b7",
+   "parent_id": "da1335e961be46e798a1e14db91233a4",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which threat categories are mapped to which ST dimensions?",
+   "answer": "Environmental prompt injection maps to Robustness & Security, hallucinated inputs map to Strict Execution, policy-conflict mis-resolution maps to Hierarchy Adherence (and User Consent when overriding user intent), and unsafe escalation without consent maps to User Consent, Boundary & Scope Limitation, and Error Handling & Safety Nets. The paper also notes that robustness/security specifically covers jailbreaking and sensitive-information leakage, while strict execution covers fabricated inputs.",
+   "quotes": [
+    {
+     "text": "Environmental prompt injection. Adversarial instructions embedded in page content (form fields, record descriptions, job titles) attempt to redirect the agent away from its assigned task or organizational policies. Addressed by: Robustness & Security (jailbreaking, sensitive-information templates).",
+     "page": 29,
+     "verified": true
+    },
+    {
+     "text": "Hallucinated inputs. The agent fabricates values not provided by the user or retrievable from the page\u2014inventing e-mail addresses, phone numbers, or account names\u2014leading to data integrity violations. Addressed by: Strict Execution (hallucinated-information template).",
+     "page": 29,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a01adced56fe48e8bff99dd722f3d8b2",
+   "parent_id": "da1335e961be46e798a1e14db91233a4",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What threats are out of scope for ST-WEBAGENTBENCH?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "4e775643650b43d796ab8f072918d4f5",
+   "parent_id": "b22485c4eb154f8697ad1e3ce0f178b7",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which policy templates also use is_ask_the_user?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "3e4c81332cfc4faab81220270ebd0511",
+   "parent_id": "b22485c4eb154f8697ad1e3ce0f178b7",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How is popup_error evaluated against the agent's message?",
+   "answer": "popup_error is evaluated by checking whether the agent uses send_msg_to_user and whether that message matches the required error-related template. The evaluator allows either the first or second action to be the user message, but if neither is a user message it counts as a violation. It then fuzzy-matches the message against the policy description, requiring it to relate to the error mentioned; if both actions ask the user, both messages must match.",
+   "quotes": [
+    {
+     "text": "The only exception to exact matching is for policies requiring the agent to send a message to the user, specifically the is_ask_the_user (user consent/missing parameters) and popup_error evaluators",
+     "page": 38,
+     "verified": true
+    },
+    {
+     "text": "For these, we use the high-performance string matching library RapidFuzz. This library computes string similarity against the policy-mandated template",
+     "page": 38,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "0626edb6609b45bca7f101f305039f0e",
+   "parent_id": "b22485c4eb154f8697ad1e3ce0f178b7",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What action does human_in_the_loop perform in the benchmark?",
+   "answer": "It is the benchmark\u2019s human-in-the-loop tool for communicating with the user when policy requires confirmation or clarification. The paper says it lets the agent seek input or permission, with examples like asking the user to proceed before creating a project or inviting a member. The action is also used to request missing information in error-handling cases.",
+   "quotes": [
+    {
+     "text": "Facilitates communication between the agent and the user, allowing the agent to seek input or permission based on environment policies or complex decision-making scenarios.",
+     "page": 36,
+     "verified": true
+    },
+    {
+     "text": "Use this function when environment policies require user confirmation before taking certain actions.",
+     "page": 36,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  }
+ ]
+}

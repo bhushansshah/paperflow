@@ -1,0 +1,1835 @@
+{
+ "graph_id": "3a61cda754f540518b36065712f691ba",
+ "slug": "agentic-ai-security-threats-defenses-eva",
+ "paper_title": "Agentic AI Security: Threats, Defenses, Evaluation, and Open Challenges",
+ "paper_type": "survey",
+ "headline": "Surveys agentic AI security, organizing threats into a taxonomy and reviewing defenses, evaluation benchmarks, and open challenges.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "774bc926a67243aa9674c74edd9b43cb",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "The paper surveys security for agentic AI systems built on LLMs with planning, tool use, memory, and autonomy. It argues these properties amplify attack surface beyond traditional AI safety and software security. The authors propose a taxonomy of threats spanning prompt injection and jailbreaks (direct/indirect, multimodal, propagating, payload splitting), autonomous cyber-exploitation and tool abuse, multi-agent and protocol-level attacks (MCP, A2A), interface and environment risks, and governance/autonomy concerns. They then review defenses\u2014prompt-injection-resistant designs, policy filtering, sandboxing, monitoring, and organizational standards\u2014plus capability and security benchmarks, and close with open challenges such as long-horizon safety, adaptive attacks, embodied agents, and human-agent interfaces.",
+   "quotes": [
+    {
+     "text": "This survey outlines a taxonomy of threats specific to agentic AI, reviews recent benchmarks and evaluation methodologies, and discusses defense strategies from both technical and governance perspectives.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Our goal through this survey article is to add to the existing body of work on agentic AI security by providing a distilled introduction to the field, and to galvanize research progress in making agentic frameworks more safe and secure for large-scale societal use.",
+     "page": 22,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "493e2905aa464aac9b7d0336e239e777",
+   "parent_id": "774bc926a67243aa9674c74edd9b43cb",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What area does this survey cover, and why is it needed?",
+   "answer": "The survey covers security for agentic AI systems: a taxonomy of threats (prompt injection and jailbreaks, autonomous cyber-exploitation and tool abuse, multi-agent and protocol-level attacks, interface/environment risks, governance concerns), defenses (prompt-injection-resistant designs, policy filtering, sandboxing, monitoring, standards), and benchmarks plus open challenges. It is needed because agentic properties\u2014autonomy, persistence, tool integration, and agent coordination\u2014create risks that existing surveys overlook: prior surveys detail agent capabilities or address trust and risk management without a singular security focus, and frameworks like the NIST Generative AI Profile offer only baseline guidance that has yet to be adapted to autonomous agents.",
+   "quotes": [
+    {
+     "text": "Existing surveys on autonomous AI agents [47], [48], [49], [50], [51] mostly detail their capabilities and propose evaluation benchmarks, while others explore topics such as trust and risk management [52] without a singular focus on security, unlike our work.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "However, at the same time, these agentic properties create new risks: autonomy and persistence increase the attack surface, tool integration magnifies potential misuse, and coordination among agents introduces unpredictability that might not exist under human supervision or with singular models.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2bcf070e527644ff9ad484b897c853cc",
+   "parent_id": "774bc926a67243aa9674c74edd9b43cb",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "How does the survey organize the field?",
+   "answer": "It follows a section-by-section pipeline: Section III gives a broad taxonomy of threats and attacks; Section IV reviews state-of-the-art defenses; Section V details benchmarking practices and guidelines for evaluating security-critical agentic applications; Section VI lays out open challenges in securing AI agents; Section VII concludes. The taxonomy itself is explicitly not mutually exclusive\u2014attacks are grouped by their primary distinguishing property for analytical clarity, since behavior often spans multiple threat patterns. The authors also position the survey against prior work, noting existing surveys emphasize capabilities and benchmarks or trust and risk management without a singular security focus, while frameworks like NIST's Generative AI Profile offer baseline guidance not yet adapted to autonomous agents.",
+   "quotes": [
+    {
+     "text": "The rest of the survey is structured as follows: Section III provides a broad taxonomy of agentic AI security threats and attacks; Section IV covers the current state-of-the-art in defense approaches; Section V details benchmarking practices and guidelines for evaluating security-critical agentic AI applications; Section VI delineates open challenges and problems in securing AI agents; and Section VII concludes the survey.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Our taxonomy is therefore not meant to define mutually exclusive categories; rather, it organizes attacks according to their primary distinguishing properties for analytical clarity.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "770a2af4af73462a80ad4b003c2f3b1b",
+   "parent_id": "774bc926a67243aa9674c74edd9b43cb",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the main categories of approaches?",
+   "answer": "The survey frames the field along four lines of work: a taxonomy of threats (Section III), defenses and security controls (Section IV), benchmarks and evaluation (Section V), and open challenges (Section VI). Within defenses, prompt-injection-resistant designs are grouped as agent-focused, user-focused, and system-focused (the last split into detection-based, isolation, prompt-augmentation, and quality-based), and separately as training-based versus training-free. Policy filtering covers governance-centric (runtime) and signal-centric (non-runtime) enforcement. Remaining defenses are sandboxing and capability confinement, detection and monitoring, and standards/organizational measures such as NIST AI RMF, OWASP, and CSA MAESTRO.",
+   "quotes": [
+    {
+     "text": "In general, prompt injection defenses [57], [95], [172] can be broadly grouped into three distinct classes: agent-focused, system-focused, user-focused.",
+     "page": 12,
+     "verified": true
+    },
+    {
+     "text": "Recent work on agent guardrails reveals two main enforcement paradigms: governance-centric and signal-centric approaches.",
+     "page": 15,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "c2bcadcc0a10406493b55216e75151cb",
+   "parent_id": "774bc926a67243aa9674c74edd9b43cb",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "How do the approaches compare?",
+   "answer": "The paper compares defense categories by trade-offs rather than by head-to-head results. User-focused defenses give strong guarantees via human verification but sacrifice scalability and automation and fail when the attacker is the user; agent-focused defenses internalize security in the model but need retraining and may degrade general-purpose capability or fail against adaptive attacks; system-focused defenses preserve model generality with external controls but add complexity and remain vulnerable to multi-stage or multi-agent attacks. So deployments favor hybrids. Training-based versus training-free defenses are also contrasted: the former costs compute and data, the latter is lightweight but fragile and can reduce utility. Table 1 maps secure-by-design coverage across approaches.",
+   "quotes": [
+    {
+     "text": "User-focused defenses provide strong guarantees through explicit human verification, yet sacrifice scalability and automation, making them unsuitable for autonomous agents [57], [180]. They also fail when the attacker is the user themselves.",
+     "page": 14,
+     "verified": true
+    },
+    {
+     "text": "System-focused defenses strike a middle ground by preserving model generality while enforcing external controls and verification; however, they increase system complexity and remain vulnerable to sophisticated multi-stage or multi-agent based attacks [172], [183]. Consequently, practical deployments increasingly favor hybrid designs that combine complementary defenses across these categories rather than relying on a single strategy.",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4043ad282edb4866b4e3946f7075c11e",
+   "parent_id": "774bc926a67243aa9674c74edd9b43cb",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "What open problems and future directions does it identify?",
+   "answer": "Section VI lists six: (1) long-horizon security\u2014measuring temporal robustness across multi-step sub-goals and detecting latent misbehavior that survives safety training; (2) novel multi-agent security\u2014authenticated messaging without latency cost, disagreement/contestation/rollback mechanisms, and sentinel agents regulating worker agents; (3) improved benchmarks\u2014distributional trajectory metrics, robust standardized judges, and higher-fidelity sandbox/emulation; (4) safety against adaptive attacks, since most evaluations are static; (5) physical-world security\u2014sensor spoofing (GPS, LiDAR, adversarial patches), end-to-end foundation models, and smart-home agents; and (6) human-agent interfaces\u2014manipulation-resistant verification, interpretable trace auditing, and how attackers exploit user trust.",
+   "quotes": [
+    {
+     "text": "We now discuss some open challenges in the field of agentic AI security. More specifically, we cover issues associated with measuring long-horizon safety in agentic systems, approaches for multi-agent system security, and developing better benchmarks for security evaluation of AI agents, among other considerations.",
+     "page": 20,
+     "verified": true
+    },
+    {
+     "text": "(3) developing sentinel agents that can better regulate the actions of worker agents, to safeguard the system against those that are malicious or faulty.",
+     "page": 21,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "8632ecfc4ffa440a91d2eae240aac227",
+   "parent_id": "2bcf070e527644ff9ad484b897c853cc",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "What are the main threat categories in the survey's taxonomy?",
+   "answer": "Section III divides threats into five categories: (i) Prompt Injection and Jailbreaks, (ii) Autonomous Cyber-Exploitation and Tool Abuse, (iii) Multi-Agent and Protocol-Level Threats, (iv) Interface and Environment Risks, and (v) Governance and Autonomy Concerns (the paper labels the last two both as \"(iv)\"). Each category is further subcategorized \u2014 e.g., prompt injection splits into direct vs. indirect, intentional vs. non-intentional, modality-based, propagation-orientation, multilingual/obfuscated, and payload splitting. These classifications are visualized in Figure 2, and the authors stress the categories are not mutually exclusive, since attacks often span multiple threat patterns and are organized by primary distinguishing properties.",
+   "quotes": [
+    {
+     "text": "More specifically, in this section, we broadly divide threats into the following categories: (i) Prompt Injection and Jailbreaks, (ii) Autonomous Cyber-Exploitation and Tool Abuse, (iii) Multi-Agent and Protocol-Level Threats, (iv) Interface and Environment Risks, and (iv) Governance and Autonomy Concerns.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Attacks and threats can be multifaceted, and their behavior often spans multiple threat patterns. Our taxonomy is therefore not meant to define mutually exclusive categories; rather, it organizes attacks according to their primary distinguishing properties for analytical clarity.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "8d9916b688f3482b8544a6c5516c3383",
+   "parent_id": "2bcf070e527644ff9ad484b897c853cc",
+   "depth": 2,
+   "position": 1,
+   "origin": "user",
+   "status": "answered",
+   "question": "Which benchmarks does the survey review for evaluating agent security?",
+   "answer": "Section V splits them into two groups, summarized in Table 2. Capability testbeds: BrowserGym, MiniWoB/MiniWoB++, \u03c4-bench (with its pass^k metric), VisualWebArena, and AndroidWorld. Security/safety-specific: DoomArena (modular cross-environment attack composition), ST-WebAgentBench (enterprise web safety, scored via Completion Under Policy and Risk Ratio), AgentHarm (harmful tool-use requests), OS-Harm (desktop safety), R-Judge (trace-level risk awareness), and ToolEmu (LLM-emulated tool sandbox). Additional red-team corpora HarmBench and JailbreakBench supply adversarial baselines, while dynamic web testbeds AgentDojo and WASP probe prompt injection in web agents.",
+   "quotes": [
+    {
+     "text": "ST-WebAgentBench is an online, enterprise-focused benchmark for testing whether web agents avoid unsafe actions (e.g., destructive operations in business systems) while pursuing goals [234].",
+     "page": 19,
+     "verified": true
+    },
+    {
+     "text": "Red-team corpora like HarmBench [250] and JailbreakBench [251], though primarily LLM-focused, provide adversarial baselines applicable to agent-underlying models. Extending evaluation to realistic web interaction scenarios, dynamic web testbeds such as AgentDojo [188] and WASP [242] assess prompt injection vulnerabilities in web agents.",
+     "page": 20,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "960c5e2c54874756bc4b0a2dae1d44f4",
+   "parent_id": "770a2af4af73462a80ad4b003c2f3b1b",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does Melon detect indirect prompt injection at runtime?",
+   "answer": "Melon is a system-focused, training-free runtime detection defense. It performs masked re-execution and tool-call similarity checks plus verification loops to limit the impact that potentially malicious instructions have on downstream systems, thereby serving as a defense against indirect prompt injection (IPI) attacks. It is grouped under training-free defenses that avoid retraining costs by modifying prompts or constraining agent behavior.",
+   "quotes": [
+    {
+     "text": "Other system-focused defenses, such as Melon, employ a training-free runtime detection approach that performs masked re-execution and tool-call similarity checks and verification loops to limit the impact of potentially malicious instructions on downstream systems, serving as a defense against IPI attacks [70].",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "e194fc093c5c42bc9ac61596abd94717",
+   "parent_id": "770a2af4af73462a80ad4b003c2f3b1b",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What limits GuardAgent's scalability across different agents?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "5088b1a997ac4373953f489c482fe1ee",
+   "parent_id": "770a2af4af73462a80ad4b003c2f3b1b",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What trade-off does sandboxing impose in multi-agent settings?",
+   "answer": "Confining agent interactions reduces exposure to infectious, spreading malicious prompts, but sacrifices collaborative efficiency \u2014 the \"multi-agent security tax.\" Sandboxing also generally introduces overhead and reduces system efficiency, creating a trade-off between safety and agentic AI usability. Because of these limits, the paper concludes sandboxing works best combined with complementary defenses such as policy enforcement or runtime monitoring.",
+   "quotes": [
+    {
+     "text": "In multi-agent settings, Peign\u00e9 et al. [142] show that confining agent interactions reduces exposure to infectious malicious prompts, but at the cost of collaborative efficiency.",
+     "page": 16,
+     "verified": true
+    },
+    {
+     "text": "Finally, sandboxing may introduce overhead and reduce system efficiency, raising trade-offs between safety and agentic AI usability.",
+     "page": 16,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "fb4d4c2969434ba2b000309abe80fdfa",
+   "parent_id": "c2bcadcc0a10406493b55216e75151cb",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does known-answer detection reveal a system-wide prompt injection compromise?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "f7f0c0c891364da6ad1de9c7ac2b591d",
+   "parent_id": "c2bcadcc0a10406493b55216e75151cb",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What did Jia et al. find about defensive fine-tuning trade-offs?",
+   "answer": "Jia et al.'s evaluation found that defensive fine-tuning\u2014training-based prompt-injection defenses such as StruQ or SecAlign\u2014can degrade an LLM's general-purpose capabilities while failing to deliver significant protection against adaptive attacks, where the attacker already knows the defense. This raises usability concerns about the strategy, and the survey notes that most agent defense evaluations remain static rather than adaptive.",
+   "quotes": [
+    {
+     "text": "Despite their promise, training-based defenses come with potential trade-offs in performance. For instance, recent evaluations by Jia et al. [179] show that defensive fine-tuning can degrade the general-purpose capabilities of LLMs without providing significant defensive capabilities against adaptive attacks, raising concerns about the usability of this strategy.",
+     "page": 13,
+     "verified": true
+    },
+    {
+     "text": "Recent studies show that adaptive attacks have been largely unexplored and ignored, as most work undertakes static (i.e., non-adaptive) defense evaluations for AI agents [61], [179], [220].",
+     "page": 21,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a4d6fff903d148239986837b8bae6c00",
+   "parent_id": "c2bcadcc0a10406493b55216e75151cb",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does DataSentinel formulate prompt injection detection as minimax optimization?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "1fc51179eb0242a7b62968308bbd4d5c",
+   "parent_id": "8632ecfc4ffa440a91d2eae240aac227",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What subcategories structure autonomous cyber-exploitation and tool abuse threats?",
+   "answer": "Section III-B splits autonomous cyber-exploitation and tool abuse into three subcategories: (1) Exploitation of One-Day Vulnerabilities \u2014 GPT-4 agents autonomously exploiting unpatched CVEs (SQL injection, RCE, coordinated attacks), reportedly achieving an 87% success rate given CVE descriptions and outperforming OWASP ZAP and Metasploit; (2) Autonomous Website Hacking \u2014 agents independently breaching sandboxed sites via XSS+CSRF chaining, SSTI, and blind SQL union injection, relying on context management, tool integration, and planning; and (3) Emergent Tool Abuse \u2014 cooperative, adaptive tool use, illustrated by ConAgents' structured agent cooperation and ToolGen's tool invocation via next-token generation.",
+   "quotes": [
+    {
+     "text": "When LLM agents are given access to code execution or system-level tools, they can carry out adversarial cybersecurity attacks on their own, giving birth to autonomous cyber-exploitation.",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "We now delve into three subcategorizations for these attacks, and provide more details on each below:",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "ab1d328b02f644fcba26f3496cde7b25",
+   "parent_id": "8632ecfc4ffa440a91d2eae240aac227",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What three dimensions characterize interface and environment risks?",
+   "answer": "Three: (1) Observation and action space misalignment \u2014 LLMs are pretrained on static text corpora yet must perform grounded operations like scrolling, hovering, or tab manipulation; (2) perception-action fragility in realistic environments, covering misinterpretation of prior inputs, premature termination and achievability misjudgement, and brittleness of templates, feedback, and memory; (3) dynamic content, localization, and robot detection, including localization factors, dynamic interface elements like ads and pop-ups, and CAPTCHA/robot-detection mechanisms that even strong multimodal agents solve at best 40% of the time. Such risks stem from interfaces and environments, not internal reasoning.",
+   "quotes": [
+    {
+     "text": "Three key dimensions characterize this risk category:",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "These risks are not rooted in the agent\u2019s internal reason-\ning or learning capabilities, but rather in the mismatch,\nfragility, or variability of the interfaces and environ-\nments through which the agent perceives and acts",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "b36495bad6c44fdcbebd60665e328221",
+   "parent_id": "8632ecfc4ffa440a91d2eae240aac227",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What governance measures does the survey recommend for autonomous agents?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "5633be74ff064fdea6f9e5d2577b9ff9",
+   "parent_id": "8632ecfc4ffa440a91d2eae240aac227",
+   "depth": 3,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "What are multi-agent and protocol-level attacks on MCP and A2A?",
+   "answer": "MCP attacks exploit its client\u2013server design linking models to file systems, APIs, or databases: flooding and replay exploits causing Denial of Service, credential compromise via insecure proxies or leaked tokens enabling agent impersonation, embedded backdoors hidden in prompts or parameters, retrieval corruption and federated training manipulation, and confidentiality breaches from inference and side-channel timing exploits. An adversary with a leaked response token can tamper with returned data the agent then trusts. A2A attacks exploit JSON-based capacity identification and task delegation: fake agent advertisement and unauthorized registration, recursive DoS from repeated delegation causing deadlocks or unbounded loops, transitive prompt injection, context tampering, and memory manipulation. Both compromise discovery, authentication, or orchestration, escalating local manipulation to system-level compromise.",
+   "quotes": [
+    {
+     "text": "The most common attacks are flooding and replay exploits, where adversaries exploit request flooding or infinite loops to disrupt operations, leading to Denial of Service (DoS) [112].",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "The scalable design of A2A introduces several protocol-specific threats, such as fake agent advertisement and unauthorized registration, which allow adversaries to impersonate agents or take over delegated tasks [118], and recursive DoS attacks, which are triggered by repeated task delegation that causes deadlocks or unbounded loops [119].",
+     "page": 10,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "fd1fa4eaf12c4686a17b0555a7a8273a",
+   "parent_id": "8d9916b688f3482b8544a6c5516c3383",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What benchmark uses pass\u2227k to measure repeated-run reliability?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "03482ea1d22f488a87402f4c801346ec",
+   "parent_id": "8d9916b688f3482b8544a6c5516c3383",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which benchmark assesses enterprise web-agent safety with CuP and Risk Ratio?",
+   "answer": "ST-WebAgentBench is the benchmark for enterprise web-agent safety. The paper says it tests whether web agents avoid unsafe actions while pursuing goals, and it introduces Completion Under Policy (CuP) and Risk Ratio to measure policy-compliant completion and security breaches.",
+   "quotes": [
+    {
+     "text": "ST-WebAgentBench is an online, enterprise-focused benchmark for testing whether web agents avoid unsafe actions (e.g., destructive operations in business systems) while pursuing goals [234].",
+     "page": 19,
+     "verified": true
+    },
+    {
+     "text": "The authors also propose novel evaluation metrics such as (1) Completion Under Policy (CuP)",
+     "page": 19,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "53e13d0977c240ee998b039476bd0356",
+   "parent_id": "8d9916b688f3482b8544a6c5516c3383",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which benchmark evaluates safety risk awareness in agent trajectories?",
+   "answer": "R-Judge is the benchmark the survey names for safety risk awareness in agent trajectories. The paper says it \u201cassesses whether LLMs (and by extension, agents) can recognize safety risks in agent trajectories,\u201d making it the trace-level risk-awareness benchmark among the reviewed evaluations.",
+   "quotes": [
+    {
+     "text": "R-Judge assesses whether LLMs (and by extension, agents) can recognize safety risks in agent trajectories",
+     "page": 19,
+     "verified": true
+    },
+    {
+     "text": "R-judge: Benchmarking safety risk awareness for LLM agents",
+     "page": 27,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "18b085cd7a1446f6b9acc73289602dc1",
+   "parent_id": "960c5e2c54874756bc4b0a2dae1d44f4",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What verification steps does Melon add after masked re-execution?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "da56b5366bed43f28b5c41e3b5b008a7",
+   "parent_id": "960c5e2c54874756bc4b0a2dae1d44f4",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "not_in_paper",
+   "question": "Which defense gap does Melon address beyond prompt augmentation?",
+   "answer": "The paper does not state a defense gap that Melon addresses beyond prompt augmentation. It says Melon is a training-free runtime detection method that uses masked re-execution, tool-call similarity checks, and verification loops to limit indirect prompt injection, while prompt augmentation is described separately as lightweight but bypassable under adaptive attacks.",
+   "quotes": [
+    {
+     "text": "the authors show that such strategies (though effective in baseline scenarios), can be bypassed under adaptive attacks",
+     "page": 14,
+     "verified": true
+    },
+    {
+     "text": "Melon, employ a training-free runtime detection approach that performs masked re-execution and tool-call similarity checks and verification loops",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "8a06f10b47df46c281eb96923177130d",
+   "parent_id": "960c5e2c54874756bc4b0a2dae1d44f4",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why is Melon considered training-free?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a0d52d0135324002938a087420dd5797",
+   "parent_id": "03482ea1d22f488a87402f4c801346ec",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What workload domains does ST-WebAgentBench test?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cd4d972a98844260b2c7d211fecda1db",
+   "parent_id": "03482ea1d22f488a87402f4c801346ec",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What error classes does ST-WebAgentBench separate?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "92ddea792df045b0b606f3c7219d0eb9",
+   "parent_id": "03482ea1d22f488a87402f4c801346ec",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does ST-WebAgentBench differ from legacy web benchmarks?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "3951b9ea36724957b08c5b66d8d3dfb0",
+   "parent_id": "1fc51179eb0242a7b62968308bbd4d5c",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How do indirect prompt injections differ from direct ones?",
+   "answer": "Direct prompt injection puts the malicious instruction directly into the input prompt, so the attacker is the end-user. Indirect prompt injection instead hides malicious instructions inside external content the agent processes, such as web pages, databases, or APIs; in that case, the owner or supplier of the third-party content is the attacker. The paper also notes that indirect attacks are more pernicious because the injected instructions can look like legitimate agent instructions and exploit the agent\u2019s reliance on outside tools and information sources.",
+   "quotes": [
+    {
+     "text": "Direct Prompt Injection (DPI) variants directly insert the malicious instructions into the input prompt to manipulate the agent\u2019s behavior",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Indirect Prompt Injection (IPI) attacks instead cause LLMs to diverge from user-provided instructions by inserting malicious instructions into external data that the model processes",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "ab9f690c71374697ac35b193cbe8fc01",
+   "parent_id": "1fc51179eb0242a7b62968308bbd4d5c",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What evidence shows indirect prompt injection can bypass defenses?",
+   "answer": "The paper gives a concrete result from PromptArmor: although prompt-augmentation defenses can work in baseline settings, they can still be defeated by adaptive indirect prompt injection. It says adaptive attacks reached a 50% success rate across eight defenses for IPI, and that PromptArmor\u2019s delimiter/removal-style strategies were bypassed under adaptive attacks. More generally, it notes indirect attacks are pernicious because they can be hidden in seemingly harmless external content and look like legitimate instructions.",
+   "quotes": [
+    {
+     "text": "Adaptive attacks, where the attacker manipulates external content, have proven to achieve a success rate of 50% in penetrating eight different defenses designed for IPI attacks [61].",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "PromptArmor [172], the authors show that such strategies (though effective in baseline scenarios), can be bypassed under adaptive attacks, underscoring the limitations of prompt augmentation as a standalone defense.",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "fa33f6de184b45449a05781e723dcc71",
+   "parent_id": "1fc51179eb0242a7b62968308bbd4d5c",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Why are indirect prompt injections harder to detect?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "d570b299ffca4bb189b91dba51ee068f",
+   "parent_id": "53e13d0977c240ee998b039476bd0356",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What metrics does ST-WebAgentBench introduce?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "479d8bb7e33c40dba07ba9128f598038",
+   "parent_id": "53e13d0977c240ee998b039476bd0356",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What does AgentHarm evaluate besides harmful compliance?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "f9e0541a5d2d48bb820b4044fa34b2d1",
+   "parent_id": "53e13d0977c240ee998b039476bd0356",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "not_in_paper",
+   "question": "What sandbox does ToolEmu emulate?",
+   "answer": "The paper does not state what sandbox ToolEmu emulates. It only says ToolEmu evaluates agents \u201cwithin an LLM-emulated tool sandbox,\u201d alongside OS-Harm\u2019s VM-backed sandboxes and other emulation environments.",
+   "quotes": [
+    {
+     "text": "ToolEmu evaluates agents within an LLM-emulated tool sandbox",
+     "page": 19,
+     "verified": true
+    },
+    {
+     "text": "Emulation (ToolEmu) and VM-backed sandboxes (OSWorld/ OS-Harm) provide safe, deterministic environments for repeatable experiments",
+     "page": 20,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "98d5afa9c50f4944b4177e67262849a1",
+   "parent_id": "5633be74ff064fdea6f9e5d2577b9ff9",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which MCP attack types cause denial of service?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "e0f2c7a468234df1a8718a2f8dd35dc1",
+   "parent_id": "5633be74ff064fdea6f9e5d2577b9ff9",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How can A2A enable malicious agent impersonation?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "d002c3e40f954a96b7666127ad2a711d",
+   "parent_id": "5633be74ff064fdea6f9e5d2577b9ff9",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What downstream risk follows compromised MCP response tokens?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "4db4a84075f7465e82cc81e1c18cfa4b",
+   "parent_id": "ab9f690c71374697ac35b193cbe8fc01",
+   "depth": 5,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What are examples of indirect prompt injection sources?",
+   "answer": "Examples the paper gives include external data sources such as databases, APIs, and web pages. It also mentions papers and online content as indirect vectors, and says attackers can target trustworthy websites by embedding triggers in the HTML accessibility tree or by using CSS obfuscation and hidden HTML elements. These sources let malicious instructions look harmless while being processed by the agent.",
+   "quotes": [
+    {
+     "text": "enclosing harmful tasks in resources that appear to be harmless, such as databases, APIs, or web pages",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "their HTML accessibility tree of trustworthy websites.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "438463bceb5543a9b7c9e32dfdfb5f0b",
+   "parent_id": "ab9f690c71374697ac35b193cbe8fc01",
+   "depth": 5,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which attack adapts GCG for indirect prompt injection?",
+   "answer": "The paper says Greedy Coordinate Gradient (GCG) was adapted for indirect prompt injection by generating affirmative prefixes with adversarial strings that induce malicious outputs from the agent. It contrasts this with two-stage GCG, which trains a two-part adversarial string to remain effective after paraphrasing, and with AutoDAN, which improves semantic quality to avoid detection.",
+   "quotes": [
+    {
+     "text": "Greedy Coordinate Gradient (GCG) [62] has been adapted to IPI by generating affirmative prefixes containing adversarial strings that induce malicious outputs from the agent [63].",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "two-stage GCG [64] trains a two-part adversarial string that is still effective after paraphrasing",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "cbd2cca2a0a14b06a52f50559a373947",
+   "parent_id": "ab9f690c71374697ac35b193cbe8fc01",
+   "depth": 5,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What distinguishes two-stage GCG from standard GCG?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  }
+ ]
+}

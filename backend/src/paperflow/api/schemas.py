@@ -53,14 +53,14 @@ class NodeOut(BaseModel):
     actions: list[NodeAction]
 
     @classmethod
-    def build(cls, node: Node, graph: Graph, has_children: bool) -> NodeOut:
+    def build(cls, node: Node, graph: Graph, has_suggestions: bool) -> NodeOut:
         return cls(
             **node.model_dump(include={
                 "id", "parent_id", "depth", "position", "question", "status", "origin",
                 "answer", "answer_outdated", "error",
             }),
             quotes=[QuoteOut(**{k: q[k] for k in ("text", "page", "verified")}) for q in node.quotes],
-            actions=available_actions(node, graph, has_children),
+            actions=available_actions(node, graph, has_suggestions),
         )
 
 
@@ -117,16 +117,27 @@ class CreateGraph(BaseModel):
     paper_type: str | None = None
 
 
+# Every request that triggers a model call may name the model to use for that call;
+# when omitted, the graph's own (creation-time) model is used.
+
+
 class StartGraph(BaseModel):
     paper_type: str
+    model: str | None = None
 
 
 class AnswerNode(BaseModel):
     force: bool = False  # regenerate an existing answer
+    model: str | None = None
+
+
+class FollowUps(BaseModel):
+    model: str | None = None
 
 
 class AskQuestion(BaseModel):
     question: str = Field(min_length=3)
+    model: str | None = None
 
 
 class EditNode(BaseModel):
@@ -137,8 +148,8 @@ class EditNode(BaseModel):
 
 
 def node_outs(graph: Graph, nodes: list[Node]) -> list[NodeOut]:
-    parent_ids = {n.parent_id for n in store.graph_nodes(graph.id)}
-    return [NodeOut.build(n, graph, n.id in parent_ids) for n in nodes]
+    suggested_under = {n.parent_id for n in store.graph_nodes(graph.id) if n.origin in ("template", "llm")}
+    return [NodeOut.build(n, graph, n.id in suggested_under) for n in nodes]
 
 
 def graph_out(graph_id: str) -> GraphOut:

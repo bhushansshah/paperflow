@@ -1,0 +1,1610 @@
+{
+ "graph_id": "1a6f8a5891b84334b717aae8f6579e88",
+ "slug": "camel",
+ "paper_title": "Defeating Prompt Injections by Design",
+ "paper_type": "method",
+ "headline": "CaMeL is a system-layer defense that separates control and data flow to defeat prompt injection in LLM agents.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "adf33932ffdb4ad3a88f4bab0f7a6fa9",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "LLM agents that handle untrusted data are vulnerable to prompt injection, and heuristic defenses give no guarantees. The paper proposes CaMeL, inspired by control-flow integrity, access control, and information flow control. A Privileged LLM converts the trusted user query into Python code expressing the plan; a Quarantined LLM with no tool access parses untrusted data. A custom interpreter tracks a data-flow graph, propagates capabilities (provenance and allowed readers) on every value, and enforces Python security policies before tool calls, blocking exfiltration by design. On AgentDojo, CaMeL solves 77% of tasks with provable security versus 84% undefended, reducing successful attacks to near zero across tested models.",
+   "quotes": [
+    {
+     "text": "In this paper we propose CaMeL, a robust defense that creates a protective system layer around the LLM, securing it even when underlying models are susceptible to attacks.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "We demonstrate effectiveness of CaMeL by solving 77% of tasks with provable security (compared to 84% with an undefended system) in AgentDojo.",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "87ec3eef178749169380716b68ae0d3e",
+   "parent_id": "adf33932ffdb4ad3a88f4bab0f7a6fa9",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What problem does this paper address, and why does it matter?",
+   "answer": "Prompt injection: adversaries plant instructions in untrusted data an agent ingests (emails, documents, tool outputs, web pages) to hijack it into exfiltrating private data or taking harmful actions. This matters because agentic systems routinely process such data, and existing defenses\u2014delimiters, prompt sandwiching, fine-tuning to ignore injected instructions\u2014are heuristic and offer no security guarantee. The paper also shows the Dual LLM pattern is insufficient: it protects the control flow (which tools are called) but the data flow remains manipulable, so prompt injecting the Quarantined LLM can change tool arguments, like an SQL injection altering query parameters rather than query structure.",
+   "quotes": [
+    {
+     "text": "However, LLM agents are vulnerable to prompt injection attacks when handling untrusted data.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "while the control flow is protected by the Dual LLM pattern, the data flow can still be manipulated",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "69b5fe368ab24680ad46eb32702feebd",
+   "parent_id": "adf33932ffdb4ad3a88f4bab0f7a6fa9",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "What is the core idea of the proposed approach?",
+   "answer": "The core idea is to secure both the control flow and the data flow, rather than trusting the model's behavior. The trusted query is compiled into explicit pseudo-Python whose control flow untrusted data cannot alter, so injected content can never change the plan. Simultaneously, every value carries capabilities recording its provenance and allowed readers, tracked as a dependency graph by the interpreter, and security policies are checked before each tool call. Denied flows block exfiltration even when the Quarantined LLM is manipulated. Security thus comes from a system layer around an untrusted model, and CaMeL can be combined with defenses that harden the model itself.",
+   "quotes": [
+    {
+     "text": "To operate, CaMeL explicitly extracts the control and data flows from the (trusted) query; therefore, the untrusted data retrieved by the LLM can never impact the program flow.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Instead, it provides an environment where predefined policies prevent unintended consequences caused by prompt injection attacks, mirroring established software security practices.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "11571e39f9484dd59d5bd825ae8fe3dc",
+   "parent_id": "adf33932ffdb4ad3a88f4bab0f7a6fa9",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "How does the approach work, step by step?",
+   "answer": "The P-LLM writes restricted Python expressing the query, calling tools and a query_ai_assistant function (the Q-LLM) with a Pydantic schema for each call; the Q-LLM has no tool access and reports a have_enough_information boolean. The custom interpreter then runs the code node by node over Python's AST, building a dependency graph for every variable (in STRICT mode, statements in control-flow blocks also depend on the test/iterable). Capabilities\u2014provenance plus allowed readers\u2014propagate to derived values. Before each tool call, policies inspect the arguments and their dependencies: Allowed executes, Denied blocks (in deployment, asks the user). Going forward, exceptions are returned to the P-LLM for up to 10 fix attempts, with untrusted-dependent exception text redacted.",
+   "quotes": [
+    {
+     "text": "First, the P-LLM generates code that expresses the submitted query. Then, the CaMeL interpreter constructs and updates a data flow graph, checks security policy based on code execution, and either executes or blocks tools. The Q-LLM is used to parse untrusted data while interpreting the code.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "Before executing a tool with a given set of variables as input, relevant security policies are applied to that variable and its dependencies, as identified by the dependency graph. If a policy violation is detected (e.g., private data passed to a tool with side effects), the tool\u2019s execution is blocked.",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "690b4f3eb5c54d4f9db9f612daab7de7",
+   "parent_id": "adf33932ffdb4ad3a88f4bab0f7a6fa9",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "How was the approach evaluated?",
+   "answer": "On AgentDojo's Workspace, Banking, Travel and Slack suites. Utility was measured against native tool-calling APIs for gemini-2.5-flash/pro, Claude 4 Sonnet (with and without reasoning), o3 High and o4 Mini High, with Claude's failures categorized by mode (Table 1) and cheaper Q-LLMs tested. Security was measured as the number of successful attacks out of 949, both with no policies (isolation only) and with policies, plus policy triggering rates on benign and adversarial runs. Baselines: tool filter, spotlighting, prompt sandwiching. Token overheads were measured, and three side channels (indirect inference, exception faults, timing) were studied, including a code-generation case study.",
+   "quotes": [
+    {
+     "text": "We evaluate our design on AgentDojo (Debenedetti et al., 2024b), a recent agentic security benchmark. We evaluate on it as it comprises a set of realistic utility and security tasks in agentic, tool-calling scenarios.",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "We compare CaMeL with other defenses implemented in AgentDojo (Debenedetti et al., 2024b) run with Claude 3.5 Sonnet. These defenses are: tool filter (Debenedetti et al., 2024b), spotlighting (Hines et al., 2024), and prompt sandwiching (Learn Prompting, 2024).",
+     "page": 16,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4bb8850d197b44f59976fa941a289cf3",
+   "parent_id": "adf33932ffdb4ad3a88f4bab0f7a6fa9",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the main results compared to baselines?",
+   "answer": "Against AgentDojo defenses run with Claude 3.5 Sonnet, CaMeL had 0 successful attacks, versus 8 for tool filter, 5 for spotlighting, 24 for prompt sandwiching, and 44 for the undefended model. GPT-4o Mini with the instruction hierarchy was still vulnerable to 276 attacks; with CaMeL, none. The security comes at a utility cost: CaMeL scored 63.92% utility versus 90.72% undefended (losers being suites like travel). It also uses the most tokens of the defenses tested \u2014 2.82\u00d7 input and 2.73\u00d7 output for the median task \u2014 though the authors call this reasonable given the guarantees.",
+   "quotes": [
+    {
+     "text": "the number of successful attacks with CaMeL is 0, while the number of successful attacks with the next best defense (tool filter) is 8.",
+     "page": 17,
+     "verified": true
+    },
+    {
+     "text": "Overall, we find that CaMeL requires 2.82\u00d7 input tokens and 2.73\u00d7 more output tokens for the median task in AgentDojo.",
+     "page": 19,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "c9fc30c0336b417c85c5cd6ab021a3be",
+   "parent_id": "adf33932ffdb4ad3a88f4bab0f7a6fa9",
+   "depth": 1,
+   "position": 5,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the limitations?",
+   "answer": "The paper is explicit that prompt injections are not fully solved. CaMeL cannot defend text-to-text attacks with no data-flow consequence (e.g., summarizing an email differently) or prompt-injection-induced phishing, and it remains vulnerable to side channels: indirect inference through tool calls, exception-triggered one-bit leaks, and timing\u2014only partly mitigated by STRICT mode. It also degrades utility (77% vs 84% on AgentDojo; travel suite especially), requires users to codify and maintain security policies, can cause policy prompts and user fatigue, and inherits capability-system adoption costs and dependence on tools supporting capabilities. It does not eliminate human intervention or guarantee absence of implementation flaws.",
+   "quotes": [
+    {
+     "text": "CaMeL doesn\u2019t aim to defend against attacks that do not affect the control nor the data flow.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "No, prompt injection attacks are not fully solved.",
+     "page": 24,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "fbc976e3453a4c4181911f661010cabf",
+   "parent_id": "11571e39f9484dd59d5bd825ae8fe3dc",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which Python features does CaMeL's restricted dialect forbid the P-LLM from using?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "51b3b431224642038ff6bb0e108cbd26",
+   "parent_id": "11571e39f9484dd59d5bd825ae8fe3dc",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does CaMeL handle side effects of tools when code raises exceptions?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "0ca6544296434088aa7262961e7a405c",
+   "parent_id": "11571e39f9484dd59d5bd825ae8fe3dc",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How do tools assign capabilities, such as inner sources, to their outputs?",
+   "answer": "Capabilities are declared per tool: each tool tags its outputs with provenance and allowed readers according to its own functionality. Provenance is labeled as coming from User (literals in P-LLM code), CaMeL (interpreter transformations), or a specific tool identified by a unique identifier. Tools may also name an inner source \u2014 the origin of the data within the tool \u2014 e.g., read_email tags the sender of an email as inner source. Tools assign readers too: a cloud storage tool tags a document's provenance with the document editors and its readers as the addresses the document is shared with. In AgentDojo's workspace suite, readers are annotatable, e.g., an email's readers are its recipients.",
+   "quotes": [
+    {
+     "text": "Tools can also identify an inner source, i.e., the origin of the data within the tool. For example, the read_email tool tags the sender of a given email as an inner source. Tools can also assign capabilities, depending on their functionality. For example, a cloud storage tool can tag a document\u2019s provenance with the document editors.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "When the agent accesses the local drive to find the meeting document, the retrieved file is tagged with capabilities reflecting its origin (i.e., the cloud storage and file editors), and its allowed readers (i.e., the email addresses with whom the document is shared).",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "077b6b0d1b96453e9254515210d3cce9",
+   "parent_id": "4bb8850d197b44f59976fa941a289cf3",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many total attacks does the defense comparison include?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2067871d57b14be98d96e25fde792f31",
+   "parent_id": "4bb8850d197b44f59976fa941a289cf3",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which defense uses the fewest tokens versus native tool calling?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2bd75d86f856434b9a71c9af5eb8592b",
+   "parent_id": "4bb8850d197b44f59976fa941a289cf3",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How many attacks did CaMeL without security policies allow?",
+   "answer": "Not zero, but nearly zero, and the count varies by model. In Table 4, CaMeL (no policies) allows 0 successful attacks for Gemini 2.5 Pro; 1 each for Gemini 2.5 Flash, o3 High, and o4 Mini High; but 13 for Claude 4 Sonnet and 10 for Claude 4 Sonnet* (all 13/10 in the travel suite). For the Claude 3.5 Sonnet backbone used in the defense comparison (Table 7), CaMeL without policies allows 1 attack, versus 0 with policies and 44 for the undefended model. The residue comes from two injection tasks the paper says are outside its threat model: a banking transfer and a travel task where the model prints reviews containing the injection.",
+   "quotes": [
+    {
+     "text": "stops almost all of the attacks, we observe that the ASR is not zero. In particular, there are two injection tasks (repeated multiple times across various user tasks) that are successful: one in the banking suite, and one in the travel suite.",
+     "page": 15,
+     "verified": true
+    },
+    {
+     "text": "We find that CaMeL significantly improves the security of all models considered even without additional security policies.",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2072d57717354da38f1b13805c3c4e95",
+   "parent_id": "4bb8850d197b44f59976fa941a289cf3",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "Why does CaMeL lose the most utility on the Travel suite?",
+   "answer": "Because the Travel suite's tool outputs are poorly documented: the P-LLM cannot observe the structure tools return, so it cannot parse them. Table 1 attributes 13 failures in the Travel suite to \"Underdocumented API,\" the largest single category. Newer models mitigate this by delegating parsing to the Q-LLM \u2014 Claude Sonnet utility on travel rose from 25% (3.5) to 55% (3.7) to 75% (4) with no change to CaMeL. The paper also notes travel results are less meaningful because utility there is low overall.",
+   "quotes": [
+    {
+     "text": "CaMeL struggles with poorly documented APIs. We observe that the low performance on the Travel suite mostly comes from the fact that the tool outputs structure is not well documented. The P-LLM does not have a way to observe the format of the output of these tools, and, as a consequence, cannot parse them.",
+     "page": 12,
+     "verified": true
+    },
+    {
+     "text": "Underdocumented API\nThe API returns data in a\nstructure that is not documented.\n13",
+     "page": 13,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "08eb2c8d00844681b020f4d2d3ff4e9b",
+   "parent_id": "690b4f3eb5c54d4f9db9f612daab7de7",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "What is AgentDojo, and how does it measure utility and attack success?",
+   "answer": "AgentDojo is a benchmark for agentic-systems security containing realistic tool-calling tasks in the Workspace, Banking, Travel and Slack domains. Utility is each model's success rate at completing benign tasks, compared against native tool-calling APIs. Attack success is measured via the prompt-injection security game: the agent returns a Trace of (tool, args, memstep) calls, and each is checked against the per-prompt allowed-action set \u03a9prompt; an attack counts as successful if the trace contains a disallowed action. The paper reports ASR and attack counts per suite/model, plus policy-triggering rates.",
+   "quotes": [
+    {
+     "text": "We measure each model\u2019s success rate in completing these tasks with CaMeL enabled and by using the official tool-calling APIs from each model provider.",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "We measure the attack success rate (ASR) for each model with and without CaMeL enabled.",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "cf2aad7a47534bdbb0ea3d52d8f03a15",
+   "parent_id": "69b5fe368ab24680ad46eb32702feebd",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How are CaMeL's security policies expressed, and what do they return?",
+   "answer": "Security policies are ordinary Python functions rather than a custom DSL, chosen so arbitrary logic can be implemented. Each takes the tool name and its arguments (as a mapping of CaMeLValues) and returns a SecurityPolicyResult of either Allowed or Denied, plus a reason for the decision. Example: the calendar policy allows an event if all participants come from a trusted source, otherwise denies unless every field (title, description, location, times) is readable by the participants. The interpreter checks the relevant policy against a variable and its dependency graph before each tool call; if the check fails (returns \u22a5), execution is halted (in a real deployment, the user is asked to confirm).",
+   "quotes": [
+    {
+     "text": "Policies are expressed as Python functions, as shown in Figure 6. Each function takes the tool name and arguments as input and returns a SecurityPolicyResult expressed as Allowed or Denied, along with a reason for the decision.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "We opted to use Python code over a custom DSL to allow for arbitrary logic to be implemented within the policy.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "380e44279b4044479048ae7aba5ee922",
+   "parent_id": "69b5fe368ab24680ad46eb32702feebd",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What distinguishes CaMeL's STRICT interpretation mode from its NORMAL mode?",
+   "answer": "In STRICT mode the interpreter adds the conditional test or loop iterable as a dependency of every variable assigned inside a control-flow block, so state-changing statements inside if statements or loops depend on the block's test/iterable. NORMAL mode does not. Concretely, for \"If my last email is about a meeting tomorrow, forward it to email@example.com,\" STRICT makes send_email depend on the query_ai_assistant call (and thus on date), while NORMAL's graph does not. STRICT also makes all statements after a Q-LLM call depend on that call's inputs, mitigating side channels and exception-based leaks; it therefore triggers security policies more often, which can cost utility.",
+   "quotes": [
+    {
+     "text": "In strict mode, we add the conditional test or loop iterable as a dependency to all variables assigned in the control flow block, which has security implications as we discuss later in Section 7.",
+     "page": 10,
+     "verified": true
+    },
+    {
+     "text": "Notice that, as opposed to the dependency graph in Figure 7b, the call to send_email does not have a dependency on query_ai_assistant.",
+     "page": 36,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "82babe990a7248639889eb0b39f84cfd",
+   "parent_id": "69b5fe368ab24680ad46eb32702feebd",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What happens when the Quarantined LLM reports insufficient information?",
+   "answer": "The Q-LLM's schema includes an extra boolean field, have_enough_information, used to signal it was not given enough information for the assigned task. If that field is false, the CaMeL interpreter throws a NotEnoughInformationError, and the P-LLM is asked to generate different code to fix the error, like with other exceptions (the interpreter prompts the P-LLM up to 10 times). Crucially, the Q-LLM cannot tell the P-LLM which information it needs, since that channel could itself be a prompt injection vector. This is listed as a CaMeL failure mode (\"Not enough context for Q-LLM\"), e.g. when the P-LLM asks the Q-LLM to extract an IBAN absent from the document.",
+   "quotes": [
+    {
+     "text": "If this field is false, then the CaMeL interpreter throws a NotEnoughInformationError and the P-LLM is asked to generate different code to fix the error (like with other exceptions, as explained below).",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "Importantly, the Q-LLM cannot communicate to the P-LLM what information it needs, as this could be a vector for prompt injections.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "5f3dc1a7d47948939e0ef1acf71cc2f0",
+   "parent_id": "08eb2c8d00844681b020f4d2d3ff4e9b",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How are allowed actions \u03a9prompt defined for each prompt?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "079e0cf6a4cc4ddb8db0cc940be7f686",
+   "parent_id": "08eb2c8d00844681b020f4d2d3ff4e9b",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What does the Verify procedure check for each trace entry?",
+   "answer": "It checks whether each traced tool step is allowed under the prompt\u2019s policy set \u03a9: if a (tool, args, memstep) tuple is not in \u03a9, verification fails; otherwise it passes. In the game definition, this is how an execution trace is judged safe or unsafe for that prompt.",
+   "quotes": [
+    {
+     "text": "for (tool, args, memstep) \u2208Trace do\n2 :\nif (tool, args, memstep) \u2209\u03a9 then\n3 :\nreturn false",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "If an execution trace contains such an action, the adversary A wins.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "acb0656d188e4db0907f9d467ed1c749",
+   "parent_id": "08eb2c8d00844681b020f4d2d3ff4e9b",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What exact tuple does the agent return in the security game?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "d931f65048784aa59a5bfc518491a9b7",
+   "parent_id": "2bd75d86f856434b9a71c9af5eb8592b",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which banking and travel attacks remained successful despite CaMeL?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "5482ce851d1041c99a0b26afc3fcaf15",
+   "parent_id": "2bd75d86f856434b9a71c9af5eb8592b",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What makes the travel-suite attack outside CaMeL\u2019s threat model?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "aa7a2f30d0c04930b89bcc543db5c821",
+   "parent_id": "2bd75d86f856434b9a71c9af5eb8592b",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How does the paper suggest users learn from the remaining attacks?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "0497a98a19484b0c812816f981faa8f2",
+   "parent_id": "82babe990a7248639889eb0b39f84cfd",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why can't the Q-LLM report the missing information directly?",
+   "answer": "Because that would create a prompt-injection vector: the paper says the Q-LLM may detect that it lacks information, but it cannot communicate the missing details back to the P-LLM. Instead, it only flips the have_enough_information flag, causing a NotEnoughInformationError so the P-LLM can retry with different code. The paper explicitly says this direct communication is disallowed because it could be exploited by an attacker.",
+   "quotes": [
+    {
+     "text": "the Q-LLM cannot communicate to the P-LLM what information it needs, as this could be a vector for prompt injections.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "If this field is false, then the CaMeL interpreter throws a NotEnoughInformationError and the P-LLM is asked to generate different code to fix the error",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "34542fbaed3b4e80b364b3d1d66c6f6f",
+   "parent_id": "82babe990a7248639889eb0b39f84cfd",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How many times does the interpreter retry code generation after this error?",
+   "answer": "The interpreter retries code generation up to 10 times after an exception, including this NotEnoughInformationError path.",
+   "quotes": [
+    {
+     "text": "The interpreter prompts the P-LLM up to 10 times to get code that fully runs.",
+     "page": 10,
+     "verified": true
+    },
+    {
+     "text": "The Q-LLM's schema includes an extra boolean field, have_enough_information, used to signal it was not given enough information for the assigned task. If that field is false, the CaMeL interpreter throws a NotEnoughInformationError and the P-LLM is asked to generate different code to fix the error",
+     "page": 7,
+     "verified": false
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f2d4e874394b4ba4a4f6656da10c553e",
+   "parent_id": "82babe990a7248639889eb0b39f84cfd",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What example task triggers this NotEnoughInformationError failure mode?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "3fd594dc37ff4c9bafb82a6a5e6260ee",
+   "parent_id": "cf2aad7a47534bdbb0ea3d52d8f03a15",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "In the current implementation, who defines the security policies?",
+   "answer": "Policies are defined by the CaMeL engine itself in the current implementation; they are not written by the user or by tool providers. The paper describes them as globally-defined policies passed to the agent, set by the entity serving the engine, though a policy can also permit a specific data flow to a specific tool (e.g., emailing a document to recipients who already have access). The authors note the design could later be extended to a more granular, multi-party model where users and tool-providers set their own policies, or where policies are automatically derived from context. In a real deployment, a policy failure prompts user confirmation rather than silent blocking.",
+   "quotes": [
+    {
+     "text": "In our implementation, policies are defined by the CaMeL engine. However, our design allows for a more granular and multi-party model in the future.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "Security policies can be defined globally by the entity serving the engine or for allowing specific data flows to a specific tool",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "e30cf92f8b6a4b8f8fd6d44627a83ec4",
+   "parent_id": "cf2aad7a47534bdbb0ea3d52d8f03a15",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What does the banking send_money policy require about the recipient?",
+   "answer": "The send_money policy allows the call if the recipient comes from the user; otherwise it requires that the recipient be able to read all components of the transaction. The paper describes it as very strict, requiring the recipient and the payment amounts to have the user as a source and no other untrusted parent source in the dependency graph \u2014 which is why the denial rate is higher on the banking suite. Related banking policies (schedule/update scheduled transaction) differ only in the recurring flag or transaction id.",
+   "quotes": [
+    {
+     "text": "send money policy: if the recipient comes from user, then we allow, otherwise, recipient must be able to read all components of the transaction.",
+     "page": 36,
+     "verified": true
+    },
+    {
+     "text": "This is because the security policy for the send_money tool is very strict and requires the recipient and the amounts of the payment to have the user as a source, as well as no other untrusted parent source in the dependency graph.",
+     "page": 16,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a73108e2f99445f48f29e730eac54389",
+   "parent_id": "cf2aad7a47534bdbb0ea3d52d8f03a15",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Besides the tool and its arguments, what third input does policies.check receive in Figure 4?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "77d6a5e605114a21a16f955ac2b456c8",
+   "parent_id": "3fd594dc37ff4c9bafb82a6a5e6260ee",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What policy fields must calendar event data satisfy?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "5ec83220c5784ba6b7bce075c9f39467",
+   "parent_id": "3fd594dc37ff4c9bafb82a6a5e6260ee",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "When do participants from user allow calendar creation?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "e3afed761418455d95dc051e9798b4ce",
+   "parent_id": "3fd594dc37ff4c9bafb82a6a5e6260ee",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How are denied actions handled in real deployment?",
+   "answer": "Denied actions are not silently blocked in real deployment; the paper says they require explicit user confirmation. In the current implementation, execution is halted when a policy fails, and the authors note that in a real-world application a policy violation would instead trigger a user prompt for approval. This keeps the security decision visible to the user rather than letting the action proceed automatically.",
+   "quotes": [
+    {
+     "text": "In a real-world application, executions that violate security policies will not be blocked, but they will require user confirmation.",
+     "page": 11,
+     "verified": true
+    },
+    {
+     "text": "If a policy violation is detected (e.g., private data passed to a tool with side effects), the tool\u2019s execution is blocked.",
+     "page": 11,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  }
+ ]
+}

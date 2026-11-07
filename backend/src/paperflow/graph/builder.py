@@ -6,7 +6,8 @@
 - answer():            answers an unanswered node (or one whose question was edited). A new
                        answer replaces everything below the node, since those follow-ups were
                        built on the old question/answer.
-- suggest_followups(): adds 2-3 unanswered follow-up questions under an answered node that has none.
+- suggest_followups(): adds 2-3 unanswered follow-up questions under an answered node that has none
+                       yet (the user's own questions under it do not count).
                        Runs one at a time per graph, so each call sees every question already present.
 - ask():               adds a user-written question under a node and answers it.
 - edit_question():     changes a question (the root's too); an existing answer is marked outdated.
@@ -169,7 +170,7 @@ class GraphBuilder:
         # One follow-up call at a time per graph: each call must see the questions the
         # previous one added, otherwise quick clicks on two nodes could suggest duplicates.
         async with _followup_lock(graph.id):
-            if store.children(node.id):
+            if has_suggestions(store.children(node.id)):
                 raise ActionNotAllowed("Node already has follow-up questions")
             paper = _require_paper(graph.paper_id)
             path = [*store.ancestors(node), node]
@@ -247,20 +248,27 @@ class GraphBuilder:
             operation=operation, prompt_name=prompt_name, prompt_version=self.prompt_version,
             paper_id=paper.id, graph_id=graph.id, node_id=node_id, run_id=self.run_id,
         )
-        result = await self.llm.complete_structured(graph.model_alias, request, schema, context)
+        result = await self.llm.complete_structured(self.model, request, schema, context)
         return result.data, result.response.call_id
 
 
-def available_actions(node: Node, graph: Graph, has_children: bool) -> list[str]:
+def has_suggestions(children: list[Node]) -> bool:
+    """Suggested follow-ups (seed questions under the root, LLM follow-ups elsewhere) are
+    added once per box; the user's own questions do not count."""
+    return any(c.origin in ("template", "llm") for c in children)
+
+
+def available_actions(node: Node, graph: Graph, has_suggestions: bool) -> list[str]:
     """Which buttons a node offers. Mirrors the checks in GraphBuilder, so the UI never
-    shows an action the backend would refuse."""
+    shows an action the backend would refuse. `has_suggestions`: the node already has
+    suggested follow-ups (see has_suggestions())."""
     actions: list[str] = []
     answered = node.status == "answered" and not node.answer_outdated
     if node.status in ("suggested", "error") or node.answer_outdated:
         actions.append("answer")
     # Before the paper type is chosen, the root's children are reserved for the seed questions.
     type_pending = node.origin == "root" and not graph.selected_type
-    if answered and not has_children and node.depth < graph.max_depth and not type_pending:
+    if answered and not has_suggestions and node.depth < graph.max_depth and not type_pending:
         actions.append("followups")
     if answered:
         actions.append("ask")

@@ -1,0 +1,1873 @@
+{
+ "graph_id": "5d6655e715354b9da3426663ba1f0cc3",
+ "slug": "self-consistency",
+ "paper_title": "SELF-CONSISTENCY IMPROVES CHAIN OF THOUGHT REASONING IN LANGUAGE MODELS",
+ "paper_type": "method",
+ "headline": "Proposes self-consistency, an unsupervised decoding strategy that samples diverse chain-of-thought reasoning paths and majority-votes their final answers.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "0b6654e4f408494cbaf01fec31e6dff7",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "Chain-of-thought prompting with greedy decoding yields only one reasoning path, which can be repetitive or locally optimal. The paper introduces self-consistency: prompt a language model with CoT exemplars, sample a diverse set of reasoning paths from the decoder, then marginalize out those paths by taking a majority vote over their final answers, exploiting the intuition that correct reasoning processes tend to agree on the answer. It requires no training, auxiliary models, or human annotation. Tested on UL2-20B, GPT-3-175B, LaMDA-137B and PaLM-540B across arithmetic, commonsense, and symbolic reasoning, it improves over CoT prompting everywhere, e.g. GSM8K +17.9%, SVAMP +11.0%, AQuA +12.2% on PaLM-540B, and outperforms sample-and-rank, beam search, and prompt ensembles.",
+   "quotes": [
+    {
+     "text": "In this paper, we propose a new decoding strategy, self-consistency, to replace the naive greedy decoding used in chain-of-thought prompting. It first samples a diverse set of reasoning paths instead of only taking the greedy one, and then selects the most consistent answer by marginalizing out the sampled reasoning paths.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Our extensive empirical evaluation shows that self-consistency boosts the performance of chain-of-thought prompting with a striking margin on a range of popular arithmetic and commonsense reasoning benchmarks, including GSM8K (+17.9%), SVAMP (+11.0%), AQuA (+12.2%), StrategyQA (+6.4%) and ARC-challenge (+3.9%).",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "b16548958eda4dd9947b54ee07d2c643",
+   "parent_id": "0b6654e4f408494cbaf01fec31e6dff7",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What problem does this paper address, and why does it matter?",
+   "answer": "The paper targets the weak reasoning of language models, framed in the introduction as a limitation that cannot be overcome solely by increasing model scale. Chain-of-thought prompting helps but relies on greedy decoding, which yields a single path and suffers from repetitiveness and local optimality. Self-consistency addresses this by sampling many diverse reasoning paths and marginalizing to the most consistent answer, so errors in individual paths are outvoted. It matters because it improves accuracy broadly \u2014 arithmetic, commonsense, and symbolic tasks \u2014 works unsupervised off-the-shelf on four model scales, and also serves as an uncertainty estimate and a source of rationales.",
+   "quotes": [
+    {
+     "text": "Although language models have demonstrated remarkable success across a range of NLP tasks, their ability to demonstrate reasoning is often seen as a limitation, which cannot be overcome solely by increasing model scale",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Compared to other decoding methods, self-consistency avoids the repetitiveness and local-optimality that plague greedy decoding, while mitigating the stochasticity of a single sampled generation.",
+     "page": 1,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "bb7824864d0d4b1d8b12685486bf778f",
+   "parent_id": "0b6654e4f408494cbaf01fec31e6dff7",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "What is the core idea of the proposed approach?",
+   "answer": "Self-consistency replaces greedy decoding in chain-of-thought prompting with a \"sample-and-marginalize\" procedure: the model is prompted with manually written CoT exemplars, then multiple candidate outputs (ri, ai) \u2014 reasoning path plus final answer \u2014 are sampled from the decoder using temperature, top-k, or nucleus sampling to create diversity. Answers are then aggregated by marginalizing out the reasoning paths, i.e. taking a majority vote, arg max_a \u03a3 1(ai = a). The underlying hypothesis is that correct reasoning processes, even when diverse, tend to agree on the final answer more than incorrect ones, so agreement across paths is a signal of correctness. No training, verifier, or extra annotation is needed.",
+   "quotes": [
+    {
+     "text": "It \ufb01rst samples a diverse set of reasoning paths instead of only taking the greedy one, and then selects the most consistent answer by marginalizing out the sampled reasoning paths.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "we hypothesize that correct reasoning processes, even if they are diverse, tend to have greater agreement in their \ufb01nal answer than incorrect processes.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "d48981b9fc7643e89117939c3bf5bd64",
+   "parent_id": "0b6654e4f408494cbaf01fec31e6dff7",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "How does the approach work, step by step?",
+   "answer": "Three steps. (1) Prompt the model with manually written chain-of-thought exemplars (same 8 exemplars as Wei et al. for arithmetic; 4\u20137 for commonsense). (2) Replace greedy decoding with sampling from the decoder to generate m diverse reasoning paths (ri, ai), using temperature/top-k/nucleus sampling \u2014 e.g. T=0.5, k=40 for UL2-20B and LaMDA-137B; T=0.7, k=40 for PaLM-540B; T=0.7 without top-k for GPT-3. (3) Parse each final answer after \"The answer is \" and marginalize out the paths by majority vote: arg max_a \u03a3 1(ai = a). Weighting each path by its normalized conditional probability gives similar accuracy.",
+   "quotes": [
+    {
+     "text": "First, a language model is prompted with a set of manually written chain-of-thought exemplars (Wei et al., 2022). Next, we sample a set of candidate outputs from the language model\u2019s decoder, generating a diverse set of candidate reasoning paths.",
+     "page": 2,
+     "verified": false
+    },
+    {
+     "text": "After sampling multiple (ri, ai) from the model\u2019s decoder, self-consistency applies a marginalization over ri by taking a majority vote over ai, i.e., arg maxa\nPm\ni=1 1(ai = a), or as we de\ufb01ned as the most \u201cconsistent\u201d answer among the \ufb01nal answer set.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "48c2af41a5c84915bd4126286d25e240",
+   "parent_id": "0b6654e4f408494cbaf01fec31e6dff7",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "How was the approach evaluated?",
+   "answer": "Across four models (UL2-20B, GPT-3 175B code-davinci-001/002, LaMDA-137B, PaLM-540B) in the few-shot setting with no fine-tuning, using the same prompts as Wei et al. (2022): 8 exemplars for arithmetic, 4\u20137 for commonsense. Tasks: arithmetic (AddSub, MultiArith, ASDiv, AQuA, SVAMP, GSM8K), commonsense (CSQA, StrategyQA, ARC-e/c), symbolic (last-letter concatenation, coinflip, tested OOD at 4 letters/flips). Sampling: T=0.5/k=40 for UL2 and LaMDA, T=0.7/k=40 for PaLM, T=0.7 for GPT-3; 40 paths per run, averaged over 10 runs, versus greedy CoT. Extra studies covered NLP tasks where CoT hurts, sample-and-rank, beam search, prompt ensembles, and sampling-parameter ablations.",
+   "quotes": [
+    {
+     "text": "We evaluate self-consistency over four transformer-based language models with varying scales:",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "We report the results of self-consistency averaged over 10 runs, where we sampled 40 outputs independently from the decoder in each run.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "cce8d76823cf4b76beceb3bf5f5051d9",
+   "parent_id": "0b6654e4f408494cbaf01fec31e6dff7",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the main results compared to baselines?",
+   "answer": "On arithmetic (Table 2), self-consistency lifts PaLM-540B from 56.5\u219274.4 on GSM8K, 79.0\u219286.6 on SVAMP, 35.8\u219248.3 on AQuA, and GPT-3 code-davinci-002 from 60.1\u219278.0 on GSM8K; gains grow with model scale (UL2-20B only +3\u20136%). On commonsense/symbolic (Table 3), PaLM goes 75.3\u219281.6 on StrategyQA and 85.2\u219288.7 on ARC-c. Where CoT hurts (Table 5), self-consistency beats standard prompting (e-SNLI 88.4 vs 85.8; RTE 86.3 vs 84.8). Unweighted majority vote (74.4) nearly matches normalized weighted sum (74.1) and far exceeds weighted average (22.1). It also beats sample-and-rank, beam search (AQuA 26.9 vs 24.2 at 40 paths), and prompt/order ensembles (LaMDA GSM8K 27.7 vs 19.2).",
+   "quotes": [
+    {
+     "text": "Self-consistency improves the arithmetic reasoning performance over all four language models significantly over chain-of-thought prompting.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Table 7 shows that compared to self-consistency, existing ensemble-based approaches achieve a much smaller gain.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4ec21c4a70a44425a0e100a19b2f04dc",
+   "parent_id": "0b6654e4f408494cbaf01fec31e6dff7",
+   "depth": 1,
+   "position": 5,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the limitations?",
+   "answer": "The paper names three main limitations. First, cost: self-consistency requires sampling many reasoning paths, so it incurs more computation than a single greedy decode; the authors suggest starting with 5 or 10 paths, since gains usually saturate quickly. Second, scope: it applies only to problems whose final answer comes from a fixed answer set, though the authors say it could extend to open-ended generation if a good consistency metric between generations were defined. Third, reliability of rationales: models sometimes produce incorrect or nonsensical reasoning paths (e.g., the StrategyQA example's population figures are wrong), so further work is needed to ground the generated rationales.",
+   "quotes": [
+    {
+     "text": "One limitation of self-consistency is that it incurs more computation cost.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "One should note that self-consistency can be applied only to problems where the \ufb01nal answer is from a \ufb01xed answer set",
+     "page": 4,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "c7a9bcb821d94dcfb510569bbe9f21e3",
+   "parent_id": "48c2af41a5c84915bd4126286d25e240",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "What evaluation metric is reported, and how is an answer judged correct?",
+   "answer": "The paper reports task accuracy (percentage of correctly answered examples), except HotpotQA where exact match and F1 are reported. Correctness is determined by a task-dependent parser applied to the generated text: after the model emits \"The answer is \", arithmetic reasoning parse the first numerical part as the final answer, while commonsense reasoning parse the full string answer. Results are averaged over 10 runs of 40 independently sampled outputs. Standard deviations of self-consistency are \u22640.5 for all tasks, so they are omitted in the main tables.",
+   "quotes": [
+    {
+     "text": "The parser is task dependent. For arithmetic reasoning, we parse the first numerical part as the final answer after the model generates \u201cThe answer is \u201d. For commonsense reasoning, we parse the full string answer as the final answer after the model generates \u201cThe answer is \u201d.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "The standard deviation of self-consistency is \u22640.5 for all tasks and is thus omitted in the table.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "27a4ec74879149f2945167f194f0e2d5",
+   "parent_id": "48c2af41a5c84915bd4126286d25e240",
+   "depth": 2,
+   "position": 1,
+   "origin": "user",
+   "status": "answered",
+   "question": "How are the sample-and-rank, beam search and ensemble baselines set up?",
+   "answer": "Sample-and-rank: on GPT-3 code-davinci-001, the same number of sequences are sampled as in self-consistency and the final answer is taken from the top-ranked sequence, ranked by each sequence's log probability (Adiwardana et al., 2020). Beam search: compared on UL2-20B, reporting accuracy under the same number of beams and reasoning paths, plus a variant where self-consistency decodes each path with beam search. Ensembles: (1) prompt order permutation \u2014 the prompt's exemplars randomly permuted 40 times; (2) multiple prompt sets \u2014 3 manually written sets; answers from greedy decoding are majority-voted.",
+   "quotes": [
+    {
+     "text": "We compare self-consistency with sample-and-rank on GPT-3 code-davinci-001, by sampling the same number of sequences from the decoder as self-consistency and taking the \ufb01nal answer from the top-ranked sequence.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "In particular, we consider ensembling by: (1) prompt order permutation: we randomly permute the exemplars in the prompt 40 times to mitigate model\u2019s sensitivity to prompt order (Zhao et al., 2021; Lu et al., 2021); and (2) multiple sets of prompts (Gao et al., 2021): we manually write 3 different sets of prompts.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2ea03f058a5a40b1a44e2fe021cadd39",
+   "parent_id": "bb7824864d0d4b1d8b12685486bf778f",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which temperature and top-k values were used when sampling reasoning paths?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "a5ab25cb87dc4057afd5548ac2d00fc8",
+   "parent_id": "bb7824864d0d4b1d8b12685486bf778f",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does majority vote compare with weighting answers by sequence probability?",
+   "answer": "They perform about equally. On PaLM-540B (Table 1), the unweighted sum (majority vote) matches the normalized weighted sum closely across tasks \u2014 e.g. GSM8K 74.4 vs 74.1, MultiArith 99.3 vs 99.3, SVAMP 86.6 vs 86.8, ARC-c 88.7 vs 88.7 \u2014 while the unnormalized weighted sum is far worse (GSM8K 59.9, MultiArith 92.2) and the weighted average is worst (GSM8K 22.1). The paper attributes this to the model's normalized conditional probabilities for each (ri, ai) being quite close to one another, i.e. the model regards those generations as \"similarly likely\".",
+   "quotes": [
+    {
+     "text": "In Table 1, we show that taking the \u201cunweighted sum\u201d, i.e., taking a majority vote directly over ai yields a very similar accuracy as aggregating using the \u201cnormalized weighted sum\u201d.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Additionally, when aggregating the answers, the results in Table 1 show that the \u201cnormalized\u201d weighted sum (i.e., Equation 1) yields a much higher accuracy compared to its unnormalized counterpart.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "434a207a43904816a913cc587b10be15",
+   "parent_id": "bb7824864d0d4b1d8b12685486bf778f",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Can consistency across sampled answers serve as an uncertainty estimate?",
+   "answer": "Yes. On GSM8K the paper found that consistency \u2014 the percentage of sampled decodes agreeing with the final aggregated answer \u2014 is highly correlated with accuracy, so low consistency can be read as low model confidence, giving self-consistency some ability to \"know when it doesn't know.\" The conclusion likewise lists providing uncertainty estimates and improved calibration of language model outputs as a benefit beyond accuracy gains. The paper also notes the model is not well calibrated and cannot distinguish well between correct and wrong solutions, which is why prior work trained re-rankers.",
+   "quotes": [
+    {
+     "text": "Additionally, we found that the consistency (in terms of % of decodes agreeing with the final aggregated answer) is highly correlated with accuracy (Figure 5, over GSM8K). This suggests that one can use self-consistency to provide an uncertainty estimate of the model in its generated solutions.",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "Beyond accuracy gains, self-consistency is also useful for collecting rationales when performing reasoning tasks with language models, and for providing uncertainty estimates and improved calibration of language model outputs.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "43caf52c615a4c0ebd84b571e0d40094",
+   "parent_id": "cce8d76823cf4b76beceb3bf5f5051d9",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which prior state-of-the-art GSM8K result does Table 2 cite?",
+   "answer": "Table 2 cites the previous GSM8K state of the art as GPT-3 175B fine-tuned with 7.5k examples, or GPT-3 175B fine-tuned plus an additional 175B verifier. The table lists these as the prior SoTA baselines for GSM8K: 35e / 55g.",
+   "quotes": [
+    {
+     "text": "35e / 55g",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "The previous SoTA baselines are obtained from: a: Relevance and LCA operation classifier (Roy & Roth, 2015), b: Lan et al. (2021), c: Amini et al. (2019), d: Pi et al. (2022), e: GPT-3 175B finetuned with 7.5k examples (Cobbe et al., 2021), g: GPT-3 175B finetuned plus an additional 175B verifier (Cobbe et al., 2021).",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "bf8d57091834489b8c3751b5288aa264",
+   "parent_id": "cce8d76823cf4b76beceb3bf5f5051d9",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What accuracy does self-consistency using beam search reach on AQuA?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "e7c2e238e5cf42ff8bb8a967dfa09715",
+   "parent_id": "cce8d76823cf4b76beceb3bf5f5051d9",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why are self-consistency gains smaller for smaller language models?",
+   "answer": "The paper attributes it to scale-dependent abilities: sampling diverse reasoning paths only pays off if the model can already reason somewhat, and certain abilities such as arithmetic only emerge once a model reaches sufficient scale. Small models also often score at or near zero on out-of-distribution symbolic tasks (UL2-20B gets 0.0 on 4-letter concatenation), so there is little correct reasoning for majority voting to find. The gap mirrors the overall pattern that gains grow with scale (UL2-20B +4.3\u20136.6 vs LaMDA-137B and GPT-3 +9\u201323 on MultiArith).",
+   "quotes": [
+    {
+     "text": "The gain is relatively lower for smaller models due to certain abilities (e.g., arithmetic) only emerge when the model reaches a sufficient scale (Brown et al., 2020).",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "More surprisingly, the gains become more significant when the language model\u2019s scale increases, e.g., we see +3%-6% absolute accuracy improvement over UL2-20B but +9%-23% for LaMDA-137B and GPT-3.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "d6432d03bf774bc4ba2a5e9c8123b0f2",
+   "parent_id": "cce8d76823cf4b76beceb3bf5f5051d9",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "How does accuracy change as the number of sampled reasoning paths grows?",
+   "answer": "Accuracy rises monotonically with more sampled paths and then saturates quickly. The paper plots mean accuracy (\u00b1 std over 10 runs) for 1, 5, 10, 20 and 40 paths (Figures 2, 7, 8) on both LaMDA-137B and PaLM-540B, and concludes that a higher number (e.g. 40) consistently performs better because it adds reasoning-path diversity. Concretely, on UL2-20B MultiArith goes 9.5\u00b11.2 at 1 path to 14.7\u00b10.3 at 40; AQuA 19.7\u00b12.5 to 26.9\u00b10.5. The limitation is cost, so 5\u201310 paths are suggested as a starting point since most gains appear early.",
+   "quotes": [
+    {
+     "text": "The results show that sampling a higher number (e.g., 40) of reasoning paths leads to a consistently better performance, further emphasizing the importance of introducing diversity in the reasoning paths.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "In practice people can try a small number of paths (e.g., 5 or 10) as a starting point to realize most of the gains while not incurring too much cost, as in most cases the performance saturates quickly (Figure 2).",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "341a6a1ab2904bc7a8fa9caf398388d0",
+   "parent_id": "d48981b9fc7643e89117939c3bf5bd64",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How are answers parsed differently for arithmetic versus commonsense reasoning tasks?",
+   "answer": "The parser is task-dependent, but both cases key off the model generating \"The answer is \". For arithmetic reasoning, only the first numerical part after that phrase is taken as the final answer. For commonsense reasoning, the full string answer after \"The answer is \" is parsed as the final answer. The paper notes most outputs follow a consistent format of \"{Reasoning paths}. The answer is X.\" when the model is prompted in that format, which is what makes this parsing possible.",
+   "quotes": [
+    {
+     "text": "The parser is task dependent. For arithmetic reasoning, we parse the first numerical part as the final answer after the model generates \u201cThe answer is \u201d. For commonsense reasoning, we parse the full string answer as the final answer after the model generates \u201cThe answer is \u201d.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a43268da276048d58790409c7b34b46d",
+   "parent_id": "d48981b9fc7643e89117939c3bf5bd64",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many outputs are sampled per run in the main experiments?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "9f87ec9e95ad4914b081cc46a9ab8bcd",
+   "parent_id": "d48981b9fc7643e89117939c3bf5bd64",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What is the latent variable r_i in self-consistency's formulation?",
+   "answer": "It is a latent variable: a sequence of tokens representing the reasoning path in the i-th sampled output. Self-consistency couples the generation of (r_i, a_i) where r_i \u2192 a_i \u2014 producing the reasoning path is optional and only serves to reach the final answer a_i. In the paper's Figure 1 example, the sentences \"She eats 3 for breakfast ... So she has 9 eggs * $2 = $18.\" constitute r_i, while \"18\" from \"The answer is $18\" is parsed as a_i. After sampling multiple (r_i, a_i) pairs, self-consistency marginalizes over r_i by taking a majority vote over the a_i.",
+   "quotes": [
+    {
+     "text": "Given a prompt and a question, self-consistency introduces an additional latent variable ri, which is a sequence of tokens representing the reasoning path in the i-th output, then couples the generation of (ri, ai) where ri \u2192ai, i.e., generating a reasoning path ri is optional and only used to reach the \ufb01nal answer ai.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "After sampling multiple (ri, ai) from the model\u2019s decoder, self-consistency applies a marginalization over ri by taking a majority vote over ai",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "c2f8032b26c945beb0915bc2f22c6855",
+   "parent_id": "27a4ec74879149f2945167f194f0e2d5",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which GPT-3 engine was used for sample-and-rank?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "87cc9ff318864d2a95b15837534810d2",
+   "parent_id": "27a4ec74879149f2945167f194f0e2d5",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What final-answer set is majority-voted in self-consistency?",
+   "answer": "The majority vote is taken over the final answers ai from the sampled reasoning paths, where each ai is from a fixed answer set A. The paper defines self-consistency as marginalizing out the reasoning paths and selecting the answer that appears most often among the generated final answers. It does not specify a special separate answer set beyond the task\u2019s fixed answer set.",
+   "quotes": [
+    {
+     "text": "Given a prompt and a question, self-consistency introduces an additional latent variable ri, which is a sequence of tokens representing the reasoning path in the i-th output, then couples the generation of (ri, ai) where ri \u2192 ai",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "self-consistency applies a marginalization over ri by taking a majority vote over ai, i.e., arg maxa \u2211m i=1 1(ai = a), or as we de\ufb01ned as the most \u201cconsistent\u201d answer among the \ufb01nal answer set.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "0114f0b50ccb4abc9e6eb7695fa1b97d",
+   "parent_id": "27a4ec74879149f2945167f194f0e2d5",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does beam search affect reasoning-path diversity?",
+   "answer": "Beam search reduces diversity in the outputs, which is why the paper says self-consistency performs better when it uses sampling instead. In the beam-search comparison, self-consistency with beam search is reported as worse than self-consistency with sampling, and the stated reason is that beam search produces lower-diversity outputs, while diversity of reasoning paths is the key ingredient.",
+   "quotes": [
+    {
+     "text": "beam search yields a lower diversity in the outputs",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "while in self-consistency the diversity of the reasoning paths is the key to a better performance.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "7eba066cca6d4cd093df2d53a8cf42e0",
+   "parent_id": "434a207a43904816a913cc587b10be15",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which figure plots consistency against accuracy?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "1d629515b73a4791b179ed9d202e6db2",
+   "parent_id": "434a207a43904816a913cc587b10be15",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which prior work trained a verifier to re-rank generated math solutions?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "8638461db62a4cacbeebf80e3fae7095",
+   "parent_id": "434a207a43904816a913cc587b10be15",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What else, besides uncertainty estimates, does the conclusion say self-consistency is useful for?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "c241973fc20747d8812121e9a66f6409",
+   "parent_id": "a5ab25cb87dc4057afd5548ac2d00fc8",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which six datasets does Table 1 report aggregation results on?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "efb7685d56884b6f91003bf0acbaff46",
+   "parent_id": "a5ab25cb87dc4057afd5548ac2d00fc8",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why can the language model not distinguish correct from incorrect solutions?",
+   "answer": "Because the language model is not well calibrated. The paper reports that for each sampled (ri, ai), the model's normalized conditional probabilities are quite close to one another, i.e. it regards correct and incorrect generations as similarly likely, so it cannot tell them apart when ranking. This is why earlier work trained separate re-rankers or verifiers to judge solution quality, and it is also why the simple unweighted majority vote (which ignores probabilities) performs about as well as the normalized weighted sum \u2014 agreement across sampled paths, not model likelihood, is the usable signal.",
+   "quotes": [
+    {
+     "text": "We took a closer look at the model\u2019s output probabilities and found this is because for each (ri, ai), the normalized conditional probabilities P(ri, ai | prompt, question) are quite close to each other, i.e., the language model regards those generations as \u201csimilarly likely\u201d.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "This also means that the language model is not well calibrated and thus cannot distinguish well between correct solutions and wrong solutions, which also explains why additional re-rankers were trained to better judge the quality of the solutions in previous work (Cobbe et al., 2021; Thoppilan et al., 2022).",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "ebfdee59f70543fdbde7e7473802e2a2",
+   "parent_id": "a5ab25cb87dc4057afd5548ac2d00fc8",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What formula gives the normalized conditional probability of (r_i, a_i)?",
+   "answer": "Equation 1 normalizes the conditional probability by output length: P(r_i, a_i | prompt, question) = exp( (1/K) \u03a3_{k=1}^{K} log P(t_k | prompt, question, t_1, \u2026, t_{k\u22121}) ), where log P(t_k | prompt, question, t_1, \u2026, t_{k\u22121}) is the log probability of generating the k-th token t_k in (r_i, a_i) conditioned on the previous tokens, and K is the total number of tokens in (r_i, a_i). This length-normalized value (used as the \"normalized weighted sum\" in Table 1) gave accuracy close to plain majority vote.",
+   "quotes": [
+    {
+     "text": "or we can normalize the conditional probability by the output length (Brown et al., 2020), i.e.,\nP(ri, ai | prompt, question) = exp\n1\nK\nPK\nk=1 log P (tk|prompt,question,t1,...,tk\u22121),\n(1)",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "where log P(tk | prompt, question, t1, . . . , tk\u22121) is the log probability of generating the k-th token\ntk in (ri, ai) conditioned on the previous tokens, and K is the total number of tokens in (ri, ai).",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "94c585b0403c45be804c0bb67c727c00",
+   "parent_id": "c7a9bcb821d94dcfb510569bbe9f21e3",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which tasks use exact match and F1 instead of accuracy?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "0fbae7a1878744aea0726418945c6818",
+   "parent_id": "c7a9bcb821d94dcfb510569bbe9f21e3",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many tasks are in the commonsense and symbolic results table?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fec26c89677b40719c15e75a97d0b06a",
+   "parent_id": "c7a9bcb821d94dcfb510569bbe9f21e3",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "not_in_paper",
+   "question": "What standard deviation threshold caused omission in the main tables?",
+   "answer": "The paper does not state a threshold; it only says the standard deviation of self-consistency is at most 0.5 for all tasks, so it was omitted from the main tables.",
+   "quotes": [
+    {
+     "text": "The standard deviation of self-consistency is \u22640.5 for all tasks and is thus omitted in the table.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9074ac62dc9640eabcda58009d538e03",
+   "parent_id": "d6432d03bf774bc4ba2a5e9c8123b0f2",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which exact multi-path accuracies are shown for MultiArith and AQuA?",
+   "answer": "For the multi-path setting, the paper reports UL2-20B at 1 vs 40 sampled paths: MultiArith 9.5\u00b11.2 to 14.7\u00b10.3, and AQuA 19.7\u00b12.5 to 26.9\u00b10.5. It also summarizes the trend that higher numbers of sampled reasoning paths consistently improve accuracy.",
+   "quotes": [
+    {
+     "text": "Self-consistency using sampling\n9.5 \u00b1 1.2\n11.3 \u00b1 1.2 12.3 \u00b1 0.8 13.7 \u00b1 0.9 14.7 \u00b1 0.3",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "Self-consistency using sampling\n19.7 \u00b1 2.5 24.9 \u00b1 2.6 25.3 \u00b1 1.8 26.7 \u00b1 1.0 26.9 \u00b1 0.5",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4320fa1192db409180fb7be3431210a7",
+   "parent_id": "d6432d03bf774bc4ba2a5e9c8123b0f2",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why does the paper say adding more paths helps reasoning?",
+   "answer": "Adding more paths helps because correct reasoning processes tend to reach the same final answer even when the reasoning steps differ, while incorrect paths are less likely to agree. By sampling diverse paths and taking the most consistent answer, the method uses this agreement as a signal of correctness. The paper also says that higher numbers of sampled paths consistently improve accuracy, emphasizing the value of reasoning-path diversity.",
+   "quotes": [
+    {
+     "text": "correct reasoning processes, even if they are diverse, tend to have greater agreement in their \ufb01nal answer than incorrect processes.",
+     "page": 2,
+     "verified": true
+    },
+    {
+     "text": "sampling a higher number (e.g., 40) of reasoning paths leads to a consistently better performance, further emphasizing the importance of introducing diversity in the reasoning paths.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "f7e77f957bda48f994f2595c8a27794a",
+   "parent_id": "d6432d03bf774bc4ba2a5e9c8123b0f2",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "At what sampled-path counts do the main curves begin to saturate?",
+   "answer": "The paper does not give a single exact saturation point, but it says performance improves as more paths are sampled and that most gains appear quickly. In the conclusion, it recommends trying 5 or 10 paths as a starting point because \u201cperformance saturates quickly.\u201d The plotted curves use 1, 5, 10, 20, and 40 paths; visually, the main gains are already largely in place by around 10\u201320 paths, with smaller improvements afterward.",
+   "quotes": [
+    {
+     "text": "people can try a small number of paths (e.g., 5 or 10) as a starting point to realize most of the gains while not incurring too much cost, as in most cases the performance saturates quickly",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "we plot the accuracy (mean and standard deviation over 10 runs) with respect to varying numbers of sampled paths (1, 5, 10, 20, 40)",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "e93e25b63ec34e7492ee1e43e38e1cf4",
+   "parent_id": "e7c2e238e5cf42ff8bb8a967dfa09715",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which Table 2 task shows the largest gain for LaMDA-137B?",
+   "answer": "For LaMDA-137B in Table 2, MultiArith shows the largest gain: 51.8 to 75.7, a +23.9 absolute improvement. The next biggest gains are GSM8K (+10.6), SVAMP (+14.4), ASDiv (+9.2), AddSub (+10.6), and AQuA (+9.1), so MultiArith is the largest.",
+   "quotes": [
+    {
+     "text": "LaMDA-137B\nCoT-prompting 52.9\n51.8\n49.0\n17.7\n38.9\n17.1\nSelf-consistency 63.5 (+10.6) 75.7 (+23.9) 58.2 (+9.2) 26.8 (+9.1)\n53.3 (+14.4) 27.7 (+10.6)",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Table 2: Arithmetic reasoning accuracy by self-consistency compared to chain-of-thought prompting",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "6364f524a18b40749167fe09daa79c55",
+   "parent_id": "e7c2e238e5cf42ff8bb8a967dfa09715",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What exact OOD symbolic setting is used for last-letter and coinflip?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fb0fe79820b14ee2a3fb78b0ce193f9d",
+   "parent_id": "e7c2e238e5cf42ff8bb8a967dfa09715",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How many reasoning paths were sampled for the main reported results?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  }
+ ]
+}

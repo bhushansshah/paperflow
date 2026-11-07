@@ -11,11 +11,15 @@ import {
   type NodeChange,
 } from './api'
 import { useDialogs } from './components/Dialog'
-import { GraphUiContext, type GraphUi } from './graph/context'
+import { PdfPanel, type PdfTarget } from './components/PdfPanel'
+import { GraphUiContext, isCard, type GraphUi } from './graph/context'
+import { PaperEdgeShapeUtil } from './graph/EdgeShape'
 import { PaperNodeShapeUtil } from './graph/PaperNodeShape'
-import { guardGraphShapes, syncGraph } from './graph/sync'
+import {
+  guardGraphShapes, nodeShapeId, rerouteOnMove, syncGraph, type LayoutMemory, type LayoutMode,
+} from './graph/sync'
 
-const shapeUtils = [PaperNodeShapeUtil]
+const shapeUtils = [PaperNodeShapeUtil, PaperEdgeShapeUtil]
 
 const PAPER_TYPES: Record<string, { label: string; hint: string }> = {
   method: { label: 'Method', hint: 'Proposes a new method, technique, model or system' },
@@ -38,8 +42,9 @@ export default function App() {
   const [heights, setHeights] = useState<Map<string, number>>(new Map())
   const [busy, setBusy] = useState<string | null>(null)
   const [toasts, setToasts] = useState<Toast[]>([])
-  const [pdfPage, setPdfPage] = useState<number | null>(null)
-  const [autoLayout, setAutoLayout] = useState(() => readPref('autoLayout', true))
+  const [pdfTarget, setPdfTarget] = useState<PdfTarget | null>(null)
+  const [layoutMode, setLayoutMode] = useState<LayoutMode>(readLayoutPref)
+  const layoutMemory = useRef<LayoutMemory>({ graphId: null, lanes: null, mind: null })
   const [editor, setEditor] = useState<Editor | null>(null)
   const fittedGraph = useRef<string | null>(null)
 
@@ -87,7 +92,7 @@ export default function App() {
   const openGraph = useCallback(
     async (id: string | null) => {
       setUrlGraph(id)
-      setPdfPage(null)
+      setPdfTarget(null)
       if (!id) {
         setGraph(null)
         return
@@ -122,20 +127,31 @@ export default function App() {
 
   useEffect(() => {
     if (!editor || !graph) return
-    syncGraph(editor, graph.nodes, heights, autoLayout)
+    if (layoutMemory.current.graphId !== graph.id) layoutMemory.current = { graphId: graph.id, lanes: null, mind: null }
+    syncGraph(editor, graph.nodes, heights, layoutMode, layoutMemory.current)
     // Fit the view once per graph, after every box has reported its height and the
     // heights have stopped changing (fonts and text wrapping settle over a few frames).
-    if (fittedGraph.current === graph.id || !graph.nodes.every((n) => heights.has(n.id))) return
+    if (fittedGraph.current === graph.id || !graph.nodes.filter(isCard).every((n) => heights.has(n.id))) return
     const graphId = graph.id
     const timer = setTimeout(() => {
       fittedGraph.current = graphId
       editor.zoomToFit({ animation: { duration: 250 } })
     }, 300)
     return () => clearTimeout(timer)
-  }, [editor, graph, heights, autoLayout])
+  }, [editor, graph, heights, layoutMode])
 
+  // Manual mode: arrange everything as a mind map once; the user's later moves are kept.
   const tidyUp = () => {
-    if (editor && graph) syncGraph(editor, graph.nodes, heights, true)
+    if (!editor || !graph) return
+    layoutMemory.current = { graphId: graph.id, lanes: null, mind: null }
+    syncGraph(editor, graph.nodes, heights, 'mindmap', layoutMemory.current)
+    layoutMemory.current.mind = null
+  }
+
+  const changeLayout = (mode: LayoutMode) => {
+    layoutMemory.current = { graphId: graph?.id ?? null, lanes: null, mind: null } // start the new layout fresh
+    setLayoutMode(mode)
+    writeLayoutPref(mode)
   }
 
   // --- graph creation -------------------------------------------------------------
@@ -143,9 +159,9 @@ export default function App() {
   const answerSeeds = useCallback(
     (g: Graph) => {
       const seeds = g.nodes.filter((n) => n.origin === 'template' && n.status === 'suggested')
-      return Promise.all(seeds.map((n) => withPending(n.id, 'Answering…', () => api.answer(n.id))))
+      return Promise.all(seeds.map((n) => withPending(n.id, 'Answering…', () => api.answer(n.id, model || undefined))))
     },
-    [withPending],
+    [withPending, model],
   )
 
   const chooseType = useCallback(
@@ -157,7 +173,7 @@ export default function App() {
       })
       if (!choice) return null
       try {
-        const started = await api.startGraph(g.id, choice)
+        const started = await api.startGraph(g.id, choice, model || undefined)
         setGraph(started)
         return started
       } catch (err) {
@@ -165,7 +181,7 @@ export default function App() {
         return null
       }
     },
-    [dialogs, toast],
+    [dialogs, toast, model],
   )
 
   const onUpload = async (file: File) => {
@@ -176,7 +192,7 @@ export default function App() {
       let g: Graph | null = await api.createGraph(paper.id, model || undefined)
       setGraph(g)
       setUrlGraph(g.id)
-      setPdfPage(null)
+      setPdfTarget(null)
       setBusy(null)
       if (!g.selected_type) g = await chooseType(g)
       refreshGraphList()
@@ -251,25 +267,15 @@ export default function App() {
       const below = descendants(node.id)
       switch (action) {
         case 'answer':
-          if (await confirmReplace(node, below)) await withPending(node.id, 'Answering…', () => api.answer(node.id))
+          if (await confirmReplace(node, below)) await withPending(node.id, 'Answering…', () => api.answer(node.id, model || undefined))
           return
         case 'regenerate':
           if (await confirmReplace(node, below))
-            await withPending(node.id, 'Regenerating…', () => api.answer(node.id, true))
+            await withPending(node.id, 'Regenerating…', () => api.answer(node.id, model || undefined, true))
           return
         case 'followups':
-          await withPending(node.id, 'Suggesting follow-ups…', () => api.followups(node.id))
+          await withPending(node.id, 'Suggesting follow-ups…', () => api.followups(node.id, model || undefined))
           return
-        case 'ask': {
-          const question = await dialogs.prompt({
-            title: 'Ask your own question',
-            message: <>It will be added under “{node.question}” and answered from the paper.</>,
-            placeholder: 'e.g. Did they only evaluate on AgentDojo?',
-            confirmLabel: 'Ask',
-          })
-          if (question) await withPending(node.id, 'Answering your question…', () => api.ask(node.id, question))
-          return
-        }
         case 'edit': {
           const question = await dialogs.prompt({
             title: 'Edit question',
@@ -299,7 +305,7 @@ export default function App() {
         }
       }
     },
-    [applyChange, confirmReplace, descendants, dialogs, toast, withPending],
+    [applyChange, confirmReplace, descendants, dialogs, model, toast, withPending],
   )
 
   const reportHeight = useCallback((nodeId: string, height: number) => {
@@ -309,18 +315,27 @@ export default function App() {
 
   const ui: GraphUi = useMemo(() => {
     const nodes = new Map((graph?.nodes ?? []).map((n) => [n.id, n]))
-    const counts = new Map<string, number>()
-    for (const n of graph?.nodes ?? []) if (n.parent_id) counts.set(n.parent_id, (counts.get(n.parent_id) ?? 0) + 1)
+    const kids = new Map<string, GraphNode[]>()
+    for (const n of graph?.nodes ?? []) if (n.parent_id) kids.set(n.parent_id, [...(kids.get(n.parent_id) ?? []), n])
+    for (const list of kids.values()) list.sort((a, b) => a.position - b.position)
     return {
       nodes,
       headline: graph?.headline ?? null,
-      childCount: (id) => counts.get(id) ?? 0,
+      childrenOf: (id) => kids.get(id) ?? [],
       pending,
       runAction: (node, action) => void runAction(node, action),
-      openPdfPage: setPdfPage,
+      askQuestion: (parent, question) =>
+        void withPending(parent.id, 'Answering your question…', () => api.ask(parent.id, question, model || undefined)),
+      openQuote: (q) => setPdfTarget({ page: q.page, text: q.text, key: Date.now() }),
+      focusNode: (id) => {
+        const shape = editor?.getShape(nodeShapeId(id))
+        if (!editor || !shape) return
+        editor.select(shape.id)
+        editor.zoomToSelection({ animation: { duration: 300 } })
+      },
       reportHeight,
     }
-  }, [graph, pending, runAction, reportHeight])
+  }, [graph, pending, runAction, reportHeight, withPending, model, editor])
 
   // --- render ---------------------------------------------------------------------------
 
@@ -358,13 +373,16 @@ export default function App() {
           />
         </label>
 
-        <select value={model} onChange={(e) => setModel(e.target.value)} title="Model for new graphs">
-          {models.map((m) => (
-            <option key={m.alias} value={m.alias} disabled={!m.available}>
-              {m.alias}{m.is_default ? ' (default)' : ''}{m.available ? '' : ' (no API key)'}
-            </option>
-          ))}
-        </select>
+        <label className="model-picker" title="Used for every model call you trigger from now on, in new and existing graphs.">
+          <span className="model-picker-label">Model</span>
+          <select value={model} onChange={(e) => setModel(e.target.value)}>
+            {models.map((m) => (
+              <option key={m.alias} value={m.alias} disabled={!m.available}>
+                {m.alias}{m.is_default ? ' (default)' : ''}{m.available ? '' : ' (no API key)'}
+              </option>
+            ))}
+          </select>
+        </label>
 
         {busy && <span className="busy">{busy}</span>}
 
@@ -375,23 +393,22 @@ export default function App() {
             {!graph.selected_type && (
               <button className="btn btn-primary" onClick={() => void onChooseTypeLater()}>Choose paper type</button>
             )}
-            <span className="usage" title={`${graph.usage.input_tokens.toLocaleString()} input tokens (${graph.usage.cached_input_tokens.toLocaleString()} cached), ${graph.usage.output_tokens.toLocaleString()} output tokens`}>
-              {graph.model_alias} · {graph.usage.calls} calls · ${graph.usage.cost_usd.toFixed(4)}
+            <span className="usage" title={`Total for this graph, across all models used. Created with ${graph.model_alias}. ${graph.usage.input_tokens.toLocaleString()} input tokens (${graph.usage.cached_input_tokens.toLocaleString()} cached), ${graph.usage.output_tokens.toLocaleString()} output tokens`}>
+              {graph.usage.calls} calls · ${graph.usage.cost_usd.toFixed(4)}
             </span>
-            <label className="toggle" title="Re-arrange the tree automatically whenever it changes">
-              <input
-                type="checkbox"
-                checked={autoLayout}
-                onChange={(e) => {
-                  setAutoLayout(e.target.checked)
-                  writePref('autoLayout', e.target.checked)
-                }}
-              />
-              Auto-layout
+            <label className="model-picker" title={LAYOUTS[layoutMode].hint}>
+              <span className="model-picker-label">Layout</span>
+              <select value={layoutMode} onChange={(e) => changeLayout(e.target.value as LayoutMode)}>
+                {(Object.keys(LAYOUTS) as LayoutMode[]).map((m) => (
+                  <option key={m} value={m} title={LAYOUTS[m].hint}>{LAYOUTS[m].label}</option>
+                ))}
+              </select>
             </label>
-            {!autoLayout && <button className="btn" onClick={tidyUp}>Tidy up</button>}
-            <button className="btn" onClick={() => setPdfPage((p) => (p === null ? 1 : null))}>
-              {pdfPage === null ? 'Show paper' : 'Hide paper'}
+            {layoutMode === 'manual' && (
+              <button className="btn" onClick={tidyUp} title="Arrange all cards as a mind map once">Tidy up</button>
+            )}
+            <button className="btn" onClick={() => setPdfTarget((t) => (t === null ? { page: 1, key: Date.now() } : null))}>
+              {pdfTarget === null ? 'Show paper' : 'Hide paper'}
             </button>
             <button className="btn btn-danger" onClick={() => void onDeleteGraph()}>Delete graph</button>
           </>
@@ -412,8 +429,10 @@ export default function App() {
                   const unguard = guardGraphShapes(ed, () =>
                     toast('Question boxes are removed with their Delete button, so the graph stays in sync.'),
                   )
+                  const unroute = rerouteOnMove(ed)
                   return () => {
                     unguard()
+                    unroute()
                     setEditor(null)
                   }
                 }}
@@ -424,17 +443,13 @@ export default function App() {
           )}
         </main>
 
-        {graph && pdfPage !== null && (
+        {graph && pdfTarget !== null && (
           <aside className="pdf-panel">
             <div className="pdf-header">
-              <span>{graph.paper.title ?? graph.paper.filename} · page {pdfPage}</span>
-              <button className="btn btn-small" onClick={() => setPdfPage(null)}>Close</button>
+              <span>{graph.paper.title ?? graph.paper.filename} · page {pdfTarget.page}</span>
+              <button className="btn btn-small" onClick={() => setPdfTarget(null)}>Close</button>
             </div>
-            <iframe
-              key={`${graph.paper.id}-${pdfPage}`}
-              title="Paper"
-              src={`${api.pdfUrl(graph.paper.id)}#page=${pdfPage}`}
-            />
+            <PdfPanel url={api.pdfUrl(graph.paper.id)} target={pdfTarget} />
           </aside>
         )}
       </div>
@@ -482,18 +497,34 @@ function setUrlGraph(id: string | null) {
   window.history.replaceState(null, '', url)
 }
 
-function readPref(key: string, fallback: boolean): boolean {
-  try {
-    const v = localStorage.getItem(`paperflow.${key}`)
-    return v === null ? fallback : v === 'true'
-  } catch {
-    return fallback
-  }
+const LAYOUTS: Record<LayoutMode, { label: string; hint: string }> = {
+  mindmap: {
+    label: 'Mind map',
+    hint: 'Cards grow outward from the main card: left cards to the left or below, right cards to the right or below, centre cards below. Families stay apart and arrows never cross or hide behind cards.',
+  },
+  lanes: {
+    label: 'Lanes',
+    hint: 'Each starting question gets its own lane; follow-ups sit indented below their question. A tall lane opens a second column.',
+  },
+  tree: { label: 'Tree', hint: 'Re-arrange the whole tree after every change (boxes may move).' },
+  manual: { label: 'Manual', hint: 'New boxes appear next to their parent; nothing else moves. Arrange boxes yourself.' },
 }
 
-function writePref(key: string, value: boolean) {
+function readLayoutPref(): LayoutMode {
   try {
-    localStorage.setItem(`paperflow.${key}`, String(value))
+    const v = localStorage.getItem('paperflow.layout')
+    if (v === 'mindmap' || v === 'lanes' || v === 'tree' || v === 'manual') return v
+    // Earlier versions had an on/off "Auto-layout" checkbox.
+    if (localStorage.getItem('paperflow.autoLayout') === 'false') return 'manual'
+  } catch {
+    // storage unavailable: use the default
+  }
+  return 'mindmap'
+}
+
+function writeLayoutPref(mode: LayoutMode) {
+  try {
+    localStorage.setItem('paperflow.layout', mode)
   } catch {
     // storage unavailable; the preference just won't persist
   }

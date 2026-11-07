@@ -6,10 +6,12 @@ import type { GraphNode, NodeAction } from '../api'
 export interface GraphUi {
   nodes: Map<string, GraphNode>
   headline: string | null // one-sentence summary of the paper, shown on the root box
-  childCount: (nodeId: string) => number
+  childrenOf: (nodeId: string) => GraphNode[] // in question order
   pending: Map<string, string> // nodeId -> what is running ("Answering…")
   runAction: (node: GraphNode, action: NodeAction) => void
-  openPdfPage: (page: number) => void
+  askQuestion: (parent: GraphNode, question: string) => void
+  openQuote: (quote: { page: number; text?: string }) => void
+  focusNode: (nodeId: string) => void // pan the canvas to a card
   reportHeight: (nodeId: string, height: number) => void
 }
 
@@ -20,3 +22,9 @@ export function useGraphUi(): GraphUi {
   if (!ui) throw new Error('GraphUiContext missing')
   return ui
 }
+
+/** A question gets its own card once it has an answer; until then it is a dot in its parent's card. */
+export const isCard = (n: GraphNode) => n.origin === 'root' || n.answer !== null
+
+/** The children shown as follow-up dots: suggested questions (seeds, LLM follow-ups) and unanswered ones. */
+export const isDot = (n: GraphNode) => n.origin === 'template' || n.origin === 'llm' || n.answer === null

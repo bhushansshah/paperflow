@@ -16,3 +16,9 @@ node_modules/
 dist/
 
 .DS_Store
+
+# Experiment D1: regenerable outputs (rebuild with frontend/scripts/d1-*.mjs)
+experiments/d1/figures/
+experiments/d1/results/*/
+experiments/d1/results/replay_events.csv
+experiments/d1/results/final_positions.json

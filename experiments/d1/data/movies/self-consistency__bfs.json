@@ -1,0 +1,304 @@
+{
+ "graph": "self-consistency",
+ "graph_id": "5d6655e715354b9da3426663ba1f0cc3",
+ "policy": "bfs",
+ "seed": 0,
+ "events": [
+  {
+   "type": "appear",
+   "ids": [
+    "0b6654e4f408494cbaf01fec31e6dff7"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "0b6654e4f408494cbaf01fec31e6dff7"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "b16548958eda4dd9947b54ee07d2c643",
+    "bb7824864d0d4b1d8b12685486bf778f",
+    "d48981b9fc7643e89117939c3bf5bd64",
+    "48c2af41a5c84915bd4126286d25e240",
+    "cce8d76823cf4b76beceb3bf5f5051d9",
+    "4ec21c4a70a44425a0e100a19b2f04dc"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "b16548958eda4dd9947b54ee07d2c643"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "bb7824864d0d4b1d8b12685486bf778f"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "d48981b9fc7643e89117939c3bf5bd64"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "48c2af41a5c84915bd4126286d25e240"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "cce8d76823cf4b76beceb3bf5f5051d9"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "4ec21c4a70a44425a0e100a19b2f04dc"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "2ea03f058a5a40b1a44e2fe021cadd39",
+    "a5ab25cb87dc4057afd5548ac2d00fc8",
+    "434a207a43904816a913cc587b10be15"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "a5ab25cb87dc4057afd5548ac2d00fc8"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "434a207a43904816a913cc587b10be15"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "341a6a1ab2904bc7a8fa9caf398388d0",
+    "a43268da276048d58790409c7b34b46d",
+    "9f87ec9e95ad4914b081cc46a9ab8bcd"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "341a6a1ab2904bc7a8fa9caf398388d0"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "9f87ec9e95ad4914b081cc46a9ab8bcd"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "c7a9bcb821d94dcfb510569bbe9f21e3"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "c7a9bcb821d94dcfb510569bbe9f21e3"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "27a4ec74879149f2945167f194f0e2d5"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "27a4ec74879149f2945167f194f0e2d5"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "43caf52c615a4c0ebd84b571e0d40094",
+    "bf8d57091834489b8c3751b5288aa264",
+    "e7c2e238e5cf42ff8bb8a967dfa09715"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "d6432d03bf774bc4ba2a5e9c8123b0f2"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "d6432d03bf774bc4ba2a5e9c8123b0f2"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "43caf52c615a4c0ebd84b571e0d40094"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "e7c2e238e5cf42ff8bb8a967dfa09715"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "c241973fc20747d8812121e9a66f6409",
+    "efb7685d56884b6f91003bf0acbaff46",
+    "ebfdee59f70543fdbde7e7473802e2a2"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "efb7685d56884b6f91003bf0acbaff46"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "ebfdee59f70543fdbde7e7473802e2a2"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "7eba066cca6d4cd093df2d53a8cf42e0",
+    "1d629515b73a4791b179ed9d202e6db2",
+    "8638461db62a4cacbeebf80e3fae7095"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "94c585b0403c45be804c0bb67c727c00",
+    "0fbae7a1878744aea0726418945c6818",
+    "fec26c89677b40719c15e75a97d0b06a"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "fec26c89677b40719c15e75a97d0b06a"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "c2f8032b26c945beb0915bc2f22c6855",
+    "87cc9ff318864d2a95b15837534810d2",
+    "0114f0b50ccb4abc9e6eb7695fa1b97d"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "87cc9ff318864d2a95b15837534810d2"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "0114f0b50ccb4abc9e6eb7695fa1b97d"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "e93e25b63ec34e7492ee1e43e38e1cf4",
+    "6364f524a18b40749167fe09daa79c55",
+    "fb0fe79820b14ee2a3fb78b0ce193f9d"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "e93e25b63ec34e7492ee1e43e38e1cf4"
+   ],
+   "t": null
+  },
+  {
+   "type": "appear",
+   "ids": [
+    "9074ac62dc9640eabcda58009d538e03",
+    "4320fa1192db409180fb7be3431210a7",
+    "f7e77f957bda48f994f2595c8a27794a"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "9074ac62dc9640eabcda58009d538e03"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "4320fa1192db409180fb7be3431210a7"
+   ],
+   "t": null
+  },
+  {
+   "type": "answer",
+   "ids": [
+    "f7e77f957bda48f994f2595c8a27794a"
+   ],
+   "t": null
+  }
+ ]
+}

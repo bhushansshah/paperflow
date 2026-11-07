@@ -1,0 +1,1778 @@
+{
+ "graph_id": "d79ab5bfc55b4deaa5f4b51c362fd6d9",
+ "slug": "vit",
+ "paper_title": "AN IMAGE IS WORTH 16X16 WORDS: TRANSFORMERS FOR IMAGE RECOGNITION AT SCALE",
+ "paper_type": "method",
+ "headline": "The paper introduces Vision Transformer (ViT), applying a pure Transformer directly to image patches for classification.",
+ "model": "or-deepseek-flash",
+ "max_depth": 6,
+ "nodes": [
+  {
+   "id": "c7b341545a984694a636bd563a8fb922",
+   "parent_id": null,
+   "depth": 0,
+   "position": 0,
+   "origin": "root",
+   "status": "answered",
+   "question": "What is this paper doing?",
+   "answer": "Prior vision systems rely on CNNs or combine attention with convolutional structure. The authors instead split images into fixed-size patches, linearly embed them, add position embeddings, and feed the sequence to a standard Transformer encoder with a [class] token. Trained on mid-sized data, ViT underperforms ResNets due to weaker inductive bias, but large-scale pre-training (ImageNet-21k or JFT-300M) reverses this: ViT-H/14 reaches 88.55% ImageNet, 90.72% ImageNet-ReaL, 94.55% CIFAR-100, and 77.63% on VTAB's 19 tasks, beating or matching state-of-the-art CNNs while using far less pre-training compute (2.5k vs 9.9k TPUv3-core-days).",
+   "quotes": [
+    {
+     "text": "We show that this reliance on CNNs is not necessary and a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "the best model reaches the accuracy of 88.55% on ImageNet, 90.72% on ImageNet-ReaL, 94.55% on CIFAR-100, and 77.63% on the VTAB suite of 19 tasks.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "edit"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9695120469504266b2a7f5a758fcda80",
+   "parent_id": "c7b341545a984694a636bd563a8fb922",
+   "depth": 1,
+   "position": 0,
+   "origin": "template",
+   "status": "answered",
+   "question": "What problem does this paper address, and why does it matter?",
+   "answer": "The paper targets the gap that Transformers, the de-facto standard in NLP, have limited vision applications: attention is either combined with CNNs or replaces parts of them while keeping convolutional structure, and naive pixel-level self-attention is quadratic in pixel count and so does not scale to realistic input sizes. It matters because a pure Transformer on image patches could reuse scalable NLP architectures and their efficient implementations almost out of the box, letting vision benefit from the same scaling that keeps improving language models.",
+   "quotes": [
+    {
+     "text": "While the Transformer architecture has become the de-facto standard for natural language processing tasks, its applications to computer vision remain limited. In vision, attention is either applied in conjunction with convolutional networks, or used to replace certain components of convolutional networks while keeping their overall structure in place.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "Naive application of self-attention to images would require that each pixel attends to every other pixel. With quadratic cost in the number of pixels, this does not scale to realistic input sizes.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "3397f0e594bd43e9bd3ebe94ba09300e",
+   "parent_id": "c7b341545a984694a636bd563a8fb922",
+   "depth": 1,
+   "position": 1,
+   "origin": "template",
+   "status": "answered",
+   "question": "What is the core idea of the proposed approach?",
+   "answer": "Reshape a 2D image x \u2208 R^(H\u00d7W\u00d7C) into a sequence of flattened patches x_p \u2208 R^(N\u00d7(P\u00b2\u00b7C)), where N = HW/P\u00b2 is the effective input sequence length. Each patch is linearly projected to the Transformer's constant latent dimension D (patch embeddings); a learnable [class] token is prepended and learnable 1D position embeddings are added. This sequence feeds a standard Transformer encoder of L alternating multi-head self-attention and MLP blocks (LayerNorm before each block, residual connections after), and the [class] token's final state y = LN(z_L^0) is the image representation for a classification head. Design follows Vaswani et al. as closely as possible, with patch extraction (and position-embedding interpolation for higher resolution) the only injected 2D inductive bias.",
+   "quotes": [
+    {
+     "text": "To do so, we split an image into patches and provide the sequence of linear embeddings of these patches as an input to a Transformer. Image patches are treated the same way as tokens (words) in an NLP application.",
+     "page": 1,
+     "verified": true
+    },
+    {
+     "text": "In model design we follow the original Transformer (Vaswani et al., 2017) as closely as possible.",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "38be1579542e4c89937821c03896ade5",
+   "parent_id": "c7b341545a984694a636bd563a8fb922",
+   "depth": 1,
+   "position": 2,
+   "origin": "template",
+   "status": "answered",
+   "question": "How does the approach work, step by step?",
+   "answer": "An image x \u2208 R^{H\u00d7W\u00d7C} is reshaped into N = HW/P\u00b2 flattened P\u00b2\u00b7C patches, each linearly projected by trainable E into latent size D \u2014 the patch embeddings. A learnable [class] token is prepended and learnable 1D position embeddings are added. The sequence then passes through a standard Transformer encoder of L blocks, each doing LayerNorm \u2192 multi-head self-attention \u2192 residual, then LayerNorm \u2192 2-layer GELU MLP \u2192 residual. The LayerNormed final [class] state is the image representation y, fed to a classification head (one-hidden-layer MLP at pre-training, single linear layer at fine-tuning). Fine-tuning swaps in a zero-initialized D\u00d7K layer; at higher resolution pre-trained position embeddings are interpolated in 2D.",
+   "quotes": [
+    {
+     "text": "We split an image into fixed-size patches, linearly embed each of them, add position embeddings, and feed the resulting sequence of vectors to a standard Transformer encoder.",
+     "page": 3,
+     "verified": true
+    },
+    {
+     "text": "Similar to BERT\u2019s [class] token, we prepend a learnable embedding to the sequence of embedded patches (z0 0 = xclass), whose state at the output of the Transformer encoder (z0 L) serves as the image representation y (Eq. 4).",
+     "page": 3,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "83aad20399cd45fbb5a6c62e54ccfba1",
+   "parent_id": "c7b341545a984694a636bd563a8fb922",
+   "depth": 1,
+   "position": 3,
+   "origin": "template",
+   "status": "answered",
+   "question": "How was the approach evaluated?",
+   "answer": "Models were pre-trained on ImageNet, ImageNet-21k and JFT-300M, then transferred via fine-tuning (and, for speed, regularized least-squares few-shot linear probes) to ImageNet, ImageNet-ReaL, CIFAR-10/100, Oxford-IIIT Pets, Oxford Flowers-102 and the 19-task VTAB suite with 1,000 training examples per task. Results were compared against BiT-L ResNet152x4 and Noisy Student EfficientNet-L2, with pre-training cost measured in TPUv3-core-days. Additional controlled studies covered pre-training dataset size (random 9M/30M/90M JFT subsets), performance versus compute for ViT, ResNet and hybrid models, ablations on position embeddings and model shape, masked-patch self-supervision, and analyses of attention distance and attention maps.",
+   "quotes": [
+    {
+     "text": "We transfer the models trained on these dataset to several benchmark tasks: ImageNet on the original validation labels and the cleaned-up ReaL labels (Beyer et al., 2020), CIFAR-10/100 (Krizhevsky, 2009), Oxford-IIIT Pets (Parkhi et al., 2012), and Oxford Flowers-102 (Nilsback & Zisserman, 2008).",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "We report results on downstream datasets either through few-shot or \ufb01ne-tuning accuracy.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "99a9d3f896714581a6cdf2a36f32d0cd",
+   "parent_id": "c7b341545a984694a636bd563a8fb922",
+   "depth": 1,
+   "position": 4,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the main results compared to baselines?",
+   "answer": "Against BiT-L (ResNet152x4) and Noisy Student (EfficientNet-L2), ViT-H/14 pre-trained on JFT-300M scores 88.55% ImageNet (BiT-L 87.54, Noisy Student 88.4/88.5), 90.72% ImageNet-ReaL (90.54/90.55), 94.55% CIFAR-100 (93.51), 97.56% Pets (96.62), 99.68% Flowers (99.63), and 77.63% on VTAB (76.29), using 2.5k versus 9.9k and 12.3k TPUv3-core-days. The smaller ViT-L/16 (JFT) beats BiT-L on all tasks at 0.68k core-days; ViT-L/16 on public ImageNet-21k reaches 85.30% ImageNet and could train on an 8-core TPUv3 in ~30 days. ViT-H/14 leads on VTAB Natural and Structured groups, with similar Specialized performance.",
+   "quotes": [
+    {
+     "text": "The smaller ViT-L/16 model pre-trained on JFT-300M outperforms BiT-L (which is pre-trained on the same dataset) on all tasks, while requiring substantially less computational resources to train.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Vision Transformer models pre-trained on the JFT-300M dataset outperform ResNet-based baselines on all datasets, while taking substantially less computational resources to pre-train.",
+     "page": 6,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "458aee28cb274b6d958e3d6b414aa842",
+   "parent_id": "c7b341545a984694a636bd563a8fb922",
+   "depth": 1,
+   "position": 5,
+   "origin": "template",
+   "status": "answered",
+   "question": "What are the limitations?",
+   "answer": "Beyond needing large-scale pre-training (ViT overfits on small datasets like ImageNet, where ViT-Large underperforms ViT-Base), the paper lists open challenges in the conclusion: extending ViT to other vision tasks such as detection and segmentation; closing the gap between self-supervised and supervised pre-training (masked patch prediction gives ViT-B/16 only 79.9% on ImageNet, ~2% above scratch but ~4% behind supervised); and further scaling, since ViT had not saturated in the range tried. The authors also caution that pre-training efficiency comparisons depend on training schedule, optimizer and weight decay, not architecture alone.",
+   "quotes": [
+    {
+     "text": "Another challenge is to continue exploring self-supervised pre-training methods. Our initial experiments show improvement from self-supervised pre-training, but there is still large gap between self-supervised and large-scale supervised pre-training.",
+     "page": 9,
+     "verified": true
+    },
+    {
+     "text": "One is to apply ViT to other computer vision tasks, such as detection and segmentation.",
+     "page": 9,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2a3c43141cc14f568ccf745c12e4205a",
+   "parent_id": "3397f0e594bd43e9bd3ebe94ba09300e",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What are the layer counts, hidden sizes, heads, and parameters of the three ViT sizes?",
+   "answer": "Table 1 lists three variants: ViT-Base has 12 layers, hidden size D=768, MLP size 3072, 12 heads and 86M parameters; ViT-Large has 24 layers, D=1024, MLP 4096, 16 heads and 307M parameters; ViT-Huge has 32 layers, D=1280, MLP 5120, 16 heads and 632M parameters. The Base and Large configurations are adopted directly from BERT, while Huge is added by the authors. Model names also encode patch size, e.g. ViT-L/16 is the Large variant with 16\u00d716 patches; smaller patches are more expensive since sequence length scales inversely with patch size squared.",
+   "quotes": [
+    {
+     "text": "Table 1: Details of Vision Transformer model variants.",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "ViT-Huge\n32\n1280\n5120\n16\n632M",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "bc37e5ab59ee4d588484ee4236076a31",
+   "parent_id": "3397f0e594bd43e9bd3ebe94ba09300e",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What does the MLP block inside each Transformer encoder layer contain?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "f186ca3961f64ec09ff47f7d20159326",
+   "parent_id": "3397f0e594bd43e9bd3ebe94ba09300e",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How does the hybrid architecture form its input sequence from a CNN?",
+   "answer": "Instead of raw image patches, the sequence is built from feature maps of a CNN: the patch embedding projection E from Eq. 1 is applied to patches extracted from a CNN feature map. In the special case used in the experiments, patches have spatial size 1\u00d71, so the input sequence is obtained by flattening the spatial dimensions of the feature map and projecting it to the Transformer dimension, with the [class] embedding and position embeddings added as usual. Concretely, intermediate ResNet50 feature maps are fed in, either from stage 4 or from an extended stage 3 (giving a 4\u00d7 longer sequence).",
+   "quotes": [
+    {
+     "text": "In this hybrid model, the patch embedding projection E (Eq. 1) is applied to patches extracted from a CNN feature map. As a special case, the patches can have spatial size 1x1, which means that the input sequence is obtained by simply flattening the spatial dimensions of the feature map and projecting to the Transformer dimension.",
+     "page": 4,
+     "verified": true
+    },
+    {
+     "text": "For the hybrids, we feed the intermediate feature maps into ViT with patch size of one \u201cpixel\u201d. To experiment with different sequence lengths, we either (i) take the output of stage 4 of a regular ResNet50 or (ii) remove stage 4, place the same number of layers in stage 3 (keeping the total number of layers), and take the output of this extended stage 3.",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1235890595e74693892e05121610d2d6",
+   "parent_id": "3397f0e594bd43e9bd3ebe94ba09300e",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "Why does ViT have less image-specific inductive bias than CNNs, and why does that matter?",
+   "answer": "In CNNs, locality, 2D neighborhood structure, and translation equivariance are baked into every layer; in ViT only the MLP layers are local and translationally equivariant while self-attention is global, and position embeddings at initialization carry no 2D information, so spatial relations must be learned from scratch. This matters because such biases help on small data: trained on ImageNet alone without strong regularization, ViT lands a few points below comparable ResNets and ViT-Large underperforms ViT-Base. But with 14M\u2013300M pre-training images, large-scale training trumps inductive bias: ViT-B/32 beats ResNet50 on 90M+ JFT subsets and ViT overtakes BiT.",
+   "quotes": [
+    {
+     "text": "Transformers lack some of the inductive biases inherent to CNNs, such as translation equivariance and locality, and therefore do not generalize well when trained on insuf\ufb01cient amounts of data.",
+     "page": 1,
+     "verified": false
+    },
+    {
+     "text": "We find that large scale training trumps inductive bias.",
+     "page": 2,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4f98c27716c2418c8c7f5bb65acc625c",
+   "parent_id": "458aee28cb274b6d958e3d6b414aa842",
+   "depth": 2,
+   "position": 0,
+   "origin": "user",
+   "status": "answered",
+   "question": "How does the masked patch prediction self-supervision objective work?",
+   "answer": "The paper corrupts 50% of patch embeddings: 80% of the corrupted ones are replaced by a learnable [mask] embedding, 10% by a random other patch embedding, and 10% left as is (mimicking BERT's setup). The model then predicts the 3-bit mean color (512 colors total) of each corrupted patch from its patch representation. Training used 1M steps (~14 epochs), batch size 4096 on JFT, Adam with base LR 2e-4, 10k-step warmup and cosine decay. Alternatives \u2014 predicting a 4x4 downsized 3-bit-color version, L2 regression on the full patch, and a 15% corruption rate \u2014 worked too, but 3-bit mean color with 50% corruption gave the best few-shot results.",
+   "quotes": [
+    {
+     "text": "To do so we corrupt 50% of patch embeddings by either replacing their embeddings with a learnable [mask] embedding (80%), a random other patch embedding (10%) or just keeping them as is (10%). This setup is very similar to the one used for language by Devlin et al. (2019). Finally, we predict the 3-bit, mean color (i.e., 512 colors in total) of every corrupted patch using their respective patch representations.",
+     "page": 14,
+     "verified": true
+    },
+    {
+     "text": "As prediction targets for pretraining we tried the following settings: 1) predicting only the mean, 3bit color (i.e., 1 prediction of 512 colors), 2) predicting a 4 \u00d7 4 downsized version of the 16 \u00d7 16 patch with 3bit colors in parallel (i.e., 16 predictions of 512 colors), 3) regression on the full patch using L2 (i.e., 256 regressions on the 3 RGB channels).",
+     "page": 14,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "5eec80bead884a4587d9000cf109452c",
+   "parent_id": "83aad20399cd45fbb5a6c62e54ccfba1",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What ImageNet accuracy did self-supervised ViT-B/16 reach, and how far behind supervised pre-training?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "50932677b9364a0b89aed21203eb8b71",
+   "parent_id": "83aad20399cd45fbb5a6c62e54ccfba1",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "On 9M versus 90M JFT subsets, how did ViT and ResNet few-shot accuracy compare?",
+   "answer": "ViT loses on the small subset and wins on the large one. ViT-B/32 is slightly faster than ResNet50 but performs much worse on the 9M subset and better on the 90M+ subsets; the same holds for ResNet152x2 versus ViT-L/16. More generally, ViT overfits more than ResNets of comparable computational cost on smaller datasets, while ResNets perform better with smaller pre-training data but plateau sooner, so ViT overtakes them as the pre-training set grows. These are linear few-shot ImageNet accuracies measured on random JFT subsets (9M, 30M, 90M, full 300M) with identical hyperparameters and early stopping.",
+   "quotes": [
+    {
+     "text": "For example, ViT-B/32 is slightly faster than ResNet50; it performs much worse on the 9M subset, but better on 90M+ subsets. The same is true for ResNet152x2 and ViT-L/16.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "ResNets perform better with smaller pre-training datasets but plateau sooner than ViT, which performs better with larger pre-training.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "1e6df2274ce64e6a812e8ea4ea3cf621",
+   "parent_id": "83aad20399cd45fbb5a6c62e54ccfba1",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which positional embedding scheme scored highest in the ViT-B/16 ImageNet 5-shot ablation?",
+   "answer": "Table 8 (ViT-B/16, ImageNet 5-shot linear) reports 1-dimensional positional embeddings applied at the start of every layer and shared between layers at 0.64292, the top value, narrowly ahead of the default 1-D stem setting (0.64206) and 2-D at every layer (0.64046). Relative positional embeddings reached 0.64032. All positional variants far exceeded no positional embedding (0.61382), but the paper stresses there is little to no difference between the different ways of encoding position, and that the similarity pattern learned depends on training hyperparameters.",
+   "quotes": [
+    {
+     "text": "while there is a large gap between the performances of the model with no positional embedding and models with positional embedding, there is little to no difference between different ways of encoding positional information.",
+     "page": 18,
+     "verified": true
+    },
+    {
+     "text": "1-dimensional positional embedding: Considering the inputs as a sequence of patches in the raster order (default across all other experiments in this paper).",
+     "page": 17,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "4755a981707e476084c7881afe233508",
+   "parent_id": "83aad20399cd45fbb5a6c62e54ccfba1",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "What do the attention-distance analyses reveal about what ViT learns?",
+   "answer": "Attention distance \u2014 the average image-space distance over which attention weights integrate information, analogous to CNN receptive-field size \u2014 varies widely across heads in the lowest layers: some heads already attend to most of the image, while others stay small and near the query location. This highly localized early attention is less pronounced in hybrid R50+ViT models, suggesting it serves a role similar to early convolutional layers. Attention distance grows with depth, and in the second half of the network most heads attend widely across tokens. Globally, the model attends to image regions semantically relevant for classification.",
+   "quotes": [
+    {
+     "text": "We find that some heads attend to most of the image already in the lowest layers, showing that the ability to integrate information globally is indeed used by the model.",
+     "page": 8,
+     "verified": true
+    },
+    {
+     "text": "As depth increases, attention distance increases for all heads. In the second half of the network, most heads attend widely across tokens.",
+     "page": 20,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "bd0fbc399ca54fb0bfe3f026db0e9056",
+   "parent_id": "99a9d3f896714581a6cdf2a36f32d0cd",
+   "depth": 2,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What ObjectNet top-1 accuracy did ViT-H/14 achieve?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "48c53d7edb5048dc8b69d1ad01173c9d",
+   "parent_id": "99a9d3f896714581a6cdf2a36f32d0cd",
+   "depth": 2,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "At what resolutions were ViT-L/16 and ViT-H/14 fine-tuned on ImageNet?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "65870d89aec54e0f9cb11d04ace184b2",
+   "parent_id": "99a9d3f896714581a6cdf2a36f32d0cd",
+   "depth": 2,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Were reported benchmark accuracies averaged over multiple fine-tuning runs?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "7d7382b2c6cc47e79336a05fe6ea892e",
+   "parent_id": "99a9d3f896714581a6cdf2a36f32d0cd",
+   "depth": 2,
+   "position": 3,
+   "origin": "user",
+   "status": "answered",
+   "question": "How do hybrid CNN+ViT models compare with pure ViT at different compute budgets?",
+   "answer": "Hybrids (R50 + ViT, where ViT ingests ResNet feature maps with 1x1 \"patches\") help only at low compute: they slightly outperform pure ViT at small pre-training budgets, but this advantage disappears as models grow, so pure ViT wins on the performance/compute trade-off overall. ViT uses roughly 2-4x less compute than ResNets for equal performance (average over 5 datasets). Detailed JFT numbers show the convergence, e.g. R50x1+ViT-L/16 for 14 epochs scores 87.12% ImageNet at 1668 exaFLOPs, the same 87.12% as ViT-L/16 at 1567 exaFLOPs; ViT-H/14 reaches 88.08% at 4262 exaFLOPs. ViTs also show no saturation in the range tried.",
+   "quotes": [
+    {
+     "text": "Hybrids improve upon pure Transformers for smaller model sizes, but the gap vanishes for larger models.",
+     "page": 7,
+     "verified": true
+    },
+    {
+     "text": "Second, hybrids slightly outperform ViT at small computational budgets, but the difference vanishes for larger models.",
+     "page": 8,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "a384e88d76d848d2b968119051f8ea1c",
+   "parent_id": "1235890595e74693892e05121610d2d6",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Which three regularization parameters were optimized to boost performance on smaller pre-training datasets?",
+   "answer": "Weight decay, dropout, and label smoothing. Section 4.3 describes two series of experiments on pre-training data requirements; in the first, ViT models were pre-trained on ImageNet, ImageNet-21k, and JFT-300M, and to boost performance on the smaller datasets the authors optimized these three basic regularization parameters. The resulting transfer results (Figure 3, detailed in Table 5) show ViT-Large underperforming ViT-Base on ImageNet, similar performance with ImageNet-21k pre-training, and only with JFT-300M does the larger model pay off. The second series used random JFT subsets (9M, 30M, 90M, plus full 300M) with no additional regularization on the smaller subsets.",
+   "quotes": [
+    {
+     "text": "To boost the performance on the smaller datasets, we optimize three basic regularization parameters \u2013 weight decay, dropout, and label smoothing.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "We do not perform additional regularization on the smaller subsets and use the same hyper-parameters for all settings. This way, we assess the intrinsic model properties, and not the effect of regularization.",
+     "page": 7,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "14f55eb31531487fb1e59948dda8b330",
+   "parent_id": "1235890595e74693892e05121610d2d6",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "On which pre-training dataset do ViT-Large and ViT-Base perform similarly?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "4a83957da1154191879f6b49fc28b3f2",
+   "parent_id": "1235890595e74693892e05121610d2d6",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What ImageNet top-1 did ViT-L/16 reach when pre-trained only on ImageNet?",
+   "answer": "76.53% ImageNet top-1. In Table 5 (transfer results after ImageNet-only pre-training, fine-tuned at 384 resolution), ViT-L/16 scores 76.53, versus 77.91 for ViT-B/16 and 71.16 for ViT-L/32 \u2014 consistent with the paper's observation that on the smallest pre-training dataset, ViT-Large models underperform ViT-Base. These numbers are computed without the extra techniques (Polyak averaging and 512-resolution images) used for the 87.12% JFT-pre-trained ViT-L/16 result in Table 6 and the 87.76% headline number in Table 2.",
+   "quotes": [
+    {
+     "text": "Table 5: Top1 accuracy (in %) of Vision Transformer on various datasets when pre-trained on ImageNet, ImageNet-21k or JFT300M. These values correspond to Figure 3 in the main text. Models are \ufb01ne-tuned at 384 resolution. Note that the ImageNet results are computed without additional techniques (Polyak averaging and 512 resolution images) used to achieve results in Table 2.",
+     "page": 15,
+     "verified": true
+    },
+    {
+     "text": "ImageNet\n77.91\n73.38\n76.53\n71.16\n-",
+     "page": 15,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "8c2c270776f9416aad7a30b65a6804d9",
+   "parent_id": "1e6df2274ce64e6a812e8ea4ea3cf621",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What setting for positional embeddings was the default in other experiments?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cf209a0109b8415a9d2c3970113163f4",
+   "parent_id": "1e6df2274ce64e6a812e8ea4ea3cf621",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What did the paper conclude about 1-D versus 2-D positional encodings?",
+   "answer": "The paper found little to no difference between 1-D and 2-D positional encodings on this ViT-B/16 ImageNet 5-shot test. Both work much better than no positional embedding, but the exact encoding scheme mattered far less than whether any positional information was present at all. The authors also note that the learned position-embedding patterns depend on training hyperparameters.",
+   "quotes": [
+    {
+     "text": "there is little to no difference between different ways of encoding positional information.",
+     "page": 18,
+     "verified": true
+    },
+    {
+     "text": "there is a large gap between the performances of the model with no positional embedding and models with positional embedding",
+     "page": 18,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A1": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    },
+    "A1q": {
+     "status": "answered",
+     "has_children": true,
+     "actions": [
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "36980817c962471d9b75348564ed0d9e",
+   "parent_id": "1e6df2274ce64e6a812e8ea4ea3cf621",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "answered",
+   "question": "Why might positional encoding choices matter less for patch-level inputs?",
+   "answer": "The paper suggests that once images are converted into patch-level inputs, the spatial problem is much smaller: the Transformer sees a 14\u00d714 patch grid rather than 224\u00d7224 pixels, so learning spatial relations is easier. It also says the encoder operates on patch-level inputs, which may make the exact positional-encoding scheme less important. In other words, the model can learn 2D relations from these coarse patch tokens without needing a highly specialized position encoding, as long as some positional information is present.",
+   "quotes": [
+    {
+     "text": "the differences in how to encode spatial information is less important.",
+     "page": 18,
+     "verified": true
+    },
+    {
+     "text": "the spatial dimensions are much smaller than the original pixel-level inputs, e.g., 14 \u00d7 14 as opposed to 224 \u00d7 224",
+     "page": 18,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "2fe4d1ee026f4a8189fbe97d09b25bdf",
+   "parent_id": "2a3c43141cc14f568ccf745c12e4205a",
+   "depth": 3,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "What hidden size and MLP size does ViT-Base use?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "09849a18048f48fc952f54ffcf2af35c",
+   "parent_id": "2a3c43141cc14f568ccf745c12e4205a",
+   "depth": 3,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How many heads does ViT-Huge use?",
+   "answer": "ViT-Huge uses 16 heads, the same head count as ViT-Large. Its full row in Table 1 is: 32 layers, hidden size D=1280, MLP size 5120, 16 heads, 632M parameters.",
+   "quotes": [
+    {
+     "text": "ViT-Huge 32 1280 5120 16 632M",
+     "page": 5,
+     "verified": true
+    },
+    {
+     "text": "Model\nLayers\nHidden size D\nMLP size\nHeads\nParams",
+     "page": 5,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "78df8882d91e44f0859e7d6ebfdd36b4",
+   "parent_id": "2a3c43141cc14f568ccf745c12e4205a",
+   "depth": 3,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which patch size makes ViT-Large computationally cheaper?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "7bec305ca35540f3886c6dc9f386e708",
+   "parent_id": "4a83957da1154191879f6b49fc28b3f2",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "answered",
+   "question": "How much better was ViT-L/16 with JFT pre-training than ImageNet pre-training?",
+   "answer": "ViT-L/16 improves from 76.53% with ImageNet pre-training to 87.12% with JFT-300M pre-training, a gain of 10.59 percentage points on ImageNet top-1. The paper also reports 89.99% on ImageNet ReaL for JFT-pretrained ViT-L/16.",
+   "quotes": [
+    {
+     "text": "ViT-L/16 76.53",
+     "page": 15,
+     "verified": true
+    },
+    {
+     "text": "ViT-L/16 14 87.12 89.99",
+     "page": 15,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "36f79913470a4c2cbb3ba4300dd656e8",
+   "parent_id": "4a83957da1154191879f6b49fc28b3f2",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "answered",
+   "question": "What accuracy did ViT-L/16 reach on ImageNet-ReaL after ImageNet-only pre-training?",
+   "answer": "86.19% ImageNet-ReaL. In Table 5, the ImageNet-only pre-trained ViT-L/16 gets 76.53% on ImageNet and 82.19% on ImageNet-ReaL, and the paper notes that these ImageNet-only results are computed without the extra techniques used for the main Table 2 numbers. So for ImageNet-ReaL after ImageNet-only pre-training, the answer is 82.19%.",
+   "quotes": [
+    {
+     "text": "ImageNet ReaL\n82.19",
+     "page": 15,
+     "verified": false
+    },
+    {
+     "text": "Note that the ImageNet results are computed without additional techniques (Polyak averaging and 512 resolution images) used to achieve results in Table 2.",
+     "page": 15,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ]
+    },
+    "A0q": {
+     "status": "answered",
+     "has_children": false,
+     "actions": [
+      "followups",
+      "ask",
+      "regenerate",
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "9d0120426f6f4205b93339bdb511683f",
+   "parent_id": "4a83957da1154191879f6b49fc28b3f2",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "not_in_paper",
+   "question": "Which dataset size first let ViT-L/16 surpass its ImageNet-only performance?",
+   "answer": "The paper does not state a single dataset size at which ViT-L/16 first surpasses its ImageNet-only result. It does show that with ImageNet-21k pre-training, ViT-L/16 improves to 85.15% on ImageNet, and with JFT-300M it reaches 87.12% in Table 5. So the first listed pre-training dataset size that clearly beats the ImageNet-only 76.53% result is ImageNet-21k (14M images).",
+   "quotes": [
+    {
+     "text": "With ImageNet-21k pre-training, their performances are similar.",
+     "page": 6,
+     "verified": true
+    },
+    {
+     "text": "ImageNet-21k\nCIFAR-10\n98.95\n98.79\n99.16\n99.13\n99.27",
+     "page": 15,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "840416f7352943049bb8fd7df7a31776",
+   "parent_id": "cf209a0109b8415a9d2c3970113163f4",
+   "depth": 4,
+   "position": 0,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "Which training hyperparameters affected learned position-embedding similarity patterns?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "b4b89f690f2447cea7cdde5707712495",
+   "parent_id": "cf209a0109b8415a9d2c3970113163f4",
+   "depth": 4,
+   "position": 1,
+   "origin": "llm",
+   "status": "not_in_paper",
+   "question": "What size is each of the 2-D positional embedding's X and Y components?",
+   "answer": "The paper does not state the size of the X and Y components. It only says that in the 2-dimensional positional embedding setup, there are two learned embeddings, one for each axis, each with size D/2, which are concatenated to form the final positional embedding.",
+   "quotes": [
+    {
+     "text": "two sets of embeddings are learned, each for one of the axes, X-embedding, and Y -embedding, each with size D/2.",
+     "page": 17,
+     "verified": true
+    },
+    {
+     "text": "Then, based on the coordinate on the path in the input, we concatenate the X and Y embedding to get the final positional embedding for that patch.",
+     "page": 17,
+     "verified": true
+    }
+   ],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    },
+    "N": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ]
+    },
+    "Nq": {
+     "status": "not_in_paper",
+     "has_children": false,
+     "actions": [
+      "edit",
+      "delete"
+     ],
+     "quotes_open": true
+    }
+   }
+  },
+  {
+   "id": "fe9f91258408416f835e33efc37ed7a3",
+   "parent_id": "cf209a0109b8415a9d2c3970113163f4",
+   "depth": 4,
+   "position": 2,
+   "origin": "llm",
+   "status": "suggested",
+   "question": "How were relative positional embeddings incorporated into attention?",
+   "answer": null,
+   "quotes": [],
+   "states": {
+    "S": {
+     "status": "suggested",
+     "has_children": false,
+     "actions": [
+      "answer",
+      "edit",
+      "delete"
+     ]
+    }
+   }
+  }
+ ]
+}

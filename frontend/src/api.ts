@@ -124,15 +124,17 @@ export const api = {
   getGraph: (id: string) => request<Graph>(`/graphs/${id}`),
   createGraph: (paperId: string, model?: string) =>
     request<Graph>('/graphs', json('POST', { paper_id: paperId, model })),
-  startGraph: (id: string, paperType: string) =>
-    request<Graph>(`/graphs/${id}/start`, json('POST', { paper_type: paperType })),
+  startGraph: (id: string, paperType: string, model?: string) =>
+    request<Graph>(`/graphs/${id}/start`, json('POST', { paper_type: paperType, model })),
   deleteGraph: (id: string) => request<void>(`/graphs/${id}`, { method: 'DELETE' }),
 
-  answer: (nodeId: string, force = false) =>
-    request<NodeChange>(`/nodes/${nodeId}/answer`, json('POST', { force })),
-  followups: (nodeId: string) => request<NodeChange>(`/nodes/${nodeId}/followups`, json('POST')),
-  ask: (nodeId: string, question: string) =>
-    request<NodeChange>(`/nodes/${nodeId}/ask`, json('POST', { question })),
+  // `model` = the model picked in the top bar; it is used for this call whatever model the graph was created with.
+  answer: (nodeId: string, model?: string, force = false) =>
+    request<NodeChange>(`/nodes/${nodeId}/answer`, json('POST', { force, model })),
+  followups: (nodeId: string, model?: string) =>
+    request<NodeChange>(`/nodes/${nodeId}/followups`, json('POST', { model })),
+  ask: (nodeId: string, question: string, model?: string) =>
+    request<NodeChange>(`/nodes/${nodeId}/ask`, json('POST', { question, model })),
   edit: (nodeId: string, question: string) =>
     request<NodeChange>(`/nodes/${nodeId}`, json('PATCH', { question })),
   deleteNode: (nodeId: string) => request<NodeChange>(`/nodes/${nodeId}`, { method: 'DELETE' }),
