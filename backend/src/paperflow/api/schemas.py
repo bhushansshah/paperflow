@@ -144,6 +144,28 @@ class EditNode(BaseModel):
     question: str = Field(min_length=3)
 
 
+class NodeSnapshot(BaseModel):
+    """A node as the client last saw it (a NodeOut without its actions), for undo."""
+
+    id: str
+    parent_id: str | None
+    depth: int
+    position: int
+    question: str
+    status: Literal["suggested", "answered", "not_in_paper", "error"]
+    origin: Literal["root", "template", "llm", "user"]
+    answer: str | None
+    answer_outdated: bool = False
+    quotes: list[QuoteOut] = Field(default_factory=list)
+    error: str | None = None
+
+
+class RestoreNodes(BaseModel):
+    """Undo: put these nodes back exactly as they were (re-created if deleted, overwritten if changed)."""
+
+    nodes: list[NodeSnapshot] = Field(min_length=1)
+
+
 # --- assembly helpers ----------------------------------------------------------------
 
 

@@ -79,8 +79,8 @@ class GraphBuilder:
         task = prompts.render("root", self.prompt_version, max_words=self.max_words)
         try:
             out, call_id = await self._call(graph, paper, "root", task, RootOutput, operation="build_root")
-        except Exception:
-            store.delete_graph(graph.id)  # don't leave a graph without a root behind
+        except BaseException:  # a failed or cancelled root call: no graph without a root left behind
+            store.delete_graph(graph.id)
             raise
 
         root = Node(
@@ -196,7 +196,11 @@ class GraphBuilder:
             status="suggested", origin="user",
         )
         store.save(node)
-        return await self.answer(node.id)
+        try:
+            return await self.answer(node.id)
+        except BaseException:  # cancelled (answer() keeps model failures as an "error" node)
+            store.delete_subtree(node.id)
+            raise
 
     def edit_question(self, node_id: str, question: str) -> Node:
         node = store.get_node(node_id)

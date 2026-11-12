@@ -74,6 +74,7 @@ export function useDialogs(): [ReactNode, Dialogs] {
               }}
             />
             <div className="dialog-buttons">
+              {text.trim().length < 3 && <span className="hint">Type at least 3 characters</span>}
               <button type="button" className="btn" onClick={() => close(null)}>Cancel</button>
               <button type="submit" className="btn btn-primary" disabled={text.trim().length < 3}>
                 {spec.confirmLabel}

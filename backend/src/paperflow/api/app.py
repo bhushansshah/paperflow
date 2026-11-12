@@ -12,6 +12,11 @@ Each node lists the `actions` (buttons) it currently allows.
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
+from collections.abc import Awaitable
+from typing import TypeVar
+
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, UploadFile, status
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
@@ -28,12 +33,13 @@ from paperflow.api.schemas import (
     ModelInfo,
     NodeChange,
     PaperSummary,
+    RestoreNodes,
     StartGraph,
     graph_out,
     node_change,
 )
 from paperflow.config import get_settings
-from paperflow.db import Graph, Paper, get_session
+from paperflow.db import Graph, Node, Paper, get_session
 from paperflow.graph import store
 from paperflow.graph.builder import ActionNotAllowed, GraphBuilder
 from paperflow.ingest.store import get_paper, ingest_pdf, pdf_path
@@ -58,6 +64,30 @@ async def _not_found(_: Request, exc: KeyError) -> JSONResponse:
 @app.exception_handler(MissingAPIKeyError)
 async def _missing_key(_: Request, exc: MissingAPIKeyError) -> JSONResponse:
     return JSONResponse(status_code=400, content={"detail": str(exc)})
+
+
+# --- cancellation --------------------------------------------------------------------
+
+T = TypeVar("T")
+CANCELLED = 499  # nginx's "client closed request"
+
+
+async def until_disconnect(request: Request, work: Awaitable[T], poll_s: float = 0.25) -> T:
+    """Run `work`, but stop it when the client goes away (the user pressed Cancel).
+
+    Cancelling the task stops the model call; builder operations write to the database only
+    after the call returns, so nothing half-done is saved.
+    """
+    task = asyncio.ensure_future(work)
+    while True:
+        done, _ = await asyncio.wait({task}, timeout=poll_s)
+        if done:
+            return task.result()
+        if await request.is_disconnected():
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
+            raise HTTPException(CANCELLED, "Cancelled")
 
 
 # --- dependencies ------------------------------------------------------------------
@@ -141,7 +171,7 @@ def paper_pdf(paper_id: str) -> FileResponse:
 
 
 @app.post("/api/graphs", status_code=status.HTTP_201_CREATED)
-async def create_graph(body: CreateGraph, llm: LLMService = Depends(get_llm)) -> GraphOut:
+async def create_graph(body: CreateGraph, request: Request, llm: LLMService = Depends(get_llm)) -> GraphOut:
     """Root call. If the type is known, seed questions are added *unanswered*;
     the client answers them with parallel POST /api/nodes/{id}/answer requests."""
     if get_paper(body.paper_id) is None:
@@ -152,8 +182,9 @@ async def create_graph(body: CreateGraph, llm: LLMService = Depends(get_llm)) ->
     except KeyError as exc:
         raise HTTPException(400, str(exc.args[0])) from None
     try:
-        graph = await GraphBuilder(llm, model).build(body.paper_id, body.paper_type, answer_seeds=False)
-    except (ActionNotAllowed, MissingAPIKeyError):
+        graph = await until_disconnect(
+            request, GraphBuilder(llm, model).build(body.paper_id, body.paper_type, answer_seeds=False))
+    except (ActionNotAllowed, MissingAPIKeyError, HTTPException):
         raise
     except Exception as exc:
         raise HTTPException(502, f"Model call failed: {type(exc).__name__}: {exc}") from exc
@@ -201,28 +232,29 @@ async def start_graph(graph_id: str, body: StartGraph, llm: LLMService = Depends
 
 
 @app.post("/api/nodes/{node_id}/answer")
-async def answer_node(node_id: str, body: AnswerNode | None = None,
+async def answer_node(node_id: str, request: Request, body: AnswerNode | None = None,
                       llm: LLMService = Depends(get_llm)) -> NodeChange:
     """The "Answer" button (or regenerate with force=true). A new answer deletes the node's
     subtree (listed in `deleted_ids`). A failed model call keeps everything and returns the
     node with status "error", which offers "answer" again as a retry."""
     graph_id = graph_of_node(node_id)
     below = store.descendant_ids(node_id)
-    await builder_for_graph(graph_id, llm, body.model if body else None).answer(
-        node_id, force=bool(body and body.force))
+    await until_disconnect(request, builder_for_graph(graph_id, llm, body.model if body else None).answer(
+        node_id, force=bool(body and body.force)))
     # A successful re-answer removes the old subtree; report which nodes are gone.
     remaining = set(store.descendant_ids(node_id))
     return node_change(graph_id, [node_id], [i for i in below if i not in remaining])
 
 
 @app.post("/api/nodes/{node_id}/followups")
-async def suggest_followups(node_id: str, body: FollowUps | None = None,
+async def suggest_followups(node_id: str, request: Request, body: FollowUps | None = None,
                             llm: LLMService = Depends(get_llm)) -> NodeChange:
     """The "Suggest follow-ups" button: 2-3 unanswered child questions."""
     graph_id = graph_of_node(node_id)
     try:
-        added = await builder_for_graph(graph_id, llm, body.model if body else None).suggest_followups(node_id)
-    except (ActionNotAllowed, MissingAPIKeyError):
+        added = await until_disconnect(
+            request, builder_for_graph(graph_id, llm, body.model if body else None).suggest_followups(node_id))
+    except (ActionNotAllowed, MissingAPIKeyError, HTTPException):
         raise
     except Exception as exc:
         raise HTTPException(502, f"Model call failed: {type(exc).__name__}: {exc}") from exc
@@ -230,10 +262,11 @@ async def suggest_followups(node_id: str, body: FollowUps | None = None,
 
 
 @app.post("/api/nodes/{node_id}/ask")
-async def ask_question(node_id: str, body: AskQuestion, llm: LLMService = Depends(get_llm)) -> NodeChange:
+async def ask_question(node_id: str, body: AskQuestion, request: Request,
+                       llm: LLMService = Depends(get_llm)) -> NodeChange:
     """Add the user's own question under this node and answer it."""
     graph_id = graph_of_node(node_id)
-    node = await builder_for_graph(graph_id, llm, body.model).ask(node_id, body.question)
+    node = await until_disconnect(request, builder_for_graph(graph_id, llm, body.model).ask(node_id, body.question))
     return node_change(graph_id, [node_id, node.id])
 
 
@@ -244,6 +277,38 @@ def edit_node(node_id: str, body: EditNode, llm: LLMService = Depends(get_llm)) 
     graph_id = graph_of_node(node_id)
     builder_for_graph(graph_id, llm).edit_question(node_id, body.question)
     return node_change(graph_id, [node_id])
+
+
+@app.post("/api/graphs/{graph_id}/restore")
+def restore_nodes(graph_id: str, body: RestoreNodes) -> NodeChange:
+    """Undo a delete, regenerate or re-answer: put the given nodes back as they were.
+
+    Nodes that still exist are overwritten; deleted ones are re-created with their old ids.
+    Parents must come first or already exist. Returns the restored nodes and their parents.
+    """
+    store.get_graph(graph_id)  # 404 if missing
+    known = {n.id: n for n in store.graph_nodes(graph_id)}
+    restoring = {s.id for s in body.nodes}
+    for snap in body.nodes:
+        if snap.parent_id is None and snap.id not in known:
+            raise HTTPException(409, "The main question cannot be re-created; restore the graph instead")
+        if snap.parent_id is not None and snap.parent_id not in known and snap.parent_id not in restoring:
+            raise HTTPException(409, "The question these belonged to no longer exists")
+    with get_session() as session:
+        for snap in body.nodes:
+            row = session.get(Node, snap.id)
+            if row is not None and row.graph_id != graph_id:
+                raise HTTPException(409, "Node belongs to another graph")
+            values = snap.model_dump(exclude={"quotes"}) | {"quotes": [q.model_dump() for q in snap.quotes]}
+            if row is None:
+                row = Node(graph_id=graph_id, **values)
+            else:
+                for key, value in values.items():
+                    setattr(row, key, value)
+            session.add(row)
+        session.commit()
+    parents = {s.parent_id for s in body.nodes if s.parent_id and s.parent_id not in restoring}
+    return node_change(graph_id, [*restoring, *parents])
 
 
 @app.delete("/api/nodes/{node_id}")

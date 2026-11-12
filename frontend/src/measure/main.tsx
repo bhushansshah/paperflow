@@ -60,6 +60,7 @@ async function measureCards(graphs: GraphRecord[]): Promise<{ heights: Heights; 
     }
     const ui: GraphUi = {
       nodes, headline: g.headline, childrenOf: (id) => dotsOf.get(id) ?? [], pending: new Map(),
+      highlight: null, hiddenBelow: () => 0, cardsBelow: () => 0, toggleCollapse: () => {}, editQuestion: () => {},
       runAction: () => {}, askQuestion: () => {}, openQuote: () => {}, focusNode: () => {}, reportHeight: () => {},
     }
 
@@ -148,7 +149,8 @@ async function renderLayout({ graph, positions, looks, heights, paths, title, sc
   }
   const ui: GraphUi = {
     nodes, headline: graph.headline, childrenOf: (id) => dotsOf.get(id) ?? [], pending: new Map(),
-    runAction: () => {}, askQuestion: () => {}, openQuote: () => {}, focusNode: () => {}, reportHeight: () => {},
+    highlight: null, hiddenBelow: () => 0, cardsBelow: () => 0, toggleCollapse: () => {}, editQuestion: () => {},
+      runAction: () => {}, askQuestion: () => {}, openQuote: () => {}, focusNode: () => {}, reportHeight: () => {},
   }
   const edges = ids.filter((id) => byId.get(id)!.parent_id && positions[byId.get(id)!.parent_id!]).map((id) => {
     // Same arrow geometry as the scorecard: from the side of the parent that faces the child.

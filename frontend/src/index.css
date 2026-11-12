@@ -12,6 +12,8 @@
   --not-in-paper: #bf8700;
   --error: #cf222e;
   --user: #8250df;
+  --quote-hl: rgba(255, 213, 79, 0.55);
+  --quote-hl-edge: #e3b100;
 }
 
 html,
@@ -457,7 +459,14 @@ body,
 /* the paper, rendered with pdf.js */
 .pdf-viewer-host {
   flex: 1;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pdf-viewer-frame {
+  flex: 1;
+  position: relative; /* pdf.js needs an absolutely positioned container */
 }
 
 .pdf-viewer-container {
@@ -572,4 +581,564 @@ body,
   50% {
     opacity: 0.55;
   }
+}
+
+/* --- heuristic-evaluation fixes --------------------------------------------------- */
+
+.node-card {
+  position: relative; /* for the overview overlay */
+}
+
+/* H1: a card that was just added glows for a moment */
+.node-highlight {
+  animation: card-glow 2.4s ease-out;
+}
+
+@keyframes card-glow {
+  0%, 40% {
+    box-shadow: 0 0 0 6px rgba(47, 111, 221, 0.45);
+  }
+  100% {
+    box-shadow: 0 1px 3px rgba(31, 35, 40, 0.08);
+  }
+}
+
+/* H5/H8: the zoomed-out card (NodeCard CardOverview). Sizes in px are set inline from the zoom. */
+.node-overview {
+  position: absolute;
+  inset: -1.5px; /* covers the card's own border with a zoom-scaled one */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: solid var(--answered);
+  background: #fff;
+  color: var(--text);
+  overflow: hidden;
+  animation: ov-in 0.15s ease-out;
+}
+
+@keyframes ov-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.ov-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* short questions sit in the middle, not in the top corner */
+  gap: 0.3em;
+}
+
+.ov-question,
+.ov-headline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5; /* only long words, e.g. "representa-tions", never "un-derstand" */
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.ov-question {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ov-headline {
+  color: var(--muted);
+}
+
+.ov-root {
+  background: #f5f9ff;
+}
+
+.ov-root .ov-question {
+  color: var(--accent-hover);
+  font-weight: 750;
+}
+
+/* card state as border colour, the same colours as the full card */
+.ov-not_in_paper,
+.ov-outdated {
+  border-color: var(--not-in-paper);
+  background: #fffbeb;
+}
+
+.ov-outdated {
+  border-style: dashed;
+}
+
+.ov-error {
+  border-color: var(--error);
+  background: #fff5f5;
+}
+
+.ov-pending {
+  border-color: var(--accent);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.ov-skeleton {
+  display: flex;
+  flex-direction: column;
+}
+
+.ov-skeleton span {
+  border-radius: 999px;
+  background: #d8dee4;
+}
+
+.ov-root .ov-skeleton span {
+  background: #b6cdf2;
+}
+
+.ov-footer {
+  display: flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+}
+
+.ov-dot {
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: solid var(--suggested);
+  background: #fff;
+}
+
+.ov-dot-answered {
+  background: #1a7f37;
+  border-color: #1a7f37;
+}
+
+.ov-dot-not_in_paper {
+  background: var(--not-in-paper);
+  border-color: var(--not-in-paper);
+}
+
+.ov-dot-error {
+  background: var(--error);
+  border-color: var(--error);
+}
+
+.ov-dot-pending {
+  border-color: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.ov-hidden {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ov-state {
+  font-weight: 700;
+  color: #7a5600;
+}
+
+.ov-error .ov-state {
+  color: var(--error);
+}
+
+.ov-pending .ov-state {
+  color: var(--accent);
+}
+
+.node-meta {
+  align-items: center;
+}
+
+.link-btn {
+  font: inherit;
+  font-size: 11px;
+  padding: 0;
+  margin-left: auto;
+  border: none;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.elapsed {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.node-toolbar {
+  flex-wrap: wrap;
+}
+
+.icon-btn-text {
+  width: auto;
+  padding: 0 9px 0 7px;
+  gap: 5px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.collapse-btn {
+  font: inherit;
+  font-size: 11.5px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.collapse-btn-closed {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* H15: questions are edited in place, like asking */
+.inline-edit-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 5px 7px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.inline-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.hint {
+  flex: 1;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* H6: numbered dots (the selected one's question is shown in the box below them) */
+.followup-dot {
+  width: 20px;
+  height: 20px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.dot-answered,
+.dot-not_in_paper,
+.dot-error {
+  color: #fff;
+}
+
+.followup-dot-mini {
+  flex: none;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  font-size: 9.5px;
+  line-height: 12px;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 50%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.pdf-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  border-left: 4px solid var(--quote-hl-edge);
+  background: var(--bg-subtle);
+  font-size: 12.5px;
+}
+
+.pdf-quote-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-style: italic;
+  color: var(--text);
+}
+
+.pdf-quote-status {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pdf-quote-missing {
+  border-left-color: var(--outdated);
+  background: #fff8e6;
+}
+
+.pdf-quote-missing .pdf-quote-status {
+  color: #7a5600;
+}
+
+/* our highlight over the quoted lines (drawn above pdf.js's text layer, ignores the mouse) */
+.quote-hl-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.quote-hl {
+  position: absolute;
+  border-radius: 2px;
+  background: var(--quote-hl);
+  mix-blend-mode: multiply;
+  animation: quote-hl-in 1.8s ease-out;
+}
+
+/* a brief stronger flash draws the eye to the passage, then it settles to a calm highlight */
+@keyframes quote-hl-in {
+  0%, 30% {
+    background: rgba(255, 190, 0, 0.85);
+  }
+}
+
+/* messages: plain words, an action (Undo / Retry), a close button; errors stay until closed */
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: default;
+}
+
+.toast-error {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--error);
+  border-left-width: 4px;
+}
+
+.toast-body {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.toast-detail {
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.75;
+  word-break: break-word;
+}
+
+.toast-detail summary {
+  cursor: pointer;
+}
+
+.toast-action {
+  font: inherit;
+  font-weight: 650;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: #8ab4ff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toast-error .toast-action {
+  color: var(--accent);
+}
+
+.toast-close {
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.busy .link-btn {
+  margin-left: 6px;
+  font-size: 12.5px;
+}
+
+/* search (H7) */
+.search {
+  position: relative;
+}
+
+.search-input {
+  font: inherit;
+  width: 190px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 950;
+  width: 360px;
+  max-height: 340px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(31, 35, 40, 0.18);
+}
+
+.search-result {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  padding: 7px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.search-result:hover {
+  background: var(--bg-subtle);
+}
+
+.search-hidden,
+.search-empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search-empty {
+  padding: 8px;
+}
+
+/* settings: model and cost, out of the way (H2, H8) */
+.settings {
+  position: relative;
+}
+
+.settings-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 950;
+  width: 340px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(31, 35, 40, 0.18);
+}
+
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.settings-row select {
+  font: inherit;
+  font-weight: 400;
+  padding: 5px 6px;
+}
+
+.settings-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.help-btn {
+  width: 30px;
+  padding: 5px 0;
+  font-weight: 700;
+}
+
+/* help (H10) */
+.help-dialog {
+  max-width: 560px;
+  max-height: 85vh;
+  overflow: auto;
+}
+
+.help-dialog h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+}
+
+.help-dialog p,
+.help-steps,
+.help-legend {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.help-steps {
+  padding-left: 20px;
+}
+
+.help-legend {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.help-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.help-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.help-key .followup-dot-mini {
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+}
+
+kbd {
+  font: inherit;
+  font-size: 12px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
 }

@@ -197,3 +197,56 @@ def test_own_question_does_not_block_suggestions(client, paper_id):
     assert client.post(f"/api/nodes/{seed['id']}/followups").status_code == 200
     again = client.post(f"/api/nodes/{seed['id']}/followups")
     assert again.status_code == 409 and "already has follow-up" in again.json()["detail"]
+
+
+def test_restore_undoes_delete_and_regenerate(client, paper_id):
+    graph = client.post("/api/graphs", json={"paper_id": paper_id}).json()
+    seed = by_question(graph, "core idea")
+    seed = client.post(f"/api/nodes/{seed['id']}/answer").json()["nodes"][0]
+    kids = [n for n in client.post(f"/api/nodes/{seed['id']}/followups").json()["nodes"] if n["parent_id"] == seed["id"]]
+    snapshot = [seed, *kids]
+
+    # delete the branch, then undo
+    assert set(client.delete(f"/api/nodes/{seed['id']}").json()["deleted_ids"]) == {seed["id"], *(k["id"] for k in kids)}
+    res = client.post(f"/api/graphs/{graph['id']}/restore", json={"nodes": snapshot})
+    assert res.status_code == 200
+    back = {n["id"]: n for n in client.get(f"/api/graphs/{graph['id']}").json()["nodes"]}
+    assert seed["id"] in back and all(k["id"] in back for k in kids)
+    assert back[seed["id"]]["answer"] == seed["answer"] and back[seed["id"]]["quotes"] == seed["quotes"]
+
+    # an edited question is put back too (overwrite)
+    client.patch(f"/api/nodes/{seed['id']}", json={"question": "Something else entirely?"})
+    client.post(f"/api/graphs/{graph['id']}/restore", json={"nodes": [seed]})
+    again = {n["id"]: n for n in client.get(f"/api/graphs/{graph['id']}").json()["nodes"]}
+    assert again[seed["id"]]["question"] == seed["question"] and not again[seed["id"]]["answer_outdated"]
+
+
+def test_restore_refuses_orphans(client, paper_id):
+    graph = client.post("/api/graphs", json={"paper_id": paper_id}).json()
+    seed = by_question(graph, "core idea")
+    orphan = {**seed, "id": "x" * 32, "parent_id": "missing"}
+    assert client.post(f"/api/graphs/{graph['id']}/restore", json={"nodes": [orphan]}).status_code == 409
+
+
+async def test_until_disconnect_cancels_the_work():
+    import asyncio
+
+    from paperflow.api.app import until_disconnect
+    from fastapi import HTTPException
+
+    class GoneRequest:
+        async def is_disconnected(self):
+            return True
+
+    cancelled = asyncio.Event()
+
+    async def slow():
+        try:
+            await asyncio.sleep(10)
+        except asyncio.CancelledError:
+            cancelled.set()
+            raise
+
+    with pytest.raises(HTTPException) as exc:
+        await until_disconnect(GoneRequest(), slow(), poll_s=0.01)
+    assert exc.value.status_code == 499 and cancelled.is_set()

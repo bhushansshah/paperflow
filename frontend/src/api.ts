@@ -101,11 +101,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (res.status === 204 ? undefined : await res.json()) as T
 }
 
-function json(method: string, body?: unknown): RequestInit {
+function json(method: string, body?: unknown, signal?: AbortSignal): RequestInit {
   return {
     method,
     headers: { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
+    signal,
   }
 }
 
@@ -122,19 +123,23 @@ export const api = {
 
   listGraphs: () => request<GraphListItem[]>('/graphs'),
   getGraph: (id: string) => request<Graph>(`/graphs/${id}`),
-  createGraph: (paperId: string, model?: string) =>
-    request<Graph>('/graphs', json('POST', { paper_id: paperId, model })),
+  createGraph: (paperId: string, model?: string, signal?: AbortSignal) =>
+    request<Graph>('/graphs', json('POST', { paper_id: paperId, model }, signal)),
   startGraph: (id: string, paperType: string, model?: string) =>
     request<Graph>(`/graphs/${id}/start`, json('POST', { paper_type: paperType, model })),
   deleteGraph: (id: string) => request<void>(`/graphs/${id}`, { method: 'DELETE' }),
 
   // `model` = the model picked in the top bar; it is used for this call whatever model the graph was created with.
-  answer: (nodeId: string, model?: string, force = false) =>
-    request<NodeChange>(`/nodes/${nodeId}/answer`, json('POST', { force, model })),
-  followups: (nodeId: string, model?: string) =>
-    request<NodeChange>(`/nodes/${nodeId}/followups`, json('POST', { model })),
-  ask: (nodeId: string, question: string, model?: string) =>
-    request<NodeChange>(`/nodes/${nodeId}/ask`, json('POST', { question, model })),
+  // A request whose `signal` is aborted is cancelled on the server too (the model call stops).
+  answer: (nodeId: string, model?: string, force = false, signal?: AbortSignal) =>
+    request<NodeChange>(`/nodes/${nodeId}/answer`, json('POST', { force, model }, signal)),
+  followups: (nodeId: string, model?: string, signal?: AbortSignal) =>
+    request<NodeChange>(`/nodes/${nodeId}/followups`, json('POST', { model }, signal)),
+  ask: (nodeId: string, question: string, model?: string, signal?: AbortSignal) =>
+    request<NodeChange>(`/nodes/${nodeId}/ask`, json('POST', { question, model }, signal)),
+  /** Undo: put nodes back exactly as they were (parents first). */
+  restore: (graphId: string, nodes: GraphNode[]) =>
+    request<NodeChange>(`/graphs/${graphId}/restore`, json('POST', { nodes })),
   edit: (nodeId: string, question: string) =>
     request<NodeChange>(`/nodes/${nodeId}`, json('PATCH', { question })),
   deleteNode: (nodeId: string) => request<NodeChange>(`/nodes/${nodeId}`, { method: 'DELETE' }),
