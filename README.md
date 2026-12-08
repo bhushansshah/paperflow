@@ -4,8 +4,10 @@ An interactive tool that turns a research paper into a question-driven flow diag
 the reader can inspect, expand and refine (human-in-the-loop).
 
 ```
-frontend/  React + TypeScript + Vite + tldraw   (canvas, PDF viewer, refinement UI)
-backend/   Python 3.13 + FastAPI + SQLite       (PDF ingestion, LLM layer, graph builder)
+frontend/     React + TypeScript + Vite + tldraw   (canvas, PDF viewer, card layouts)
+backend/      Python 3.13 + FastAPI + SQLite       (PDF ingestion, LLM layer, graph builder)
+experiments/  D1 layout comparison (tree vs. compact layout)
+reports/      CSE 518 course report (LaTeX source, figures, compiled PDF)
 ```
 
 ## Setup
@@ -26,18 +28,47 @@ npm run dev                   # http://localhost:5173, proxies /api to the backe
 
 ## Using the app
 
-1. **New graph from PDF** uploads the paper. PaperFlow asks "What is this paper doing?" (the root box shows a
-   one-sentence headline and the answer). If the paper fits several types, you pick one; its starting
-   questions are then answered in parallel and appear as they arrive.
-2. Every box shows its question, answer, verbatim quotes (click **p. N** to open that page in the side
-   panel; ⚠ marks a quote that couldn't be found in the paper) and the buttons it currently allows:
-   **Answer**, **Suggest follow-ups**, **Ask…**, **Regenerate**, **Edit**, **Delete**.
-3. Re-answering a node that has children (after **Edit**, or **Regenerate**) asks for confirmation, since
-   the branch below is replaced. For the root this restarts the graph.
-4. The canvas is a full tldraw whiteboard: draw, add shapes and notes around the graph. Question boxes
-   can only be removed with their **Delete** button. Drawings are saved in the browser per graph.
-5. **Auto-layout** keeps the tree tidy on every change; switch it off to arrange boxes yourself
-   (**Tidy up** re-arranges once).
+1. **New graph from PDF** uploads the paper. PaperFlow answers "What is this paper doing?": the main card
+   shows a one-sentence headline and the answer. If the paper fits several types (method, benchmark,
+   survey), you pick one; its starting questions are then answered in parallel and appear as they arrive.
+2. Every card shows its question, a short answer and quote markers (**❝ p.N**). Clicking a quote opens the
+   paper beside the graph and highlights the passage; a quote that could not be found in the paper is
+   marked with ⚠. Questions the paper does not answer show **Not in paper**.
+3. Grow the graph from any card: ✦ suggests 2–3 follow-up questions, shown as numbered dots. Click a dot to
+   read its question, then **Answer**: the answer becomes a new card next to this one. You can also ask
+   your own question, regenerate or edit an answer, delete a branch (undoable), or hide the cards below.
+4. Re-answering a card that has children (after **Edit**, or **Regenerate**) asks for confirmation, since
+   the branch below is replaced. For the main card this restarts the graph.
+5. **Layout** menu: **Compact layout** (default) grows branches outward from the main card without moving
+   cards already on screen; **Lanes** gives each starting question a column; **Tree** re-arranges
+   everything after each change; **Manual** lets you place cards yourself (**Tidy up** arranges them once).
+   Changing the layout can be undone.
+6. Zoomed out, cards show just their question, a state colour and their follow-up dots; further out, the
+   graph becomes a map of its shapes. Press **/** to find a question and **?** for a one-page guide.
+7. The canvas is a full tldraw whiteboard: draw, add shapes and notes around the graph. Drawings are
+   saved in the browser per graph. **Settings** picks the AI model and shows the graph's cost so far.
+
+## Evaluation and report
+
+- **Heuristic evaluation**: the interface was checked against Nielsen's ten usability heuristics, with
+  severity ratings 0–4. It found 17 problems (5 major, 8 minor, 4 cosmetic); all were fixed.
+- **Layout comparison (D1)**: card-adding sessions on eight papers were replayed with the tree and the
+  compact layout and scored after every new card. See [experiments/d1/README.md](experiments/d1/README.md).
+
+  | Mean per tree (lower is better) | Tree | Compact |
+  |---|---|---|
+  | Sibling arrows sharing a line | 8.6 | 0.03 |
+  | Boxes that jump when one is added | 1.69 | 0.26 |
+  | Average arrow length (px) | 643 | 217 |
+  | Overlapping box pairs | 0 | 0 |
+  | Boxes from another branch inside a family | 0 | 0.8 |
+
+- **Report**: [reports/paperflow_report.pdf](reports/paperflow_report.pdf). To rebuild it after editing
+  the source (needs [Tectonic](https://tectonic-typesetting.github.io/), which also runs BibTeX):
+
+  ```bash
+  cd reports && tectonic paperflow_report.tex
+  ```
 
 ## Backend CLI
 
@@ -129,7 +160,8 @@ in the prompt, validates the reply with Pydantic, and retries once, passing back
 - [x] Phase 3: graph builder v1 (question tree), iterated from the CLI on real papers
 - [x] Phase 4: graph API
 - [x] Phase 5: tldraw node boxes, tree auto-layout, PDF side panel, confirmations
-- [ ] Phase 6: refinement operations + interaction logging for the user study
+- [x] Phase 6: card redesign (follow-up dots, quote highlighting), compact layout, layout comparison (D1)
+- [x] Phase 7: heuristic evaluation and fixes; course report
 
-Note: tldraw runs without a license key in development. Hosting it for a user study needs a
-(free) hobby license key; see https://tldraw.dev/pricing.
+Note: tldraw runs without a license key in development (it shows a small "Get a license for
+production" notice in the corner). Hosting the app needs a license key; see https://tldraw.dev/pricing.

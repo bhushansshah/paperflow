@@ -16,7 +16,7 @@ their parent's card, so "Suggest follow-ups" makes the parent card taller (look 
 | B | Manual | Place a new card next to its parent once (with a 120 px size guess, since a card is measured only after it is drawn); never move anything (`placeNearParent`) | Layout: Manual |
 | C | Free | Score spots right / left / below the parent, nudge blockers down at a cost (`layoutNearby`) | experiment only |
 | C2 | Lanes | One lane per starting question, indented outline, second column when a lane is taller than 2 screens (`layoutLanes`) | Layout: Lanes |
-| C3 | Mind map | Side priority by the parent's position relative to the main card; "no space" order: next side, nudge outward, further out; per-arrow connection points and lanes (`layoutMindMap`, `routeEdges` in `src/graph/mindmap.ts`) | Layout: Mind map (default) |
+| C3 | Mind map | Side priority by the parent's position relative to the main card; "no space" order: next side, nudge outward, further out; per-arrow connection points and lanes (`layoutMindMap`, `routeEdges` in `src/graph/mindmap.ts`) | Layout: Compact layout (default) |
 
 ## Pipeline
 
