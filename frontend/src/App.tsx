@@ -707,7 +707,10 @@ export default function App() {
         {graph && pdfTarget !== null && (
           <aside className="pdf-panel">
             <div className="pdf-header">
-              <span>{graph.paper.title ?? graph.paper.filename} · page {pdfPage}</span>
+              <span className="pdf-header-title">
+                <span className="pdf-header-paper">{graph.paper.title ?? graph.paper.filename}</span>
+                <span className="pdf-header-page"> · page {pdfPage}</span>
+              </span>
               <button className="btn btn-small" onClick={() => setPdfTarget(null)}>Close</button>
             </div>
             <PdfPanel url={api.pdfUrl(graph.paper.id)} target={pdfTarget} onPageChange={setPdfPage} />

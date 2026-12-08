@@ -1,0 +1,271 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\setcopyright{none}
+\acmConference[CSE 591]{CSE 591 Course Project Report}{2026}{Stony Brook University}
+\acmYear{2026}
+\acmDOI{}
+\acmISBN{}
+
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.2em,itemsep=0.15em,topsep=0.2em}
+\usepackage{tikz}
+
+\title{PaperFlow: An Interactive Tool for Visual Summarization of Research Papers}
+\author{Bhushan Santosh Shah}
+\affiliation{%
+  \institution{Stony Brook University}
+  \city{Stony Brook}
+  \state{New York}
+  \country{USA}
+}
+\email{bhsshah@cs.stonybrook.edu}
+
+\begin{document}
+
+\begin{abstract}
+Research papers contain a large amount of technical information about the problem, method, data, experiments, results, and limitations. Building a clear understanding of a paper from reading alone is difficult. Many readers take notes on the important points, and I personally prefer to create a tree diagram that captures the main ideas. Tools such as draw.io, Excalidraw, Miro, Lucidchart, and Mermaid support free-form sketching and diagram creation for many kinds of tasks. However, because these tools are general-purpose, they do not support querying a research paper or helping the reader fill in the diagram. As a result, building such diagrams by hand---drawing boxes and arrows and writing the content---is time-consuming. This work presents PaperFlow, an interactive tool that turns a research paper into a question-driven flow diagram. The system starts from the paper PDF, answers a small set of starting questions about what the paper does, and places those answers as cards on a whiteboard. The reader can then grow the diagram step by step: suggest follow-up questions, ask their own questions, regenerate or edit answers, and jump from a quote on a card to the matching page in the PDF. In this way, PaperFlow provides a faster way to create tree diagrams that support quick understanding of a research paper.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10003120.10003121.10003124</concept_id>
+  <concept_desc>Human-centered computing~Interactive systems and tools</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Human-centered computing~Interactive systems and tools}
+
+\keywords{research paper reading, visual summarization, interactive diagrams, human-in-the-loop, PDF tools}
+
+\maketitle
+\renewcommand{\shortauthors}{} % no author name in the page headers
+
+\section{Introduction}
+
+Reading a research paper is a time-consuming process. A paper asks the reader to hold many pieces in mind at once, like why the problem matters, what prior work failed to do, how the new method works, what was measured, and what the results mean. When this information stays only as paragraphs, it is easy to lose the big picture. After a few days, many readers remember that a paper was ``interesting,'' but struggle to recall the method or the main claim without re-reading large parts of the PDF.
+
+A common practical way to tackle this is to make a visual summary. People draw boxes for ideas, arrows for ``leads to'' or ``depends on,'' and short labels for datasets, models, and results. Tools such as draw.io, Excalidraw, Miro, Lucidchart, and Mermaid make this kind of sketching easy. Some of them even offer AI help for building diagrams. Still, they treat the canvas as a general drawing board. These tools are not made specifically to provide a better experience for reading research papers, and rightly so, as their main goal is to provide users a tool they can use to make diagrams according to their own needs. For these reasons, these tools do not have context about the structure of a research paper, they do not keep a tight link between a box and the page it came from, and they do not guide the reader with questions that are useful for understanding a paper.
+
+Recent reading tools go in a different direction. Systems such as Semantic Reader and related AI paper assistants focus on the PDF itself: better navigation, definitions on hover, or chat over the document. Those features help with looking things up, but they still leave the reader with a mostly linear document. They do not leave behind a lasting map of the paper that the reader can expand, rearrange, and return to.
+
+PaperFlow addresses this gap. Like a diagram tool, it gives the reader a canvas and a tree of linked cards. Like a paper-reading tool, it starts from the PDF, grounds answers in short quotes with page numbers, and lets the reader open the source page in a side panel. The core idea is simple: understand a paper by asking questions, answer those questions with help from a language model, and grow a visual graph only where the reader wants more detail. Figure~\ref{fig:paperflow-ui} shows the main interface of PaperFlow in use on a research paper.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/paperflow_ui.png}
+  \caption{The PaperFlow interface. (1)~Upload a paper to start a new graph. (2)~The main card answers ``What is this paper doing?'' (3)~Quotes on a card link to passages in the PDF. (4)~The paper opens beside the graph with the quote highlighted. (5)~Suggested follow-up questions can be answered to grow the tree. (6)~The reader can ask their own question. (7)~Ask, regenerate, edit, or delete a card. (8)~Search questions across a large tree. (9)~Choose a layout for arranging the cards.}
+  \label{fig:paperflow-ui}
+\end{figure*}
+
+This report describes the design and implementation of PaperFlow, the related work that shaped it, and a heuristic evaluation of its interface. The rest of the report is organized as follows. Section~\ref{sec:motivation} presents the motivation in more detail. Section~\ref{sec:related} discusses related work. Section~\ref{sec:design} describes the design and implementation. Section~\ref{sec:heuristic} reports a heuristic evaluation of the interface. Section~\ref{sec:layout} compares the two ways of placing new cards. Section~\ref{sec:conclusion} concludes.
+
+\section{Motivation}
+\label{sec:motivation}
+
+The starting point for this project was a personal reading habit. When I read papers for research, I often need a short, structured summary that I can revisit later. Text notes alone were not enough for me as they became long, hard to scan, and easy to forget. I began drawing paper diagrams in draw.io, with boxes for the problem, method, datasets, experiments, and limitations, and arrows showing how the pieces connect. That habit helped, but it was slow. Every new paper meant a blank canvas, a lot of typing, and constant switching between the PDF and the diagram.
+
+Existing diagram tools and PDF assistants are useful, but they leave a gap: they either ask the reader to build every box by hand, or they explain the paper without leaving a visual map that can be checked against the PDF and grown where the reader needs more detail. PaperFlow is motivated by that gap. The goal is not to replace careful reading, but to support it with an interactive diagram that is grounded in the paper and shaped by the reader.
+
+\section{Related Work}
+\label{sec:related}
+
+PaperFlow sits at the intersection of three lines of work: general-purpose diagram tools, AI-augmented paper readers, and visual ways of organizing knowledge. General-purpose diagram tools such as \href{https://www.diagrams.net/}{draw.io / diagrams.net}, \href{https://excalidraw.com/}{Excalidraw}, \href{https://miro.com/}{Miro}, \href{https://www.lucidchart.com/}{Lucidchart}, and \href{https://mermaid.js.org/}{Mermaid} make it easy to sketch boxes and arrows by hand, and some offer AI help for building diagrams. They are flexible, but they do not start from a research PDF or keep verified links from diagram elements back to pages in the paper. Graphologue turns a language model's answers into interactive node-link diagrams~\cite{jiang2023graphologue}, which is close to PaperFlow's idea, but it starts from a chat rather than from a paper, and its diagrams are not checked against a source document.
+
+AI-augmented readers take the opposite approach: they improve the PDF itself. The Semantic Reader Project and the public \href{https://www.semanticscholar.org/product/semantic-reader}{Semantic Reader} add interactive support for navigating scholarly documents~\cite{lo2023semanticreader}. ScholarPhi provides in-place definitions of terms and symbols~\cite{head2021scholarphi}, and CiteSee personalizes citation context during literature review~\cite{chang2023citesee}. Qlarify lets readers expand a paper's abstract step by step by asking questions about it~\cite{fok2024qlarify}. Commercial assistants such as \href{https://scispace.com/}{SciSpace}, \href{https://elicit.com/}{Elicit}, \href{https://www.chatpdf.com/}{ChatPDF}, and \href{https://notebooklm.google/}{NotebookLM} let readers chat with a paper and point to the passages behind each answer. These systems help inside the document, but the main artifact usually remains the linear paper rather than an editable visual summary.
+
+Visual knowledge tools such as concept maps organize ideas as linked nodes around focus questions~\cite{novak2008conceptmaps}. PaperFlow follows that idea as a question-driven tree, while connecting the two sides above: it grows a diagram from the paper, keeps quotes linked to the PDF, and lets the reader decide where to expand.
+
+\section{System Design and Implementation}
+\label{sec:design}
+
+PaperFlow has two parts: a web interface where the reader builds the tree, and a backend that reads the paper and asks a language model (LLM) for answers. This section describes how a reader uses PaperFlow, what a card shows, how answers are tied back to the paper, how new cards are placed, and how the system is built.
+
+\subsection{Overview and User Workflow}
+
+The reader starts by uploading a PDF. PaperFlow extracts the text page by page and creates the first card, the \emph{main card}, which answers ``What is this paper doing?'' The model also gives a one-sentence headline and decides whether the paper is a method, benchmark, or survey paper.
+
+Based on this, PaperFlow adds a fixed set of starting questions under the main card and answers them in parallel. For a method paper, they ask about the problem and why it matters, the core idea, how the approach works, how it was evaluated, the main results compared to baselines, and the limitations. These are the same boxes I used to draw by hand in draw.io, so the reader starts from a first version of the tree instead of a blank canvas.
+
+From there, the reader grows the tree only where they want more detail: on any card, they can ask for two or three suggested follow-up questions or type their own. Each answered question becomes a new card linked to its parent, and the tree is saved so the reader can return to it later.
+
+\subsection{Cards and Interactions}
+
+Figure~\ref{fig:card} shows a card. It holds a question, a short answer of about 120 words at most, and quote markers that show the page each part of the answer comes from. Its toolbar lets the reader hide the branch below the card, ask their own question, regenerate the answer, edit the question, or delete the card with everything below it.
+
+Suggested follow-up questions appear as numbered dots inside the card rather than as separate cards. Clicking a dot shows its question with an \emph{Answer} button, and only an answered question becomes a new card. This keeps the canvas free of empty boxes for suggestions nobody explored. A dot turns green once its question has a card, so the reader can see which suggestions they have already followed.
+
+When the tree grows, the reader can search for a question and undo a delete or an edit. While an answer is generated, the card shows its progress and can be cancelled, and when zoomed out, each card shows only its question in large text. Many of these features came from a heuristic evaluation of an earlier version of the interface (Section~\ref{sec:heuristic}).
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      badge/.style={circle, fill=red!75!black, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.2mm}
+    ]
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.7\columnwidth]{figures/paperflow_card.png}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \node[badge] at (-0.06, 0.923) {1};
+      \node[badge] at (-0.06, 0.603) {2};
+      \node[badge] at (-0.06, 0.288) {3};
+      \node[badge] at (1.06, 0.288) {4};
+      \node[badge] at (-0.06, 0.181) {5};
+      \node[badge] at (1.06, 0.083) {6};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{A PaperFlow card. (1)~The question. (2)~A short answer from the paper. (3)~Quote markers that open the cited passage in the PDF. (4)~Hide the branch, ask your own question, regenerate, edit, or delete. (5)~Suggested follow-up questions as numbered dots; green means the question already has a card. (6)~The selected follow-up question, which becomes a new card when answered.}
+  \label{fig:card}
+\end{figure}
+
+\subsection{Grounding Answers in the Paper}
+
+To make answers checkable, PaperFlow sends the model the text of the whole paper with a marker such as ``[Page 4]'' before each page, and asks it to answer only from the paper and to return short quotes copied word for word, each with its page number, similar to asking a model to cite its sources~\cite{gao2023citations}. Each quote is then compared with the paper text using fuzzy matching. Quotes that are found link to their page, and quotes that cannot be found are flagged, since the model may have invented them~\cite{ji2023hallucination}. If the paper does not answer a question, the card says ``Not in paper'' instead of guessing. When suggesting follow-up questions, the model also sees the path from the main card and the questions already in the tree, so it does not repeat them.
+
+Clicking a quote marker opens the paper beside the tree and highlights the quoted words. PDF text often splits words with hyphens, merges letters such as ``fi'' into one character, or includes line numbers, so PaperFlow compares only the letters and digits of the quote with the page text, and falls back to the closest matching lines when the wording differs slightly.
+
+\subsection{Placing New Cards}
+
+Because PaperFlow creates the cards, it also decides where each new card goes. Instead of a tree layout, which puts every card's children in a row below it and quickly becomes very wide, PaperFlow uses a compact layout that places each new card close to its parent without moving the cards already on the screen (Figure~\ref{fig:compact-rules}). Cards to the left of the main card grow to the left or down, cards to the right grow to the right or down, and cards below it grow down first and otherwise to the left or right; a branch grows upward only when there is no other space. New cards never overlap existing ones, families of cards stay apart, and arrows do not cross or run behind cards. The reader can still drag any card to a different place. Section~\ref{sec:layout} compares the two layouts.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      card/.style={draw=blue!60!black, thick, rounded corners=3pt, minimum width=1.5cm, minimum height=0.65cm, font=\small},
+      main/.style={card, fill=blue!60!black, text=white, font=\small\bfseries},
+      link/.style={-latex, gray, thick},
+      growarrow/.style={-latex, blue!60!black, thick, dashed},
+      sparearrow/.style={-latex, blue!60!black, thick, dotted},
+      lbl/.style={font=\scriptsize}
+    ]
+    \node[main] (m) at (0,0) {Main};
+    \node[card] (l) at (-2.4,0) {Left};
+    \node[card] (r) at (2.4,0) {Right};
+    \node[card] (c) at (0,-1.5) {Centre};
+    \draw[link] (m) -- (l);
+    \draw[link] (m) -- (r);
+    \draw[link] (m) -- (c);
+    \draw[growarrow] (l.west) -- ++(-0.55,0);
+    \draw[growarrow] (l.south) -- ++(0,-0.6) node[below, lbl] {left / down};
+    \draw[growarrow] (r.east) -- ++(0.55,0);
+    \draw[growarrow] (r.south) -- ++(0,-0.6) node[below, lbl] {right / down};
+    \draw[growarrow] (c.south) -- ++(0,-0.6) node[below, lbl] {down first, else left / right};
+    \draw[growarrow] (c.west) -- ++(-0.55,0);
+    \draw[growarrow] (c.east) -- ++(0.55,0);
+    \draw[sparearrow] (l.north) -- ++(0,0.6) node[above, lbl] {up, only if no space};
+    \draw[sparearrow] (r.north) -- ++(0,0.6) node[above, lbl] {up, only if no space};
+  \end{tikzpicture}
+  \caption{How the compact layout places a new card. Grey arrows link the main card to its children. Dashed arrows show the directions in which each branch grows; dotted arrows are used only when there is no space.}
+  \label{fig:compact-rules}
+\end{figure}
+
+\subsection{Implementation}
+
+The backend is written in Python with FastAPI and stores papers, trees, and cards in SQLite. PyMuPDF extracts the text of each page, and RapidFuzz does the fuzzy matching of quotes. A small model layer supports models from OpenAI, Anthropic, Google, and OpenRouter, selectable in the settings; the default is GPT-5.4 mini, and the trees shown in this report were built with DeepSeek through OpenRouter. Prompts are kept in versioned files, and long requests can be cancelled from the interface.
+
+The frontend is written in React and TypeScript. The canvas is built on tldraw, an open-source whiteboard library, with custom shapes for cards and arrows, so the reader can still pan, zoom, drag cards, and draw their own notes. The paper panel uses pdf.js to show the PDF and draw the quote highlights.
+
+\begin{table*}[t]
+  \caption{Problems found in the heuristic evaluation and the change made for each. Severity: 3 = major, 2 = minor, 1 = cosmetic. Heuristics: H1 visibility of system status, H2 match with the real world, H3 user control and freedom, H4 consistency and standards, H5 error prevention, H6 recognition rather than recall, H7 flexibility and efficiency, H8 aesthetic and minimalist design, H9 recovery from errors, H10 help and documentation.}
+  \label{tab:heuristic}
+  \footnotesize
+  \begin{tabular}{@{}r l p{6.6cm} c p{6.2cm}@{}}
+    \toprule
+    \# & Heuristic & Problem & Sev. & Change made \\
+    \midrule
+    1 & H1 & A newly answered card could appear off-screen, with no sign of where it went. & 3 & The view moves to the new card and highlights it briefly. \\
+    2 & H3 & Deleting a card or regenerating an answer could not be undone. & 3 & An Undo button after delete, regenerate, and edit. \\
+    3 & H9 & Errors showed raw technical messages that disappeared after a few seconds. & 3 & Plain-language messages that stay until closed, with Retry. \\
+    4 & H5 & Changing the layout rearranged every card, losing the reader's own arrangement. & 3 & Layout changes and ``Tidy up'' can be undone. \\
+    5 & H6 & When the whole tree fit on the screen, no text was readable. & 3 & When zoomed out, each card shows only its question in large text. \\
+    6 & H6 & Follow-up dots hid their questions until each one was opened. & 2 & Numbered dots; clicking a dot shows its question. \\
+    7 & H6, H4 & Card actions were shown as icons only. & 2 & The main action carries a text label; all buttons have tooltips. \\
+    8 & H1 & Long waits for the model showed no progress. & 2 & Progress steps and an elapsed-time counter. \\
+    9 & H3 & A running request to the model could not be stopped. & 2 & A Cancel button; the server also stops the request. \\
+    10 & H5 & Questions that were too short were silently ignored. & 2 & The send button is disabled until the question is long enough, with a hint. \\
+    11 & H8 & Drawing tools cluttered the screen around the tree. & 2 & Drawing panels appear only while drawing. \\
+    12 & H10 & There was no help inside a tree, and the start page described an older design. & 2 & A help dialog with a colour key; updated start page. \\
+    13 & H7 & Large trees had no search and no way to fold a branch. & 2 & Search (shortcut \texttt{/}) and collapsible branches. \\
+    14 & H2 & System terms showed through, such as ``nodes'' and internal model names. & 1 & Plain words; model and cost moved to a settings menu. \\
+    15 & H4 & One icon meant two different actions, and editing used a pop-up while asking was inline. & 1 & Labelled \emph{Answer} and \emph{Show} buttons; questions are edited inline. \\
+    16 & H8 & Every card showed a redundant ``Answered'' badge. & 1 & Badges appear only for exceptions, such as ``Not in paper''. \\
+    17 & H1 & When a quote could not be found, the PDF opened without any explanation. & 1 & A note in the paper panel says the passage was not found. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\section{Heuristic Evaluation}
+\label{sec:heuristic}
+
+Since a user study was not possible for this project, I evaluated PaperFlow with a heuristic evaluation, an expert inspection of the interface that needs no participants. This section describes how I ran it, what it found, and how the design changed as a result.
+
+\subsection{Method}
+
+I checked the interface against Nielsen's ten usability heuristics in two passes. In the first pass, I followed the overall flow of a reader: uploading a paper, opening the tree, growing it with follow-up and own questions, and checking answers in the PDF. In the second pass, I went through each element of the interface on its own: cards, follow-up dots, buttons, dialogs, and messages. I rated every problem on Nielsen's severity scale from 0 (not a usability problem) to 4 (usability catastrophe).
+
+\subsection{Findings}
+
+The evaluation found 17 problems: 5 major (severity 3), 8 minor (severity 2), and 4 cosmetic (severity 1), with no catastrophes. Table~\ref{tab:heuristic} lists all of them. Most problems fell under three heuristics: visibility of system status (H1), user control and freedom (H3), and recognition rather than recall (H6). This makes sense for a tool like PaperFlow, where a language model works in the background: the reader needs to see what the system is doing, undo what it did, and recognize what the cards and dots mean without remembering it. The evaluation also confirmed what already worked well: deleting a card or a tree asked for confirmation and said how many cards would be lost, a failed answer could be retried, quotes that could not be verified were marked, and answers were kept short.
+
+
+\subsection{Changes to the Design}
+
+I addressed all 17 problems, starting with the major ones. The changes fall into four groups. For control and recovery, the reader can now undo deletes, edits, regenerated answers, and layout changes, cancel a running request, and read errors in plain language with a Retry option. For feedback, the interface shows progress while the model works and brings each new card into view. For finding one's way in large trees, it adds search, collapsible branches, and a zoomed-out view where cards show only their questions. Finally, the interface became less cluttered: badges appear only when something needs attention, and drawing tools stay hidden until the reader starts drawing. Two fixes were adjusted afterwards for layout reasons: the label on the follow-up button was removed again because it pushed the toolbar onto a second line, and the list of all follow-up questions that appeared when hovering over the dots was removed because it was hard to read. One small issue remains open: the whiteboard library shows a licence notice that can only be removed with a licence key.
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[b]{0.655\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/layout_tree.png}\\[2pt]
+    {\small (a) Tree layout}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/layout_compact.png}\\[2pt]
+    {\small (b) Compact layout}
+  \end{minipage}
+  \caption{The same tree of 24 cards, built for one paper, placed with (a) the tree layout and (b) the compact layout, shown at the same scale. The tree layout spreads the cards across a very wide area, while the compact layout keeps them close to the main card.}
+  \label{fig:layouts}
+\end{figure*}
+
+\section{Layout Comparison}
+\label{sec:layout}
+
+PaperFlow can place new cards automatically in two ways: the tree layout and the compact layout described in Section~\ref{sec:design}. To compare them, I built trees for eight research papers with PaperFlow, asking questions as I normally would. The order in which the cards were added was then replayed with each layout, and after every new card I measured the following, averaged per tree:
+\begin{itemize}
+  \item \emph{Sibling arrows sharing a line}: pairs of arrows from the same parent that touch or run along each other.
+  \item \emph{Boxes that jump when one is added}: cards already on the screen that move more than 20 pixels when a new card is added.
+  \item \emph{Average arrow length}: the mean length of the arrows from parents to their children, in pixels.
+  \item \emph{Overlapping box pairs}: pairs of cards that cover each other.
+  \item \emph{Boxes from another branch inside a family}: cards of another branch that fall in the area between a parent and one of its children.
+\end{itemize}
+
+\begin{table}[t]
+  \caption{Tree and compact layouts on eight papers (mean per tree; lower is better).}
+  \label{tab:layout}
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Measure & Tree & Compact \\
+    \midrule
+    Sibling arrows sharing a line & 8.6 & 0.03 \\
+    Boxes that jump when one is added & 1.69 & 0.26 \\
+    Average arrow length (px) & 643 & 217 \\
+    Overlapping box pairs & 0 & 0 \\
+    Boxes from another branch inside a family & 0 & 0.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Figure~\ref{fig:layouts} shows the same tree in both layouts, and Table~\ref{tab:layout} shows that the compact layout is not only compact to look at, but also better on the numbers. Sibling arrows almost never share a line (0.03 against 8.6 per tree), so each arrow is easy to follow. Far fewer boxes jump when a card is added (0.26 against 1.69), so the reader does not lose track of where things are as the tree grows. Arrows are about one third as long (217 against 643 pixels), so related cards stay close together and the reader has to scroll less. Neither layout produces overlapping cards. The price of keeping the tree compact is that a card from another branch occasionally ends up near a family, less than once per tree on average.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Drawing a tree of a research paper helps me understand it, but building one by hand is slow. PaperFlow makes this faster: it starts from the PDF, answers a set of starting questions, and lets the reader grow the tree with suggested or their own questions. Each answer links back to the paper through quotes the reader can check, and a compact layout places new cards without moving existing ones. A heuristic evaluation found 17 usability problems, all of which were addressed. Together, this shows that a tool built around the structure of a research paper can keep the benefits of a hand-drawn paper tree while removing most of the manual effort.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

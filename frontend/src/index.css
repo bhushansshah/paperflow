@@ -181,6 +181,28 @@ body,
   border-bottom: 1px solid var(--border);
 }
 
+/* One line: a long paper title is cut short, the page number always stays visible. */
+.pdf-header-title {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.pdf-header-paper {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-header-page {
+  flex-shrink: 0;
+}
+
+/* The paper's own link borders (boxes around every citation) distract from the quote highlight.
+   The links still work. */
+.pdf-viewer-container .annotationLayer .linkAnnotation {
+  border: none !important;
+}
+
 
 .empty {
   max-width: 560px;
